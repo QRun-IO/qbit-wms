@@ -28,7 +28,7 @@
    </licenses>
 
    <properties>
-      <revision>0.2.0-SNAPSHOT</revision>
+      <revision>0.2.0-RC.1</revision>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
       <qqq.version>4.1.0-RC.26</qqq.version>
    </properties>
