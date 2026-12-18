@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Renderer for the Billing Dashboard widget.
- **
- ** Queries billing activities and invoices to produce a MultiStatisticsData
- ** structure showing total revenue, unbilled activity counts, and invoice
- ** counts by status (Draft/Sent/Paid/Overdue).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -13,6 +11,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
+import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
+import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.AggregateAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -33,11 +34,15 @@ import com.kingsrook.qqq.backend.core.model.actions.widgets.RenderWidgetOutput;
 import com.kingsrook.qqq.backend.core.model.dashboard.widgets.MultiStatisticsData;
 import com.kingsrook.qqq.backend.core.model.metadata.fields.QFieldType;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
-import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
-import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
 
 
+/*******************************************************************************
+ ** Renderer for the Billing Dashboard widget.
+ **
+ ** Queries billing activities and invoices to produce a MultiStatisticsData
+ ** structure showing total revenue, unbilled activity counts, and invoice
+ ** counts by status (Draft/Sent/Paid/Overdue).
+ *******************************************************************************/
 public class BillingDashboardRenderer extends AbstractWidgetRenderer
 {
 

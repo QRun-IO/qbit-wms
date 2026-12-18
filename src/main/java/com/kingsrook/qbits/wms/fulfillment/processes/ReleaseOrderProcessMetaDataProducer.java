@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the ReleaseOrder process.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
@@ -18,6 +20,9 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ReleaseOrder process.
+ *******************************************************************************/
 public class ReleaseOrderProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsReleaseOrder";

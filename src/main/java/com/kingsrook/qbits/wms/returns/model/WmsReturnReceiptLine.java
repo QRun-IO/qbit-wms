@@ -1,12 +1,17 @@
-/*******************************************************************************
- ** QRecord Entity for WmsReturnReceiptLine table -- individual line item
- ** within a return receipt, capturing quantity received, condition, inspection
- ** grade, and disposition details.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.ConditionCode;
+import com.kingsrook.qbits.wms.core.enums.Disposition;
+import com.kingsrook.qbits.wms.core.enums.InspectionGrade;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
@@ -19,13 +24,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.enums.ConditionCode;
-import com.kingsrook.qbits.wms.core.enums.Disposition;
-import com.kingsrook.qbits.wms.core.enums.InspectionGrade;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsReturnReceiptLine table -- individual line item
+ ** within a return receipt, capturing quantity received, condition, inspection
+ ** grade, and disposition details.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    produceTableMetaData = true,
    tableMetaDataCustomizer = WmsReturnReceiptLine.TableMetaDataCustomizer.class
@@ -136,67 +141,403 @@ public class WmsReturnReceiptLine extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsReturnReceiptLine withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getReturnReceiptId() { return (this.returnReceiptId); }
-   public void setReturnReceiptId(Integer returnReceiptId) { this.returnReceiptId = returnReceiptId; }
-   public WmsReturnReceiptLine withReturnReceiptId(Integer returnReceiptId) { this.returnReceiptId = returnReceiptId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getReturnAuthorizationLineId() { return (this.returnAuthorizationLineId); }
-   public void setReturnAuthorizationLineId(Integer returnAuthorizationLineId) { this.returnAuthorizationLineId = returnAuthorizationLineId; }
-   public WmsReturnReceiptLine withReturnAuthorizationLineId(Integer returnAuthorizationLineId) { this.returnAuthorizationLineId = returnAuthorizationLineId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getItemId() { return (this.itemId); }
-   public void setItemId(Integer itemId) { this.itemId = itemId; }
-   public WmsReturnReceiptLine withItemId(Integer itemId) { this.itemId = itemId; return (this); }
+   /*******************************************************************************
+    ** Return the return receipt ID.
+    ******************************************************************************/
+   public Integer getReturnReceiptId()
+   {
+      return (this.returnReceiptId);
+   }
 
-   public Integer getQuantityReceived() { return (this.quantityReceived); }
-   public void setQuantityReceived(Integer quantityReceived) { this.quantityReceived = quantityReceived; }
-   public WmsReturnReceiptLine withQuantityReceived(Integer quantityReceived) { this.quantityReceived = quantityReceived; return (this); }
+   /*******************************************************************************
+    ** Set the return receipt ID.
+    ******************************************************************************/
+   public void setReturnReceiptId(Integer returnReceiptId)
+   {
+      this.returnReceiptId = returnReceiptId;
+   }
 
-   public Integer getActualConditionId() { return (this.actualConditionId); }
-   public void setActualConditionId(Integer actualConditionId) { this.actualConditionId = actualConditionId; }
-   public WmsReturnReceiptLine withActualConditionId(Integer actualConditionId) { this.actualConditionId = actualConditionId; return (this); }
+   /*******************************************************************************
+    ** Set the return receipt ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withReturnReceiptId(Integer returnReceiptId)
+   {
+      this.returnReceiptId = returnReceiptId;
+      return (this);
+   }
 
-   public String getLotNumber() { return (this.lotNumber); }
-   public void setLotNumber(String lotNumber) { this.lotNumber = lotNumber; }
-   public WmsReturnReceiptLine withLotNumber(String lotNumber) { this.lotNumber = lotNumber; return (this); }
+   /*******************************************************************************
+    ** Return the return authorization line ID.
+    ******************************************************************************/
+   public Integer getReturnAuthorizationLineId()
+   {
+      return (this.returnAuthorizationLineId);
+   }
 
-   public String getSerialNumber() { return (this.serialNumber); }
-   public void setSerialNumber(String serialNumber) { this.serialNumber = serialNumber; }
-   public WmsReturnReceiptLine withSerialNumber(String serialNumber) { this.serialNumber = serialNumber; return (this); }
+   /*******************************************************************************
+    ** Set the return authorization line ID.
+    ******************************************************************************/
+   public void setReturnAuthorizationLineId(Integer returnAuthorizationLineId)
+   {
+      this.returnAuthorizationLineId = returnAuthorizationLineId;
+   }
 
-   public Integer getInspectionGradeId() { return (this.inspectionGradeId); }
-   public void setInspectionGradeId(Integer inspectionGradeId) { this.inspectionGradeId = inspectionGradeId; }
-   public WmsReturnReceiptLine withInspectionGradeId(Integer inspectionGradeId) { this.inspectionGradeId = inspectionGradeId; return (this); }
+   /*******************************************************************************
+    ** Set the return authorization line ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withReturnAuthorizationLineId(Integer returnAuthorizationLineId)
+   {
+      this.returnAuthorizationLineId = returnAuthorizationLineId;
+      return (this);
+   }
 
-   public Integer getDispositionId() { return (this.dispositionId); }
-   public void setDispositionId(Integer dispositionId) { this.dispositionId = dispositionId; }
-   public WmsReturnReceiptLine withDispositionId(Integer dispositionId) { this.dispositionId = dispositionId; return (this); }
+   /*******************************************************************************
+    ** Return the item ID.
+    ******************************************************************************/
+   public Integer getItemId()
+   {
+      return (this.itemId);
+   }
 
-   public Integer getDispositionLocationId() { return (this.dispositionLocationId); }
-   public void setDispositionLocationId(Integer dispositionLocationId) { this.dispositionLocationId = dispositionLocationId; }
-   public WmsReturnReceiptLine withDispositionLocationId(Integer dispositionLocationId) { this.dispositionLocationId = dispositionLocationId; return (this); }
+   /*******************************************************************************
+    ** Set the item ID.
+    ******************************************************************************/
+   public void setItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+   }
 
-   public String getInspectionNotes() { return (this.inspectionNotes); }
-   public void setInspectionNotes(String inspectionNotes) { this.inspectionNotes = inspectionNotes; }
-   public WmsReturnReceiptLine withInspectionNotes(String inspectionNotes) { this.inspectionNotes = inspectionNotes; return (this); }
+   /*******************************************************************************
+    ** Set the item ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+      return (this);
+   }
 
-   public String getInspectedBy() { return (this.inspectedBy); }
-   public void setInspectedBy(String inspectedBy) { this.inspectedBy = inspectedBy; }
-   public WmsReturnReceiptLine withInspectedBy(String inspectedBy) { this.inspectedBy = inspectedBy; return (this); }
+   /*******************************************************************************
+    ** Return the quantity received.
+    ******************************************************************************/
+   public Integer getQuantityReceived()
+   {
+      return (this.quantityReceived);
+   }
 
-   public Instant getInspectedDate() { return (this.inspectedDate); }
-   public void setInspectedDate(Instant inspectedDate) { this.inspectedDate = inspectedDate; }
-   public WmsReturnReceiptLine withInspectedDate(Instant inspectedDate) { this.inspectedDate = inspectedDate; return (this); }
+   /*******************************************************************************
+    ** Set the quantity received.
+    ******************************************************************************/
+   public void setQuantityReceived(Integer quantityReceived)
+   {
+      this.quantityReceived = quantityReceived;
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsReturnReceiptLine withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the quantity received and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withQuantityReceived(Integer quantityReceived)
+   {
+      this.quantityReceived = quantityReceived;
+      return (this);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsReturnReceiptLine withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Return the actual condition ID.
+    ******************************************************************************/
+   public Integer getActualConditionId()
+   {
+      return (this.actualConditionId);
+   }
+
+   /*******************************************************************************
+    ** Set the actual condition ID.
+    ******************************************************************************/
+   public void setActualConditionId(Integer actualConditionId)
+   {
+      this.actualConditionId = actualConditionId;
+   }
+
+   /*******************************************************************************
+    ** Set the actual condition ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withActualConditionId(Integer actualConditionId)
+   {
+      this.actualConditionId = actualConditionId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the lot number.
+    ******************************************************************************/
+   public String getLotNumber()
+   {
+      return (this.lotNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the lot number.
+    ******************************************************************************/
+   public void setLotNumber(String lotNumber)
+   {
+      this.lotNumber = lotNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the lot number and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withLotNumber(String lotNumber)
+   {
+      this.lotNumber = lotNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the serial number.
+    ******************************************************************************/
+   public String getSerialNumber()
+   {
+      return (this.serialNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the serial number.
+    ******************************************************************************/
+   public void setSerialNumber(String serialNumber)
+   {
+      this.serialNumber = serialNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the serial number and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withSerialNumber(String serialNumber)
+   {
+      this.serialNumber = serialNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the inspection grade ID.
+    ******************************************************************************/
+   public Integer getInspectionGradeId()
+   {
+      return (this.inspectionGradeId);
+   }
+
+   /*******************************************************************************
+    ** Set the inspection grade ID.
+    ******************************************************************************/
+   public void setInspectionGradeId(Integer inspectionGradeId)
+   {
+      this.inspectionGradeId = inspectionGradeId;
+   }
+
+   /*******************************************************************************
+    ** Set the inspection grade ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withInspectionGradeId(Integer inspectionGradeId)
+   {
+      this.inspectionGradeId = inspectionGradeId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the disposition ID.
+    ******************************************************************************/
+   public Integer getDispositionId()
+   {
+      return (this.dispositionId);
+   }
+
+   /*******************************************************************************
+    ** Set the disposition ID.
+    ******************************************************************************/
+   public void setDispositionId(Integer dispositionId)
+   {
+      this.dispositionId = dispositionId;
+   }
+
+   /*******************************************************************************
+    ** Set the disposition ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withDispositionId(Integer dispositionId)
+   {
+      this.dispositionId = dispositionId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the disposition location ID.
+    ******************************************************************************/
+   public Integer getDispositionLocationId()
+   {
+      return (this.dispositionLocationId);
+   }
+
+   /*******************************************************************************
+    ** Set the disposition location ID.
+    ******************************************************************************/
+   public void setDispositionLocationId(Integer dispositionLocationId)
+   {
+      this.dispositionLocationId = dispositionLocationId;
+   }
+
+   /*******************************************************************************
+    ** Set the disposition location ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withDispositionLocationId(Integer dispositionLocationId)
+   {
+      this.dispositionLocationId = dispositionLocationId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the inspection notes.
+    ******************************************************************************/
+   public String getInspectionNotes()
+   {
+      return (this.inspectionNotes);
+   }
+
+   /*******************************************************************************
+    ** Set the inspection notes.
+    ******************************************************************************/
+   public void setInspectionNotes(String inspectionNotes)
+   {
+      this.inspectionNotes = inspectionNotes;
+   }
+
+   /*******************************************************************************
+    ** Set the inspection notes and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withInspectionNotes(String inspectionNotes)
+   {
+      this.inspectionNotes = inspectionNotes;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the inspected by.
+    ******************************************************************************/
+   public String getInspectedBy()
+   {
+      return (this.inspectedBy);
+   }
+
+   /*******************************************************************************
+    ** Set the inspected by.
+    ******************************************************************************/
+   public void setInspectedBy(String inspectedBy)
+   {
+      this.inspectedBy = inspectedBy;
+   }
+
+   /*******************************************************************************
+    ** Set the inspected by and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withInspectedBy(String inspectedBy)
+   {
+      this.inspectedBy = inspectedBy;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the inspected date.
+    ******************************************************************************/
+   public Instant getInspectedDate()
+   {
+      return (this.inspectedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the inspected date.
+    ******************************************************************************/
+   public void setInspectedDate(Instant inspectedDate)
+   {
+      this.inspectedDate = inspectedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the inspected date and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withInspectedDate(Instant inspectedDate)
+   {
+      this.inspectedDate = inspectedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsReturnReceiptLine withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

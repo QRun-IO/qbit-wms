@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** Enum of cycle count types.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.core.enums;
 
 
@@ -9,6 +11,9 @@ import com.kingsrook.qqq.backend.core.model.metadata.possiblevalues.PossibleValu
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingPossibleValueEnum;
 
 
+/*******************************************************************************
+ ** Enum of cycle count types.
+ *******************************************************************************/
 @QMetaDataProducingPossibleValueEnum()
 public enum CycleCountType implements PossibleValueEnum<Integer>
 {

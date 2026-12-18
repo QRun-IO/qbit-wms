@@ -1,19 +1,27 @@
-/*******************************************************************************
- ** Tests for returns process MetaData producers.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qqq.backend.core.context.QContext;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.BaseTest;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Tests for returns process MetaData producers.
+ *******************************************************************************/
 class ReturnsProcessMetaDataProducerTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify create rma process registered.
+    ******************************************************************************/
    @Test
    void testCreateRMA_processRegistered() throws Exception
    {
@@ -25,6 +33,9 @@ class ReturnsProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify receive return process registered.
+    ******************************************************************************/
    @Test
    void testReceiveReturn_processRegistered() throws Exception
    {
@@ -36,6 +47,9 @@ class ReturnsProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify inspect return process registered.
+    ******************************************************************************/
    @Test
    void testInspectReturn_processRegistered() throws Exception
    {
@@ -47,6 +61,9 @@ class ReturnsProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify disposition return process registered.
+    ******************************************************************************/
    @Test
    void testDispositionReturn_processRegistered() throws Exception
    {

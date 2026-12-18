@@ -1,21 +1,26 @@
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+package com.kingsrook.qbits.wms.tasks.completion;
+
+
+import java.util.HashMap;
+import java.util.Map;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.logging.QLogger;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
+import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
+
+
 /*******************************************************************************
  ** Dispatcher that routes completed tasks to their type-specific completion
  ** handler.  Called from the CompleteTask process after a task is marked
  ** COMPLETED (or SHORT).  Each TaskType registers a handler at class-load time;
  ** future phases add their own handlers via the static registerHandler method.
  *******************************************************************************/
-package com.kingsrook.qbits.wms.tasks.completion;
-
-
-import java.util.HashMap;
-import java.util.Map;
-import com.kingsrook.qqq.backend.core.exceptions.QException;
-import com.kingsrook.qqq.backend.core.logging.QLogger;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
-
-
 public class TaskCompletionDispatcher
 {
    private static final QLogger LOG = QLogger.getLogger(TaskCompletionDispatcher.class);

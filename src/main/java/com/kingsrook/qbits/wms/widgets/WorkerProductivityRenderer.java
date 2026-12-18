@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Renderer for the Worker Productivity widget.
- **
- ** Queries wms_task where completedDate is today and groups by completedBy to
- ** produce a table of worker name, tasks completed, units processed, and an
- ** estimated lines-per-hour rate.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -18,6 +16,8 @@ import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.AggregateAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -37,10 +37,15 @@ import com.kingsrook.qqq.backend.core.model.metadata.fields.QFieldType;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
 import com.kingsrook.qqq.backend.core.utils.collections.MapBuilder;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 
 
+/*******************************************************************************
+ ** Renderer for the Worker Productivity widget.
+ **
+ ** Queries wms_task where completedDate is today and groups by completedBy to
+ ** produce a table of worker name, tasks completed, units processed, and an
+ ** estimated lines-per-hour rate.
+ *******************************************************************************/
 public class WorkerProductivityRenderer extends AbstractWidgetRenderer
 {
 

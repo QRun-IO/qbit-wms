@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsLocation table.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
@@ -24,6 +26,9 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsLocation table.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -145,79 +150,478 @@ public class WmsLocation extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsLocation withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsLocation withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getZoneId() { return (this.zoneId); }
-   public void setZoneId(Integer zoneId) { this.zoneId = zoneId; }
-   public WmsLocation withZoneId(Integer zoneId) { this.zoneId = zoneId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsLocation withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getBarcode() { return (this.barcode); }
-   public void setBarcode(String barcode) { this.barcode = barcode; }
-   public WmsLocation withBarcode(String barcode) { this.barcode = barcode; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public String getLabel() { return (this.label); }
-   public void setLabel(String label) { this.label = label; }
-   public WmsLocation withLabel(String label) { this.label = label; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public String getAisle() { return (this.aisle); }
-   public void setAisle(String aisle) { this.aisle = aisle; }
-   public WmsLocation withAisle(String aisle) { this.aisle = aisle; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsLocation withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public String getRack() { return (this.rack); }
-   public void setRack(String rack) { this.rack = rack; }
-   public WmsLocation withRack(String rack) { this.rack = rack; return (this); }
+   /*******************************************************************************
+    ** Return the zone ID.
+    ******************************************************************************/
+   public Integer getZoneId()
+   {
+      return (this.zoneId);
+   }
 
-   public String getShelf() { return (this.shelf); }
-   public void setShelf(String shelf) { this.shelf = shelf; }
-   public WmsLocation withShelf(String shelf) { this.shelf = shelf; return (this); }
+   /*******************************************************************************
+    ** Set the zone ID.
+    ******************************************************************************/
+   public void setZoneId(Integer zoneId)
+   {
+      this.zoneId = zoneId;
+   }
 
-   public String getPosition() { return (this.position); }
-   public void setPosition(String position) { this.position = position; }
-   public WmsLocation withPosition(String position) { this.position = position; return (this); }
+   /*******************************************************************************
+    ** Set the zone ID and return this record.
+    ******************************************************************************/
+   public WmsLocation withZoneId(Integer zoneId)
+   {
+      this.zoneId = zoneId;
+      return (this);
+   }
 
-   public Integer getLocationTypeId() { return (this.locationTypeId); }
-   public void setLocationTypeId(Integer locationTypeId) { this.locationTypeId = locationTypeId; }
-   public WmsLocation withLocationTypeId(Integer locationTypeId) { this.locationTypeId = locationTypeId; return (this); }
+   /*******************************************************************************
+    ** Return the barcode.
+    ******************************************************************************/
+   public String getBarcode()
+   {
+      return (this.barcode);
+   }
 
-   public BigDecimal getMaxWeightLbs() { return (this.maxWeightLbs); }
-   public void setMaxWeightLbs(BigDecimal maxWeightLbs) { this.maxWeightLbs = maxWeightLbs; }
-   public WmsLocation withMaxWeightLbs(BigDecimal maxWeightLbs) { this.maxWeightLbs = maxWeightLbs; return (this); }
+   /*******************************************************************************
+    ** Set the barcode.
+    ******************************************************************************/
+   public void setBarcode(String barcode)
+   {
+      this.barcode = barcode;
+   }
 
-   public BigDecimal getMaxVolumeCubicFt() { return (this.maxVolumeCubicFt); }
-   public void setMaxVolumeCubicFt(BigDecimal maxVolumeCubicFt) { this.maxVolumeCubicFt = maxVolumeCubicFt; }
-   public WmsLocation withMaxVolumeCubicFt(BigDecimal maxVolumeCubicFt) { this.maxVolumeCubicFt = maxVolumeCubicFt; return (this); }
+   /*******************************************************************************
+    ** Set the barcode and return this record.
+    ******************************************************************************/
+   public WmsLocation withBarcode(String barcode)
+   {
+      this.barcode = barcode;
+      return (this);
+   }
 
-   public BigDecimal getCurrentWeightLbs() { return (this.currentWeightLbs); }
-   public void setCurrentWeightLbs(BigDecimal currentWeightLbs) { this.currentWeightLbs = currentWeightLbs; }
-   public WmsLocation withCurrentWeightLbs(BigDecimal currentWeightLbs) { this.currentWeightLbs = currentWeightLbs; return (this); }
+   /*******************************************************************************
+    ** Return the label.
+    ******************************************************************************/
+   public String getLabel()
+   {
+      return (this.label);
+   }
 
-   public BigDecimal getCurrentVolumeCubicFt() { return (this.currentVolumeCubicFt); }
-   public void setCurrentVolumeCubicFt(BigDecimal currentVolumeCubicFt) { this.currentVolumeCubicFt = currentVolumeCubicFt; }
-   public WmsLocation withCurrentVolumeCubicFt(BigDecimal currentVolumeCubicFt) { this.currentVolumeCubicFt = currentVolumeCubicFt; return (this); }
+   /*******************************************************************************
+    ** Set the label.
+    ******************************************************************************/
+   public void setLabel(String label)
+   {
+      this.label = label;
+   }
 
-   public Boolean getIsMixedSkuAllowed() { return (this.isMixedSkuAllowed); }
-   public void setIsMixedSkuAllowed(Boolean isMixedSkuAllowed) { this.isMixedSkuAllowed = isMixedSkuAllowed; }
-   public WmsLocation withIsMixedSkuAllowed(Boolean isMixedSkuAllowed) { this.isMixedSkuAllowed = isMixedSkuAllowed; return (this); }
+   /*******************************************************************************
+    ** Set the label and return this record.
+    ******************************************************************************/
+   public WmsLocation withLabel(String label)
+   {
+      this.label = label;
+      return (this);
+   }
 
-   public Integer getPickSequence() { return (this.pickSequence); }
-   public void setPickSequence(Integer pickSequence) { this.pickSequence = pickSequence; }
-   public WmsLocation withPickSequence(Integer pickSequence) { this.pickSequence = pickSequence; return (this); }
+   /*******************************************************************************
+    ** Return the aisle.
+    ******************************************************************************/
+   public String getAisle()
+   {
+      return (this.aisle);
+   }
 
-   public Boolean getIsActive() { return (this.isActive); }
-   public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-   public WmsLocation withIsActive(Boolean isActive) { this.isActive = isActive; return (this); }
+   /*******************************************************************************
+    ** Set the aisle.
+    ******************************************************************************/
+   public void setAisle(String aisle)
+   {
+      this.aisle = aisle;
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsLocation withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the aisle and return this record.
+    ******************************************************************************/
+   public WmsLocation withAisle(String aisle)
+   {
+      this.aisle = aisle;
+      return (this);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsLocation withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Return the rack.
+    ******************************************************************************/
+   public String getRack()
+   {
+      return (this.rack);
+   }
+
+   /*******************************************************************************
+    ** Set the rack.
+    ******************************************************************************/
+   public void setRack(String rack)
+   {
+      this.rack = rack;
+   }
+
+   /*******************************************************************************
+    ** Set the rack and return this record.
+    ******************************************************************************/
+   public WmsLocation withRack(String rack)
+   {
+      this.rack = rack;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the shelf.
+    ******************************************************************************/
+   public String getShelf()
+   {
+      return (this.shelf);
+   }
+
+   /*******************************************************************************
+    ** Set the shelf.
+    ******************************************************************************/
+   public void setShelf(String shelf)
+   {
+      this.shelf = shelf;
+   }
+
+   /*******************************************************************************
+    ** Set the shelf and return this record.
+    ******************************************************************************/
+   public WmsLocation withShelf(String shelf)
+   {
+      this.shelf = shelf;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the position.
+    ******************************************************************************/
+   public String getPosition()
+   {
+      return (this.position);
+   }
+
+   /*******************************************************************************
+    ** Set the position.
+    ******************************************************************************/
+   public void setPosition(String position)
+   {
+      this.position = position;
+   }
+
+   /*******************************************************************************
+    ** Set the position and return this record.
+    ******************************************************************************/
+   public WmsLocation withPosition(String position)
+   {
+      this.position = position;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the location type ID.
+    ******************************************************************************/
+   public Integer getLocationTypeId()
+   {
+      return (this.locationTypeId);
+   }
+
+   /*******************************************************************************
+    ** Set the location type ID.
+    ******************************************************************************/
+   public void setLocationTypeId(Integer locationTypeId)
+   {
+      this.locationTypeId = locationTypeId;
+   }
+
+   /*******************************************************************************
+    ** Set the location type ID and return this record.
+    ******************************************************************************/
+   public WmsLocation withLocationTypeId(Integer locationTypeId)
+   {
+      this.locationTypeId = locationTypeId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the max weight lbs.
+    ******************************************************************************/
+   public BigDecimal getMaxWeightLbs()
+   {
+      return (this.maxWeightLbs);
+   }
+
+   /*******************************************************************************
+    ** Set the max weight lbs.
+    ******************************************************************************/
+   public void setMaxWeightLbs(BigDecimal maxWeightLbs)
+   {
+      this.maxWeightLbs = maxWeightLbs;
+   }
+
+   /*******************************************************************************
+    ** Set the max weight lbs and return this record.
+    ******************************************************************************/
+   public WmsLocation withMaxWeightLbs(BigDecimal maxWeightLbs)
+   {
+      this.maxWeightLbs = maxWeightLbs;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the max volume cubic ft.
+    ******************************************************************************/
+   public BigDecimal getMaxVolumeCubicFt()
+   {
+      return (this.maxVolumeCubicFt);
+   }
+
+   /*******************************************************************************
+    ** Set the max volume cubic ft.
+    ******************************************************************************/
+   public void setMaxVolumeCubicFt(BigDecimal maxVolumeCubicFt)
+   {
+      this.maxVolumeCubicFt = maxVolumeCubicFt;
+   }
+
+   /*******************************************************************************
+    ** Set the max volume cubic ft and return this record.
+    ******************************************************************************/
+   public WmsLocation withMaxVolumeCubicFt(BigDecimal maxVolumeCubicFt)
+   {
+      this.maxVolumeCubicFt = maxVolumeCubicFt;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the current weight lbs.
+    ******************************************************************************/
+   public BigDecimal getCurrentWeightLbs()
+   {
+      return (this.currentWeightLbs);
+   }
+
+   /*******************************************************************************
+    ** Set the current weight lbs.
+    ******************************************************************************/
+   public void setCurrentWeightLbs(BigDecimal currentWeightLbs)
+   {
+      this.currentWeightLbs = currentWeightLbs;
+   }
+
+   /*******************************************************************************
+    ** Set the current weight lbs and return this record.
+    ******************************************************************************/
+   public WmsLocation withCurrentWeightLbs(BigDecimal currentWeightLbs)
+   {
+      this.currentWeightLbs = currentWeightLbs;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the current volume cubic ft.
+    ******************************************************************************/
+   public BigDecimal getCurrentVolumeCubicFt()
+   {
+      return (this.currentVolumeCubicFt);
+   }
+
+   /*******************************************************************************
+    ** Set the current volume cubic ft.
+    ******************************************************************************/
+   public void setCurrentVolumeCubicFt(BigDecimal currentVolumeCubicFt)
+   {
+      this.currentVolumeCubicFt = currentVolumeCubicFt;
+   }
+
+   /*******************************************************************************
+    ** Set the current volume cubic ft and return this record.
+    ******************************************************************************/
+   public WmsLocation withCurrentVolumeCubicFt(BigDecimal currentVolumeCubicFt)
+   {
+      this.currentVolumeCubicFt = currentVolumeCubicFt;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is mixed sku allowed.
+    ******************************************************************************/
+   public Boolean getIsMixedSkuAllowed()
+   {
+      return (this.isMixedSkuAllowed);
+   }
+
+   /*******************************************************************************
+    ** Set the is mixed sku allowed.
+    ******************************************************************************/
+   public void setIsMixedSkuAllowed(Boolean isMixedSkuAllowed)
+   {
+      this.isMixedSkuAllowed = isMixedSkuAllowed;
+   }
+
+   /*******************************************************************************
+    ** Set the is mixed sku allowed and return this record.
+    ******************************************************************************/
+   public WmsLocation withIsMixedSkuAllowed(Boolean isMixedSkuAllowed)
+   {
+      this.isMixedSkuAllowed = isMixedSkuAllowed;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the pick sequence.
+    ******************************************************************************/
+   public Integer getPickSequence()
+   {
+      return (this.pickSequence);
+   }
+
+   /*******************************************************************************
+    ** Set the pick sequence.
+    ******************************************************************************/
+   public void setPickSequence(Integer pickSequence)
+   {
+      this.pickSequence = pickSequence;
+   }
+
+   /*******************************************************************************
+    ** Set the pick sequence and return this record.
+    ******************************************************************************/
+   public WmsLocation withPickSequence(Integer pickSequence)
+   {
+      this.pickSequence = pickSequence;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is active.
+    ******************************************************************************/
+   public Boolean getIsActive()
+   {
+      return (this.isActive);
+   }
+
+   /*******************************************************************************
+    ** Set the is active.
+    ******************************************************************************/
+   public void setIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+   }
+
+   /*******************************************************************************
+    ** Set the is active and return this record.
+    ******************************************************************************/
+   public WmsLocation withIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsLocation withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsLocation withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

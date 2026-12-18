@@ -1,11 +1,13 @@
-/*******************************************************************************
- ** MetaData producer for the CreateWave process.  Defines a multi-step flow:
- ** a frontend to set wave criteria, a backend to find matching orders, a
- ** review frontend, and a backend to create the wave and assign orders.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
+import com.kingsrook.qbits.wms.core.enums.ShippingMode;
+import com.kingsrook.qbits.wms.core.enums.WaveType;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -18,10 +20,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.enums.ShippingMode;
-import com.kingsrook.qbits.wms.core.enums.WaveType;
 
 
+/*******************************************************************************
+ ** MetaData producer for the CreateWave process.  Defines a multi-step flow:
+ ** a frontend to set wave criteria, a backend to find matching orders, a
+ ** review frontend, and a backend to create the wave and assign orders.
+ *******************************************************************************/
 public class CreateWaveProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsCreateWave";

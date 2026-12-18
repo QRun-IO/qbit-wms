@@ -7,7 +7,7 @@
    <parent>
       <groupId>com.kingsrook</groupId>
       <artifactId>qbit-build-parent</artifactId>
-      <version>2.3.0-RC.1</version>
+      <version>3.0.0-RC.1</version>
    </parent>
 
    <groupId>com.kingsrook.qbits</groupId>
@@ -28,34 +28,10 @@
    </licenses>
 
    <properties>
-      <revision>0.2.0-SNAPSHOT</revision>
+      <revision>0.2.0-RC.4</revision>
+      <qbit.guardrails.strictUiApiRoutes>true</qbit.guardrails.strictUiApiRoutes>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-      <qqq.version>4.1.0-RC.40</qqq.version>
    </properties>
-
-   <dependencyManagement>
-      <dependencies>
-         <!-- One JUnit line. The QQQ 4.1 BOM manages junit-jupiter-engine/params at 6.0.2 while the parent's JUnit BOM
-              manages junit-jupiter and the platform at 5.10.0; the mixed engine then fails with
-              NoClassDefFoundError org.junit.platform.engine.support.discovery.DiscoveryIssueReporter and no test is found.
-              Import the parent's own JUnit version first (first import wins) so every JUnit artifact converges. -->
-         <dependency>
-            <groupId>org.junit</groupId>
-            <artifactId>junit-bom</artifactId>
-            <version>5.10.0</version>
-            <type>pom</type>
-            <scope>import</scope>
-         </dependency>
-         <!-- Published QQQ 4.1 core (minimum QQQ 4.1), imported ahead of the parent's BOM. -->
-         <dependency>
-            <groupId>com.kingsrook.qqq</groupId>
-            <artifactId>qqq-bom-pom</artifactId>
-            <version>${qqq.version}</version>
-            <type>pom</type>
-            <scope>import</scope>
-         </dependency>
-      </dependencies>
-   </dependencyManagement>
 
    <dependencies>
       <!-- QQQ Backend Core -->
@@ -89,10 +65,35 @@
    </dependencies>
 
    <build>
+      <resources>
+         <resource>
+            <directory>src/main/resources</directory>
+            <excludes><exclude>qbit-wms.properties</exclude></excludes>
+         </resource>
+         <resource>
+            <directory>src/main/resources</directory>
+            <includes><include>qbit-wms.properties</include></includes>
+            <filtering>true</filtering>
+         </resource>
+         <resource>
+            <directory>${project.build.directory}/maven-shared-archive-resources</directory>
+            <filtering>false</filtering>
+         </resource>
+      </resources>
       <plugins>
+         <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+               <systemPropertyVariables combine.children="append">
+                  <qbit.artifactVersion>${project.version}</qbit.artifactVersion>
+               </systemPropertyVariables>
+            </configuration>
+         </plugin>
          <plugin>
             <groupId>org.jacoco</groupId>
             <artifactId>jacoco-maven-plugin</artifactId>
+            <version>0.8.15</version>
             <executions>
                <execution>
                   <id>prepare-agent</id>

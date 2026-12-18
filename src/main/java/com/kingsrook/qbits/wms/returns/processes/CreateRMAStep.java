@@ -1,13 +1,18 @@
-/*******************************************************************************
- ** Backend step for CreateRMA.  Creates a return authorization with lines
- ** based on the original order's shipped lines.  Sets status to
- ** AWAITING_RECEIPT and generates an RMA number.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
 import java.time.Instant;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorizationLine;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
@@ -25,14 +30,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorizationLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for CreateRMA.  Creates a return authorization with lines
+ ** based on the original order's shipped lines.  Sets status to
+ ** AWAITING_RECEIPT and generates an RMA number.
+ *******************************************************************************/
 public class CreateRMAStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(CreateRMAStep.class);

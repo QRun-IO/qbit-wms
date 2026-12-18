@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Completion handler for PACK tasks.  Updates carton status to PACKED,
- ** increments order_line.quantity_packed, inserts a PACK transaction, checks
- ** if all cartons for the order are packed, and if so advances the order to
- ** PACKED and creates a LOAD task.  Optionally creates a billing activity.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.completion;
 
 
@@ -11,6 +10,17 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.CartonStatus;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsCartonLine;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -25,20 +35,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.CartonStatus;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsCartonLine;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Completion handler for PACK tasks.  Updates carton status to PACKED,
+ ** increments order_line.quantity_packed, inserts a PACK transaction, checks
+ ** if all cartons for the order are packed, and if so advances the order to
+ ** PACKED and creates a LOAD task.  Optionally creates a billing activity.
+ *******************************************************************************/
 public class PackCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(PackCompletionHandler.class);

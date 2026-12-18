@@ -1,9 +1,12 @@
-/*******************************************************************************
- ** Backend step for ReprioritizeTask.  Updates the priority on a task.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -16,10 +19,12 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for ReprioritizeTask.  Updates the priority on a task.
+ *******************************************************************************/
 public class ReprioritizeTaskStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ReprioritizeTaskStep.class);

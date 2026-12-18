@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Renderer for the Inventory Summary widget.
- **
- ** Aggregates wms_inventory data to produce Total SKUs, Total Units on Hand,
- ** Total Locations Used, and a Utilization percentage. Supports warehouse
- ** filtering via the warehouseId dropdown.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -12,6 +10,8 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.AggregateAction;
 import com.kingsrook.qqq.backend.core.actions.tables.CountAction;
@@ -31,10 +31,15 @@ import com.kingsrook.qqq.backend.core.model.actions.widgets.RenderWidgetOutput;
 import com.kingsrook.qqq.backend.core.model.dashboard.widgets.StatisticsData;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
 
 
+/*******************************************************************************
+ ** Renderer for the Inventory Summary widget.
+ **
+ ** Aggregates wms_inventory data to produce Total SKUs, Total Units on Hand,
+ ** Total Locations Used, and a Utilization percentage. Supports warehouse
+ ** filtering via the warehouseId dropdown.
+ *******************************************************************************/
 public class InventorySummaryRenderer extends AbstractWidgetRenderer
 {
 

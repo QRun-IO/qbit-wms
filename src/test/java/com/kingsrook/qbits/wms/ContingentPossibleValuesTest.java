@@ -1,6 +1,12 @@
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 /*******************************************************************************
  ** Metadata and memory-backend regression tests for contingent possible values.
  *******************************************************************************/
+
 package com.kingsrook.qbits.wms;
 
 

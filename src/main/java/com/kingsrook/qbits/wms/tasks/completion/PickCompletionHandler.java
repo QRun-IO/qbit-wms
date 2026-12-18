@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Completion handler for PICK tasks.  Inserts a PICK transaction, deducts
- ** from inventory quantity_on_hand at the source location, decrements
- ** quantity_allocated, updates order_line.quantity_picked, and when all picks
- ** for an order complete, advances the order to PICKED and creates a PACK task.
- ** Optionally creates a billing activity for 3PL clients.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.completion;
 
 
@@ -12,6 +10,17 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.CartonStatus;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -26,20 +35,16 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.CartonStatus;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Completion handler for PICK tasks.  Inserts a PICK transaction, deducts
+ ** from inventory quantity_on_hand at the source location, decrements
+ ** quantity_allocated, updates order_line.quantity_picked, and when all picks
+ ** for an order complete, advances the order to PICKED and creates a PACK task.
+ ** Optionally creates a billing activity for 3PL clients.
+ *******************************************************************************/
 public class PickCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(PickCompletionHandler.class);
@@ -171,9 +176,18 @@ public class PickCompletionHandler extends AbstractTaskCompletionHandler
          BigDecimal currentQoh = ValueUtils.getValueAsBigDecimal(inv.getValue("quantityOnHand"));
          BigDecimal currentAllocated = ValueUtils.getValueAsBigDecimal(inv.getValue("quantityAllocated"));
          BigDecimal currentOnHold = ValueUtils.getValueAsBigDecimal(inv.getValue("quantityOnHold"));
-         if(currentQoh == null) { currentQoh = BigDecimal.ZERO; }
-         if(currentAllocated == null) { currentAllocated = BigDecimal.ZERO; }
-         if(currentOnHold == null) { currentOnHold = BigDecimal.ZERO; }
+         if(currentQoh == null)
+         {
+            currentQoh = BigDecimal.ZERO;
+         }
+         if(currentAllocated == null)
+         {
+            currentAllocated = BigDecimal.ZERO;
+         }
+         if(currentOnHold == null)
+         {
+            currentOnHold = BigDecimal.ZERO;
+         }
 
          BigDecimal newQoh = currentQoh.subtract(quantity);
          BigDecimal newAllocated = currentAllocated.subtract(quantity);
@@ -239,8 +253,14 @@ public class PickCompletionHandler extends AbstractTaskCompletionHandler
          QRecord line = lineQuery.getRecords().get(0);
          BigDecimal currentAllocated = ValueUtils.getValueAsBigDecimal(line.getValue("quantityAllocated"));
          BigDecimal currentBackordered = ValueUtils.getValueAsBigDecimal(line.getValue("quantityBackordered"));
-         if(currentAllocated == null) { currentAllocated = BigDecimal.ZERO; }
-         if(currentBackordered == null) { currentBackordered = BigDecimal.ZERO; }
+         if(currentAllocated == null)
+         {
+            currentAllocated = BigDecimal.ZERO;
+         }
+         if(currentBackordered == null)
+         {
+            currentBackordered = BigDecimal.ZERO;
+         }
 
          new UpdateAction().execute(new UpdateInput(WmsOrderLine.TABLE_NAME).withRecord(new QRecord()
             .withValue("id", orderLineId)

@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the Billing Dashboard widget.
- **
- ** Provides a MULTI_STATISTICS view showing total revenue this period,
- ** unbilled activities count, and invoices by status (Draft/Sent/Paid/Overdue).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -16,6 +15,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.dashboard.QWidgetMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.layout.QIcon;
 
 
+/*******************************************************************************
+ ** MetaData producer for the Billing Dashboard widget.
+ **
+ ** Provides a MULTI_STATISTICS view showing total revenue this period,
+ ** unbilled activities count, and invoices by status (Draft/Sent/Paid/Overdue).
+ *******************************************************************************/
 public class BillingDashboardWidgetProducer extends MetaDataProducer<QWidgetMetaData>
 {
    public static final String NAME = "billingDashboardWidget";

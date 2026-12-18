@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsReturnAuthorization table -- represents a return
- ** merchandise authorization (RMA) tracking the return of items from a
- ** customer order through receipt, inspection, and disposition.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.model;
 
 
@@ -32,6 +32,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsReturnAuthorization table -- represents a return
+ ** merchandise authorization (RMA) tracking the return of items from a
+ ** customer order through receipt, inspection, and disposition.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -156,63 +161,378 @@ public class WmsReturnAuthorization extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsReturnAuthorization withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsReturnAuthorization withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getClientId() { return (this.clientId); }
-   public void setClientId(Integer clientId) { this.clientId = clientId; }
-   public WmsReturnAuthorization withClientId(Integer clientId) { this.clientId = clientId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getRmaNumber() { return (this.rmaNumber); }
-   public void setRmaNumber(String rmaNumber) { this.rmaNumber = rmaNumber; }
-   public WmsReturnAuthorization withRmaNumber(String rmaNumber) { this.rmaNumber = rmaNumber; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public Integer getOriginalOrderId() { return (this.originalOrderId); }
-   public void setOriginalOrderId(Integer originalOrderId) { this.originalOrderId = originalOrderId; }
-   public WmsReturnAuthorization withOriginalOrderId(Integer originalOrderId) { this.originalOrderId = originalOrderId; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public String getCustomerName() { return (this.customerName); }
-   public void setCustomerName(String customerName) { this.customerName = customerName; }
-   public WmsReturnAuthorization withCustomerName(String customerName) { this.customerName = customerName; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public Integer getReasonCodeId() { return (this.reasonCodeId); }
-   public void setReasonCodeId(Integer reasonCodeId) { this.reasonCodeId = reasonCodeId; }
-   public WmsReturnAuthorization withReasonCodeId(Integer reasonCodeId) { this.reasonCodeId = reasonCodeId; return (this); }
+   /*******************************************************************************
+    ** Return the client ID.
+    ******************************************************************************/
+   public Integer getClientId()
+   {
+      return (this.clientId);
+   }
 
-   public Integer getStatusId() { return (this.statusId); }
-   public void setStatusId(Integer statusId) { this.statusId = statusId; }
-   public WmsReturnAuthorization withStatusId(Integer statusId) { this.statusId = statusId; return (this); }
+   /*******************************************************************************
+    ** Set the client ID.
+    ******************************************************************************/
+   public void setClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+   }
 
-   public Instant getAuthorizedDate() { return (this.authorizedDate); }
-   public void setAuthorizedDate(Instant authorizedDate) { this.authorizedDate = authorizedDate; }
-   public WmsReturnAuthorization withAuthorizedDate(Instant authorizedDate) { this.authorizedDate = authorizedDate; return (this); }
+   /*******************************************************************************
+    ** Set the client ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+      return (this);
+   }
 
-   public Instant getExpectedReceiptDate() { return (this.expectedReceiptDate); }
-   public void setExpectedReceiptDate(Instant expectedReceiptDate) { this.expectedReceiptDate = expectedReceiptDate; }
-   public WmsReturnAuthorization withExpectedReceiptDate(Instant expectedReceiptDate) { this.expectedReceiptDate = expectedReceiptDate; return (this); }
+   /*******************************************************************************
+    ** Return the rma number.
+    ******************************************************************************/
+   public String getRmaNumber()
+   {
+      return (this.rmaNumber);
+   }
 
-   public Instant getReceivedDate() { return (this.receivedDate); }
-   public void setReceivedDate(Instant receivedDate) { this.receivedDate = receivedDate; }
-   public WmsReturnAuthorization withReceivedDate(Instant receivedDate) { this.receivedDate = receivedDate; return (this); }
+   /*******************************************************************************
+    ** Set the rma number.
+    ******************************************************************************/
+   public void setRmaNumber(String rmaNumber)
+   {
+      this.rmaNumber = rmaNumber;
+   }
 
-   public Instant getClosedDate() { return (this.closedDate); }
-   public void setClosedDate(Instant closedDate) { this.closedDate = closedDate; }
-   public WmsReturnAuthorization withClosedDate(Instant closedDate) { this.closedDate = closedDate; return (this); }
+   /*******************************************************************************
+    ** Set the rma number and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withRmaNumber(String rmaNumber)
+   {
+      this.rmaNumber = rmaNumber;
+      return (this);
+   }
 
-   public String getNotes() { return (this.notes); }
-   public void setNotes(String notes) { this.notes = notes; }
-   public WmsReturnAuthorization withNotes(String notes) { this.notes = notes; return (this); }
+   /*******************************************************************************
+    ** Return the original order ID.
+    ******************************************************************************/
+   public Integer getOriginalOrderId()
+   {
+      return (this.originalOrderId);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsReturnAuthorization withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the original order ID.
+    ******************************************************************************/
+   public void setOriginalOrderId(Integer originalOrderId)
+   {
+      this.originalOrderId = originalOrderId;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsReturnAuthorization withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the original order ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withOriginalOrderId(Integer originalOrderId)
+   {
+      this.originalOrderId = originalOrderId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the customer name.
+    ******************************************************************************/
+   public String getCustomerName()
+   {
+      return (this.customerName);
+   }
+
+   /*******************************************************************************
+    ** Set the customer name.
+    ******************************************************************************/
+   public void setCustomerName(String customerName)
+   {
+      this.customerName = customerName;
+   }
+
+   /*******************************************************************************
+    ** Set the customer name and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withCustomerName(String customerName)
+   {
+      this.customerName = customerName;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the reason code ID.
+    ******************************************************************************/
+   public Integer getReasonCodeId()
+   {
+      return (this.reasonCodeId);
+   }
+
+   /*******************************************************************************
+    ** Set the reason code ID.
+    ******************************************************************************/
+   public void setReasonCodeId(Integer reasonCodeId)
+   {
+      this.reasonCodeId = reasonCodeId;
+   }
+
+   /*******************************************************************************
+    ** Set the reason code ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withReasonCodeId(Integer reasonCodeId)
+   {
+      this.reasonCodeId = reasonCodeId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the status ID.
+    ******************************************************************************/
+   public Integer getStatusId()
+   {
+      return (this.statusId);
+   }
+
+   /*******************************************************************************
+    ** Set the status ID.
+    ******************************************************************************/
+   public void setStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+   }
+
+   /*******************************************************************************
+    ** Set the status ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the authorized date.
+    ******************************************************************************/
+   public Instant getAuthorizedDate()
+   {
+      return (this.authorizedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the authorized date.
+    ******************************************************************************/
+   public void setAuthorizedDate(Instant authorizedDate)
+   {
+      this.authorizedDate = authorizedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the authorized date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withAuthorizedDate(Instant authorizedDate)
+   {
+      this.authorizedDate = authorizedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the expected receipt date.
+    ******************************************************************************/
+   public Instant getExpectedReceiptDate()
+   {
+      return (this.expectedReceiptDate);
+   }
+
+   /*******************************************************************************
+    ** Set the expected receipt date.
+    ******************************************************************************/
+   public void setExpectedReceiptDate(Instant expectedReceiptDate)
+   {
+      this.expectedReceiptDate = expectedReceiptDate;
+   }
+
+   /*******************************************************************************
+    ** Set the expected receipt date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withExpectedReceiptDate(Instant expectedReceiptDate)
+   {
+      this.expectedReceiptDate = expectedReceiptDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the received date.
+    ******************************************************************************/
+   public Instant getReceivedDate()
+   {
+      return (this.receivedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the received date.
+    ******************************************************************************/
+   public void setReceivedDate(Instant receivedDate)
+   {
+      this.receivedDate = receivedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the received date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withReceivedDate(Instant receivedDate)
+   {
+      this.receivedDate = receivedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the closed date.
+    ******************************************************************************/
+   public Instant getClosedDate()
+   {
+      return (this.closedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the closed date.
+    ******************************************************************************/
+   public void setClosedDate(Instant closedDate)
+   {
+      this.closedDate = closedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the closed date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withClosedDate(Instant closedDate)
+   {
+      this.closedDate = closedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the notes.
+    ******************************************************************************/
+   public String getNotes()
+   {
+      return (this.notes);
+   }
+
+   /*******************************************************************************
+    ** Set the notes.
+    ******************************************************************************/
+   public void setNotes(String notes)
+   {
+      this.notes = notes;
+   }
+
+   /*******************************************************************************
+    ** Set the notes and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withNotes(String notes)
+   {
+      this.notes = notes;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorization withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

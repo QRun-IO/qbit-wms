@@ -1,10 +1,19 @@
-/*******************************************************************************
- ** Unit tests for {@link CompleteTaskStep} inner classes.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -19,18 +28,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link CompleteTaskStep} inner classes.
+ *******************************************************************************/
 class CompleteTaskStepTest extends BaseTest
 {
 
@@ -49,7 +54,7 @@ class CompleteTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.ASSIGNED.getId())
          .withPriority(5)
          .withSourceLocationId(sourceLoc)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -81,7 +86,7 @@ class CompleteTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.ASSIGNED.getId())
          .withPriority(5)
          .withSourceLocationId(sourceLoc)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -112,7 +117,7 @@ class CompleteTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.IN_PROGRESS.getId())
          .withPriority(5)
          .withDestinationLocationId(destLoc)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -149,7 +154,7 @@ class CompleteTaskStepTest extends BaseTest
          .withSourceLocationId(sourceLoc)
          .withDestinationLocationId(destLoc)
          .withQuantityRequested(new BigDecimal("20"))))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -195,7 +200,7 @@ class CompleteTaskStepTest extends BaseTest
          .withSourceLocationId(sourceLoc)
          .withDestinationLocationId(destLoc)
          .withQuantityRequested(new BigDecimal("20"))))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -250,7 +255,7 @@ class CompleteTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.IN_PROGRESS.getId())
          .withPriority(5)
          .withItemId(itemId)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -284,7 +289,7 @@ class CompleteTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.IN_PROGRESS.getId())
          .withPriority(5)
          .withItemId(itemId)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -323,7 +328,7 @@ class CompleteTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.IN_PROGRESS.getId())
          .withPriority(5)
          .withItemId(itemId)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 

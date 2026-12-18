@@ -1,13 +1,16 @@
-/*******************************************************************************
- ** QRecord Entity for WmsInvoice table -- represents a billing invoice sent
- ** to a 3PL client for warehouse services rendered during a billing period.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.billing.model;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
+import com.kingsrook.qbits.wms.core.model.WmsClient;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
@@ -23,10 +26,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
-import com.kingsrook.qbits.wms.core.model.WmsClient;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsInvoice table -- represents a billing invoice sent
+ ** to a 3PL client for warehouse services rendered during a billing period.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -151,71 +156,428 @@ public class WmsInvoice extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsInvoice withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getClientId() { return (this.clientId); }
-   public void setClientId(Integer clientId) { this.clientId = clientId; }
-   public WmsInvoice withClientId(Integer clientId) { this.clientId = clientId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public String getInvoiceNumber() { return (this.invoiceNumber); }
-   public void setInvoiceNumber(String invoiceNumber) { this.invoiceNumber = invoiceNumber; }
-   public WmsInvoice withInvoiceNumber(String invoiceNumber) { this.invoiceNumber = invoiceNumber; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsInvoice withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public LocalDate getBillingPeriodStart() { return (this.billingPeriodStart); }
-   public void setBillingPeriodStart(LocalDate billingPeriodStart) { this.billingPeriodStart = billingPeriodStart; }
-   public WmsInvoice withBillingPeriodStart(LocalDate billingPeriodStart) { this.billingPeriodStart = billingPeriodStart; return (this); }
+   /*******************************************************************************
+    ** Return the client ID.
+    ******************************************************************************/
+   public Integer getClientId()
+   {
+      return (this.clientId);
+   }
 
-   public LocalDate getBillingPeriodEnd() { return (this.billingPeriodEnd); }
-   public void setBillingPeriodEnd(LocalDate billingPeriodEnd) { this.billingPeriodEnd = billingPeriodEnd; }
-   public WmsInvoice withBillingPeriodEnd(LocalDate billingPeriodEnd) { this.billingPeriodEnd = billingPeriodEnd; return (this); }
+   /*******************************************************************************
+    ** Set the client ID.
+    ******************************************************************************/
+   public void setClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+   }
 
-   public BigDecimal getSubtotal() { return (this.subtotal); }
-   public void setSubtotal(BigDecimal subtotal) { this.subtotal = subtotal; }
-   public WmsInvoice withSubtotal(BigDecimal subtotal) { this.subtotal = subtotal; return (this); }
+   /*******************************************************************************
+    ** Set the client ID and return this record.
+    ******************************************************************************/
+   public WmsInvoice withClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+      return (this);
+   }
 
-   public BigDecimal getTax() { return (this.tax); }
-   public void setTax(BigDecimal tax) { this.tax = tax; }
-   public WmsInvoice withTax(BigDecimal tax) { this.tax = tax; return (this); }
+   /*******************************************************************************
+    ** Return the invoice number.
+    ******************************************************************************/
+   public String getInvoiceNumber()
+   {
+      return (this.invoiceNumber);
+   }
 
-   public BigDecimal getTotal() { return (this.total); }
-   public void setTotal(BigDecimal total) { this.total = total; }
-   public WmsInvoice withTotal(BigDecimal total) { this.total = total; return (this); }
+   /*******************************************************************************
+    ** Set the invoice number.
+    ******************************************************************************/
+   public void setInvoiceNumber(String invoiceNumber)
+   {
+      this.invoiceNumber = invoiceNumber;
+   }
 
-   public Integer getStatusId() { return (this.statusId); }
-   public void setStatusId(Integer statusId) { this.statusId = statusId; }
-   public WmsInvoice withStatusId(Integer statusId) { this.statusId = statusId; return (this); }
+   /*******************************************************************************
+    ** Set the invoice number and return this record.
+    ******************************************************************************/
+   public WmsInvoice withInvoiceNumber(String invoiceNumber)
+   {
+      this.invoiceNumber = invoiceNumber;
+      return (this);
+   }
 
-   public Instant getGeneratedDate() { return (this.generatedDate); }
-   public void setGeneratedDate(Instant generatedDate) { this.generatedDate = generatedDate; }
-   public WmsInvoice withGeneratedDate(Instant generatedDate) { this.generatedDate = generatedDate; return (this); }
+   /*******************************************************************************
+    ** Return the billing period start.
+    ******************************************************************************/
+   public LocalDate getBillingPeriodStart()
+   {
+      return (this.billingPeriodStart);
+   }
 
-   public Instant getSentDate() { return (this.sentDate); }
-   public void setSentDate(Instant sentDate) { this.sentDate = sentDate; }
-   public WmsInvoice withSentDate(Instant sentDate) { this.sentDate = sentDate; return (this); }
+   /*******************************************************************************
+    ** Set the billing period start.
+    ******************************************************************************/
+   public void setBillingPeriodStart(LocalDate billingPeriodStart)
+   {
+      this.billingPeriodStart = billingPeriodStart;
+   }
 
-   public LocalDate getDueDate() { return (this.dueDate); }
-   public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
-   public WmsInvoice withDueDate(LocalDate dueDate) { this.dueDate = dueDate; return (this); }
+   /*******************************************************************************
+    ** Set the billing period start and return this record.
+    ******************************************************************************/
+   public WmsInvoice withBillingPeriodStart(LocalDate billingPeriodStart)
+   {
+      this.billingPeriodStart = billingPeriodStart;
+      return (this);
+   }
 
-   public Instant getPaidDate() { return (this.paidDate); }
-   public void setPaidDate(Instant paidDate) { this.paidDate = paidDate; }
-   public WmsInvoice withPaidDate(Instant paidDate) { this.paidDate = paidDate; return (this); }
+   /*******************************************************************************
+    ** Return the billing period end.
+    ******************************************************************************/
+   public LocalDate getBillingPeriodEnd()
+   {
+      return (this.billingPeriodEnd);
+   }
 
-   public String getNotes() { return (this.notes); }
-   public void setNotes(String notes) { this.notes = notes; }
-   public WmsInvoice withNotes(String notes) { this.notes = notes; return (this); }
+   /*******************************************************************************
+    ** Set the billing period end.
+    ******************************************************************************/
+   public void setBillingPeriodEnd(LocalDate billingPeriodEnd)
+   {
+      this.billingPeriodEnd = billingPeriodEnd;
+   }
 
-   public String getExternalInvoiceId() { return (this.externalInvoiceId); }
-   public void setExternalInvoiceId(String externalInvoiceId) { this.externalInvoiceId = externalInvoiceId; }
-   public WmsInvoice withExternalInvoiceId(String externalInvoiceId) { this.externalInvoiceId = externalInvoiceId; return (this); }
+   /*******************************************************************************
+    ** Set the billing period end and return this record.
+    ******************************************************************************/
+   public WmsInvoice withBillingPeriodEnd(LocalDate billingPeriodEnd)
+   {
+      this.billingPeriodEnd = billingPeriodEnd;
+      return (this);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsInvoice withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Return the subtotal.
+    ******************************************************************************/
+   public BigDecimal getSubtotal()
+   {
+      return (this.subtotal);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsInvoice withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the subtotal.
+    ******************************************************************************/
+   public void setSubtotal(BigDecimal subtotal)
+   {
+      this.subtotal = subtotal;
+   }
+
+   /*******************************************************************************
+    ** Set the subtotal and return this record.
+    ******************************************************************************/
+   public WmsInvoice withSubtotal(BigDecimal subtotal)
+   {
+      this.subtotal = subtotal;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the tax.
+    ******************************************************************************/
+   public BigDecimal getTax()
+   {
+      return (this.tax);
+   }
+
+   /*******************************************************************************
+    ** Set the tax.
+    ******************************************************************************/
+   public void setTax(BigDecimal tax)
+   {
+      this.tax = tax;
+   }
+
+   /*******************************************************************************
+    ** Set the tax and return this record.
+    ******************************************************************************/
+   public WmsInvoice withTax(BigDecimal tax)
+   {
+      this.tax = tax;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the total.
+    ******************************************************************************/
+   public BigDecimal getTotal()
+   {
+      return (this.total);
+   }
+
+   /*******************************************************************************
+    ** Set the total.
+    ******************************************************************************/
+   public void setTotal(BigDecimal total)
+   {
+      this.total = total;
+   }
+
+   /*******************************************************************************
+    ** Set the total and return this record.
+    ******************************************************************************/
+   public WmsInvoice withTotal(BigDecimal total)
+   {
+      this.total = total;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the status ID.
+    ******************************************************************************/
+   public Integer getStatusId()
+   {
+      return (this.statusId);
+   }
+
+   /*******************************************************************************
+    ** Set the status ID.
+    ******************************************************************************/
+   public void setStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+   }
+
+   /*******************************************************************************
+    ** Set the status ID and return this record.
+    ******************************************************************************/
+   public WmsInvoice withStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the generated date.
+    ******************************************************************************/
+   public Instant getGeneratedDate()
+   {
+      return (this.generatedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the generated date.
+    ******************************************************************************/
+   public void setGeneratedDate(Instant generatedDate)
+   {
+      this.generatedDate = generatedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the generated date and return this record.
+    ******************************************************************************/
+   public WmsInvoice withGeneratedDate(Instant generatedDate)
+   {
+      this.generatedDate = generatedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the sent date.
+    ******************************************************************************/
+   public Instant getSentDate()
+   {
+      return (this.sentDate);
+   }
+
+   /*******************************************************************************
+    ** Set the sent date.
+    ******************************************************************************/
+   public void setSentDate(Instant sentDate)
+   {
+      this.sentDate = sentDate;
+   }
+
+   /*******************************************************************************
+    ** Set the sent date and return this record.
+    ******************************************************************************/
+   public WmsInvoice withSentDate(Instant sentDate)
+   {
+      this.sentDate = sentDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the due date.
+    ******************************************************************************/
+   public LocalDate getDueDate()
+   {
+      return (this.dueDate);
+   }
+
+   /*******************************************************************************
+    ** Set the due date.
+    ******************************************************************************/
+   public void setDueDate(LocalDate dueDate)
+   {
+      this.dueDate = dueDate;
+   }
+
+   /*******************************************************************************
+    ** Set the due date and return this record.
+    ******************************************************************************/
+   public WmsInvoice withDueDate(LocalDate dueDate)
+   {
+      this.dueDate = dueDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the paid date.
+    ******************************************************************************/
+   public Instant getPaidDate()
+   {
+      return (this.paidDate);
+   }
+
+   /*******************************************************************************
+    ** Set the paid date.
+    ******************************************************************************/
+   public void setPaidDate(Instant paidDate)
+   {
+      this.paidDate = paidDate;
+   }
+
+   /*******************************************************************************
+    ** Set the paid date and return this record.
+    ******************************************************************************/
+   public WmsInvoice withPaidDate(Instant paidDate)
+   {
+      this.paidDate = paidDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the notes.
+    ******************************************************************************/
+   public String getNotes()
+   {
+      return (this.notes);
+   }
+
+   /*******************************************************************************
+    ** Set the notes.
+    ******************************************************************************/
+   public void setNotes(String notes)
+   {
+      this.notes = notes;
+   }
+
+   /*******************************************************************************
+    ** Set the notes and return this record.
+    ******************************************************************************/
+   public WmsInvoice withNotes(String notes)
+   {
+      this.notes = notes;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the external invoice ID.
+    ******************************************************************************/
+   public String getExternalInvoiceId()
+   {
+      return (this.externalInvoiceId);
+   }
+
+   /*******************************************************************************
+    ** Set the external invoice ID.
+    ******************************************************************************/
+   public void setExternalInvoiceId(String externalInvoiceId)
+   {
+      this.externalInvoiceId = externalInvoiceId;
+   }
+
+   /*******************************************************************************
+    ** Set the external invoice ID and return this record.
+    ******************************************************************************/
+   public WmsInvoice withExternalInvoiceId(String externalInvoiceId)
+   {
+      this.externalInvoiceId = externalInvoiceId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsInvoice withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsInvoice withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

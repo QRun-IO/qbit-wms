@@ -1,11 +1,16 @@
-/*******************************************************************************
- ** MetaData producer for the WMS QBit.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms;
 
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerMultiOutput;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qqq.backend.core.model.metadata.permissions.PermissionLevel;
@@ -18,9 +23,40 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.utils.CollectionUtils;
 
 
+/*******************************************************************************
+ ** MetaData producer for the WMS QBit.
+ *******************************************************************************/
 public class WmsQBitProducer implements QBitMetaDataProducer<WmsQBitConfig>
 {
+   private static final String VERSION = loadVersion();
    private WmsQBitConfig qBitConfig;
+
+
+   /*******************************************************************************
+    ** Read the artifact version from the Maven-filtered properties resource.
+    *******************************************************************************/
+   private static String loadVersion()
+   {
+      try(InputStream inputStream = WmsQBitProducer.class.getClassLoader().getResourceAsStream("qbit-wms.properties"))
+      {
+         if(inputStream == null)
+         {
+            throw (new IllegalStateException("Missing qbit-wms.properties; build with Maven to generate the artifact version"));
+         }
+         Properties properties = new Properties();
+         properties.load(inputStream);
+         String version = properties.getProperty("version");
+         if(version == null || version.isBlank() || version.contains("${"))
+         {
+            throw (new IllegalStateException("Missing or unfiltered version in qbit-wms.properties; build with Maven"));
+         }
+         return (version);
+      }
+      catch(IOException e)
+      {
+         throw (new IllegalStateException("Could not read the artifact version from qbit-wms.properties", e));
+      }
+   }
 
 
 
@@ -33,7 +69,7 @@ public class WmsQBitProducer implements QBitMetaDataProducer<WmsQBitConfig>
       return new QBitMetaData()
          .withGroupId("com.kingsrook.qbits")
          .withArtifactId("qbit-wms")
-         .withVersion("0.1.0")
+         .withVersion(VERSION)
          .withNamespace(getNamespace())
          .withConfig(getQBitConfig());
    }

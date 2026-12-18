@@ -1,10 +1,13 @@
-/*******************************************************************************
- ** QRecord Entity for WmsZone table.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.ZoneType;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
@@ -15,9 +18,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.producers.MetaDataCustomize
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
-import com.kingsrook.qbits.wms.core.enums.ZoneType;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsZone table.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -101,39 +106,228 @@ public class WmsZone extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsZone withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsZone withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public String getName() { return (this.name); }
-   public void setName(String name) { this.name = name; }
-   public WmsZone withName(String name) { this.name = name; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsZone withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getCode() { return (this.code); }
-   public void setCode(String code) { this.code = code; }
-   public WmsZone withCode(String code) { this.code = code; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public Integer getZoneTypeId() { return (this.zoneTypeId); }
-   public void setZoneTypeId(Integer zoneTypeId) { this.zoneTypeId = zoneTypeId; }
-   public WmsZone withZoneTypeId(Integer zoneTypeId) { this.zoneTypeId = zoneTypeId; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public Integer getPickSequence() { return (this.pickSequence); }
-   public void setPickSequence(Integer pickSequence) { this.pickSequence = pickSequence; }
-   public WmsZone withPickSequence(Integer pickSequence) { this.pickSequence = pickSequence; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsZone withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public Boolean getIsActive() { return (this.isActive); }
-   public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-   public WmsZone withIsActive(Boolean isActive) { this.isActive = isActive; return (this); }
+   /*******************************************************************************
+    ** Return the name.
+    ******************************************************************************/
+   public String getName()
+   {
+      return (this.name);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsZone withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the name.
+    ******************************************************************************/
+   public void setName(String name)
+   {
+      this.name = name;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsZone withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the name and return this record.
+    ******************************************************************************/
+   public WmsZone withName(String name)
+   {
+      this.name = name;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the code.
+    ******************************************************************************/
+   public String getCode()
+   {
+      return (this.code);
+   }
+
+   /*******************************************************************************
+    ** Set the code.
+    ******************************************************************************/
+   public void setCode(String code)
+   {
+      this.code = code;
+   }
+
+   /*******************************************************************************
+    ** Set the code and return this record.
+    ******************************************************************************/
+   public WmsZone withCode(String code)
+   {
+      this.code = code;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the zone type ID.
+    ******************************************************************************/
+   public Integer getZoneTypeId()
+   {
+      return (this.zoneTypeId);
+   }
+
+   /*******************************************************************************
+    ** Set the zone type ID.
+    ******************************************************************************/
+   public void setZoneTypeId(Integer zoneTypeId)
+   {
+      this.zoneTypeId = zoneTypeId;
+   }
+
+   /*******************************************************************************
+    ** Set the zone type ID and return this record.
+    ******************************************************************************/
+   public WmsZone withZoneTypeId(Integer zoneTypeId)
+   {
+      this.zoneTypeId = zoneTypeId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the pick sequence.
+    ******************************************************************************/
+   public Integer getPickSequence()
+   {
+      return (this.pickSequence);
+   }
+
+   /*******************************************************************************
+    ** Set the pick sequence.
+    ******************************************************************************/
+   public void setPickSequence(Integer pickSequence)
+   {
+      this.pickSequence = pickSequence;
+   }
+
+   /*******************************************************************************
+    ** Set the pick sequence and return this record.
+    ******************************************************************************/
+   public WmsZone withPickSequence(Integer pickSequence)
+   {
+      this.pickSequence = pickSequence;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is active.
+    ******************************************************************************/
+   public Boolean getIsActive()
+   {
+      return (this.isActive);
+   }
+
+   /*******************************************************************************
+    ** Set the is active.
+    ******************************************************************************/
+   public void setIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+   }
+
+   /*******************************************************************************
+    ** Set the is active and return this record.
+    ******************************************************************************/
+   public WmsZone withIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsZone withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsZone withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

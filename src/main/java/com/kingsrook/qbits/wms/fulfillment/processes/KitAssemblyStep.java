@@ -1,12 +1,17 @@
-/*******************************************************************************
- ** Backend step for KitAssembly.  Loads the BOM for the selected kit item,
- ** validates component availability, and creates KIT_ASSEMBLE tasks.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
 import java.math.BigDecimal;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsKitBom;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -22,13 +27,13 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsKitBom;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for KitAssembly.  Loads the BOM for the selected kit item,
+ ** validates component availability, and creates KIT_ASSEMBLE tasks.
+ *******************************************************************************/
 public class KitAssemblyStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(KitAssemblyStep.class);

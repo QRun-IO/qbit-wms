@@ -1,10 +1,19 @@
-/*******************************************************************************
- ** Unit tests for {@link InventoryHoldStep}.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
 import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.HoldType;
+import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.exceptions.QUserFacingException;
@@ -13,18 +22,14 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.HoldType;
-import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link InventoryHoldStep}.
+ *******************************************************************************/
 class InventoryHoldStepTest extends BaseTest
 {
 

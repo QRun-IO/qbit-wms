@@ -1,7 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsPurchaseOrderLine table -- individual line items on a
- ** purchase order, tracking expected and received quantities per item.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving.model;
 
 
@@ -22,6 +23,10 @@ import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMeta
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsPurchaseOrderLine table -- individual line items on a
+ ** purchase order, tracking expected and received quantities per item.
+ *******************************************************************************/
 @QMetaDataProducingEntity(tableMetaDataCustomizer = WmsPurchaseOrderLine.TableMetaDataCustomizer.class, producePossibleValueSource = true, produceTableMetaData = true)
 public class WmsPurchaseOrderLine extends QRecordEntity
 {
@@ -107,51 +112,303 @@ public class WmsPurchaseOrderLine extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsPurchaseOrderLine withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getPurchaseOrderId() { return (this.purchaseOrderId); }
-   public void setPurchaseOrderId(Integer purchaseOrderId) { this.purchaseOrderId = purchaseOrderId; }
-   public WmsPurchaseOrderLine withPurchaseOrderId(Integer purchaseOrderId) { this.purchaseOrderId = purchaseOrderId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getItemId() { return (this.itemId); }
-   public void setItemId(Integer itemId) { this.itemId = itemId; }
-   public WmsPurchaseOrderLine withItemId(Integer itemId) { this.itemId = itemId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getExpectedQuantity() { return (this.expectedQuantity); }
-   public void setExpectedQuantity(Integer expectedQuantity) { this.expectedQuantity = expectedQuantity; }
-   public WmsPurchaseOrderLine withExpectedQuantity(Integer expectedQuantity) { this.expectedQuantity = expectedQuantity; return (this); }
+   /*******************************************************************************
+    ** Return the purchase order ID.
+    ******************************************************************************/
+   public Integer getPurchaseOrderId()
+   {
+      return (this.purchaseOrderId);
+   }
 
-   public Integer getReceivedQuantity() { return (this.receivedQuantity); }
-   public void setReceivedQuantity(Integer receivedQuantity) { this.receivedQuantity = receivedQuantity; }
-   public WmsPurchaseOrderLine withReceivedQuantity(Integer receivedQuantity) { this.receivedQuantity = receivedQuantity; return (this); }
+   /*******************************************************************************
+    ** Set the purchase order ID.
+    ******************************************************************************/
+   public void setPurchaseOrderId(Integer purchaseOrderId)
+   {
+      this.purchaseOrderId = purchaseOrderId;
+   }
 
-   public Integer getUomId() { return (this.uomId); }
-   public void setUomId(Integer uomId) { this.uomId = uomId; }
-   public WmsPurchaseOrderLine withUomId(Integer uomId) { this.uomId = uomId; return (this); }
+   /*******************************************************************************
+    ** Set the purchase order ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withPurchaseOrderId(Integer purchaseOrderId)
+   {
+      this.purchaseOrderId = purchaseOrderId;
+      return (this);
+   }
 
-   public Integer getLineNumber() { return (this.lineNumber); }
-   public void setLineNumber(Integer lineNumber) { this.lineNumber = lineNumber; }
-   public WmsPurchaseOrderLine withLineNumber(Integer lineNumber) { this.lineNumber = lineNumber; return (this); }
+   /*******************************************************************************
+    ** Return the item ID.
+    ******************************************************************************/
+   public Integer getItemId()
+   {
+      return (this.itemId);
+   }
 
-   public Integer getStatusId() { return (this.statusId); }
-   public void setStatusId(Integer statusId) { this.statusId = statusId; }
-   public WmsPurchaseOrderLine withStatusId(Integer statusId) { this.statusId = statusId; return (this); }
+   /*******************************************************************************
+    ** Set the item ID.
+    ******************************************************************************/
+   public void setItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+   }
 
-   public BigDecimal getOverReceiveTolerancePct() { return (this.overReceiveTolerancePct); }
-   public void setOverReceiveTolerancePct(BigDecimal overReceiveTolerancePct) { this.overReceiveTolerancePct = overReceiveTolerancePct; }
-   public WmsPurchaseOrderLine withOverReceiveTolerancePct(BigDecimal overReceiveTolerancePct) { this.overReceiveTolerancePct = overReceiveTolerancePct; return (this); }
+   /*******************************************************************************
+    ** Set the item ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+      return (this);
+   }
 
-   public BigDecimal getUnderReceiveTolerancePct() { return (this.underReceiveTolerancePct); }
-   public void setUnderReceiveTolerancePct(BigDecimal underReceiveTolerancePct) { this.underReceiveTolerancePct = underReceiveTolerancePct; }
-   public WmsPurchaseOrderLine withUnderReceiveTolerancePct(BigDecimal underReceiveTolerancePct) { this.underReceiveTolerancePct = underReceiveTolerancePct; return (this); }
+   /*******************************************************************************
+    ** Return the expected quantity.
+    ******************************************************************************/
+   public Integer getExpectedQuantity()
+   {
+      return (this.expectedQuantity);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsPurchaseOrderLine withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the expected quantity.
+    ******************************************************************************/
+   public void setExpectedQuantity(Integer expectedQuantity)
+   {
+      this.expectedQuantity = expectedQuantity;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsPurchaseOrderLine withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the expected quantity and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withExpectedQuantity(Integer expectedQuantity)
+   {
+      this.expectedQuantity = expectedQuantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the received quantity.
+    ******************************************************************************/
+   public Integer getReceivedQuantity()
+   {
+      return (this.receivedQuantity);
+   }
+
+   /*******************************************************************************
+    ** Set the received quantity.
+    ******************************************************************************/
+   public void setReceivedQuantity(Integer receivedQuantity)
+   {
+      this.receivedQuantity = receivedQuantity;
+   }
+
+   /*******************************************************************************
+    ** Set the received quantity and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withReceivedQuantity(Integer receivedQuantity)
+   {
+      this.receivedQuantity = receivedQuantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the uom ID.
+    ******************************************************************************/
+   public Integer getUomId()
+   {
+      return (this.uomId);
+   }
+
+   /*******************************************************************************
+    ** Set the uom ID.
+    ******************************************************************************/
+   public void setUomId(Integer uomId)
+   {
+      this.uomId = uomId;
+   }
+
+   /*******************************************************************************
+    ** Set the uom ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withUomId(Integer uomId)
+   {
+      this.uomId = uomId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the line number.
+    ******************************************************************************/
+   public Integer getLineNumber()
+   {
+      return (this.lineNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the line number.
+    ******************************************************************************/
+   public void setLineNumber(Integer lineNumber)
+   {
+      this.lineNumber = lineNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the line number and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withLineNumber(Integer lineNumber)
+   {
+      this.lineNumber = lineNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the status ID.
+    ******************************************************************************/
+   public Integer getStatusId()
+   {
+      return (this.statusId);
+   }
+
+   /*******************************************************************************
+    ** Set the status ID.
+    ******************************************************************************/
+   public void setStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+   }
+
+   /*******************************************************************************
+    ** Set the status ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the over receive tolerance pct.
+    ******************************************************************************/
+   public BigDecimal getOverReceiveTolerancePct()
+   {
+      return (this.overReceiveTolerancePct);
+   }
+
+   /*******************************************************************************
+    ** Set the over receive tolerance pct.
+    ******************************************************************************/
+   public void setOverReceiveTolerancePct(BigDecimal overReceiveTolerancePct)
+   {
+      this.overReceiveTolerancePct = overReceiveTolerancePct;
+   }
+
+   /*******************************************************************************
+    ** Set the over receive tolerance pct and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withOverReceiveTolerancePct(BigDecimal overReceiveTolerancePct)
+   {
+      this.overReceiveTolerancePct = overReceiveTolerancePct;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the under receive tolerance pct.
+    ******************************************************************************/
+   public BigDecimal getUnderReceiveTolerancePct()
+   {
+      return (this.underReceiveTolerancePct);
+   }
+
+   /*******************************************************************************
+    ** Set the under receive tolerance pct.
+    ******************************************************************************/
+   public void setUnderReceiveTolerancePct(BigDecimal underReceiveTolerancePct)
+   {
+      this.underReceiveTolerancePct = underReceiveTolerancePct;
+   }
+
+   /*******************************************************************************
+    ** Set the under receive tolerance pct and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withUnderReceiveTolerancePct(BigDecimal underReceiveTolerancePct)
+   {
+      this.underReceiveTolerancePct = underReceiveTolerancePct;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrderLine withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

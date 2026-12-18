@@ -1,19 +1,24 @@
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+package com.kingsrook.qbits.wms.tasks.completion;
+
+
+import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.logging.QLogger;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
+import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
+
+
 /*******************************************************************************
  ** Completion handler for REPLENISH tasks.  Moves inventory from source
  ** location to pick face location.  Inserts a REPLENISH transaction, deducts
  ** from source, and adds to destination (perpetual inventory).
  *******************************************************************************/
-package com.kingsrook.qbits.wms.tasks.completion;
-
-
-import java.math.BigDecimal;
-import com.kingsrook.qqq.backend.core.exceptions.QException;
-import com.kingsrook.qqq.backend.core.logging.QLogger;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
-
-
 public class ReplenishCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(ReplenishCompletionHandler.class);

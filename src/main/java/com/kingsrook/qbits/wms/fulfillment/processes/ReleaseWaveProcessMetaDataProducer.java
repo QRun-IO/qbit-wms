@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the ReleaseWave process.  Releases a planned wave,
- ** advancing it to RELEASED status and generating PICK tasks for all order
- ** lines within the wave.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ReleaseWave process.  Releases a planned wave,
+ ** advancing it to RELEASED status and generating PICK tasks for all order
+ ** lines within the wave.
+ *******************************************************************************/
 public class ReleaseWaveProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsReleaseWave";

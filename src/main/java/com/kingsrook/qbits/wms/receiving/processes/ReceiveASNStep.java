@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Backend step for ReceiveASN.  Contains two named backend steps: "loadASN"
- ** queries and validates an advance ship notice, while "processASNReceipt"
- ** creates receipt records, receipt lines with actual vs expected quantities,
- ** updates ASN status, creates PUTAWAY tasks, and updates linked PO lines.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
@@ -11,6 +10,15 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
+import com.kingsrook.qbits.wms.core.enums.QcStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptType;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
@@ -33,18 +41,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
-import com.kingsrook.qbits.wms.core.enums.QcStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptType;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for ReceiveASN.  Contains two named backend steps: "loadASN"
+ ** queries and validates an advance ship notice, while "processASNReceipt"
+ ** creates receipt records, receipt lines with actual vs expected quantities,
+ ** updates ASN status, creates PUTAWAY tasks, and updates linked PO lines.
+ *******************************************************************************/
 public class ReceiveASNStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ReceiveASNStep.class);

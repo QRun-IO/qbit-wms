@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the AllocateOrders process.  Provides a frontend step
- ** to select PENDING orders filtered by priority, ship-by date, and status,
- ** then a backend step that allocates inventory for each order line.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the AllocateOrders process.  Provides a frontend step
+ ** to select PENDING orders filtered by priority, ship-by date, and status,
+ ** then a backend step that allocates inventory for each order line.
+ *******************************************************************************/
 public class AllocateOrdersProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsAllocateOrders";

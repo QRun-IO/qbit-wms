@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** Backend step for BlindReceive.  Creates a receipt without an associated
- ** purchase order (blind/unexpected receipt).  Creates RECEIVE inventory
- ** transactions and PUTAWAY tasks with directed putaway locations.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
@@ -10,6 +10,15 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.QcStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptType;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -27,18 +36,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.QcStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptType;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for BlindReceive.  Creates a receipt without an associated
+ ** purchase order (blind/unexpected receipt).  Creates RECEIVE inventory
+ ** transactions and PUTAWAY tasks with directed putaway locations.
+ *******************************************************************************/
 public class BlindReceiveStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(BlindReceiveStep.class);

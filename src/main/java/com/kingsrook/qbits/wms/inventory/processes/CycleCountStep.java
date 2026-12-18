@@ -1,14 +1,21 @@
-/*******************************************************************************
- ** Backend step for CreateCycleCount.  Queries wms_inventory for target items
- ** and locations, creates a wms_cycle_count record and wms_cycle_count_line
- ** records, and generates one COUNT wms_task per line.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -26,16 +33,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for CreateCycleCount.  Queries wms_inventory for target items
+ ** and locations, creates a wms_cycle_count record and wms_cycle_count_line
+ ** records, and generates one COUNT wms_task per line.
+ *******************************************************************************/
 public class CycleCountStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(CycleCountStep.class);
@@ -71,7 +76,7 @@ public class CycleCountStep implements BackendStep
          .withValue("cycleCountStatusId", CycleCountStatus.IN_PROGRESS.getPossibleValueId())
          .withValue("startedDate", Instant.now())
          .withValue("assignedTo", assignedTo)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer cycleCountId = cycleCountRecord.getValueInteger("id");
 
@@ -127,7 +132,7 @@ public class CycleCountStep implements BackendStep
             .withValue("lotNumber", inv.getValueString("lotNumber"))
             .withValue("expectedQuantity", expectedQty)
             .withValue("status", "PENDING")))
-         .getRecords().get(0);
+            .getRecords().get(0);
 
          Integer lineId = lineRecord.getValueInteger("id");
          lineCount++;
@@ -149,7 +154,7 @@ public class CycleCountStep implements BackendStep
             .withValue("isBlindCount", false)
             .withValue("recountRequired", false)
             .withValue("notes", "Count task for cycle count " + cycleCountId)))
-         .getRecords().get(0);
+            .getRecords().get(0);
 
          Integer taskId = taskRecord.getValueInteger("id");
          taskCount++;

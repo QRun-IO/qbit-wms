@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the ReceiveReturn process.  Receives returned items
- ** against an RMA, creates return receipt records, and inserts a RETURN
- ** inventory transaction at a quarantine location.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ReceiveReturn process.  Receives returned items
+ ** against an RMA, creates return receipt records, and inserts a RETURN
+ ** inventory transaction at a quarantine location.
+ *******************************************************************************/
 public class ReceiveReturnProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsReceiveReturn";

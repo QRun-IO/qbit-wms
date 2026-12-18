@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** Default (placeholder) implementation of CarrierAdapter.  Returns synthetic
- ** tracking numbers using System.nanoTime().  Replace with a real carrier
- ** integration for production use.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.shipping;
 
 
@@ -11,6 +11,11 @@ import com.kingsrook.qqq.backend.core.logging.QLogger;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Default (placeholder) implementation of CarrierAdapter.  Returns synthetic
+ ** tracking numbers using System.nanoTime().  Replace with a real carrier
+ ** integration for production use.
+ *******************************************************************************/
 public class DefaultCarrierAdapter implements CarrierAdapter
 {
    private static final QLogger LOG = QLogger.getLogger(DefaultCarrierAdapter.class);

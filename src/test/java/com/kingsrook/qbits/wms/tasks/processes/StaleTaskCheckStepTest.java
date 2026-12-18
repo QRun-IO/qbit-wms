@@ -1,11 +1,17 @@
-/*******************************************************************************
- ** Unit tests for {@link StaleTaskCheckStep}.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -14,14 +20,13 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link StaleTaskCheckStep}.
+ *******************************************************************************/
 class StaleTaskCheckStepTest extends BaseTest
 {
 
@@ -43,7 +48,7 @@ class StaleTaskCheckStepTest extends BaseTest
          .withPriority(5)
          .withAssignedTo("worker1")
          .withAssignedDate(Instant.now().minus(60, ChronoUnit.MINUTES))))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -78,7 +83,7 @@ class StaleTaskCheckStepTest extends BaseTest
          .withPriority(5)
          .withAssignedTo("worker1")
          .withAssignedDate(Instant.now().minus(5, ChronoUnit.MINUTES))))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 

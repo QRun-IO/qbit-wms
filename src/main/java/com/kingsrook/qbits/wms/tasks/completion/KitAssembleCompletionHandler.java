@@ -1,15 +1,17 @@
-/*******************************************************************************
- ** Completion handler for KIT_ASSEMBLE tasks.  Deducts component inventory per
- ** the kit BOM, inserts PICK transactions per component and a RECEIVE
- ** transaction for the finished kit, creates inventory for the finished kit,
- ** and optionally creates a billing activity for 3PL clients.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.completion;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsKitBom;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -22,12 +24,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsKitBom;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Completion handler for KIT_ASSEMBLE tasks.  Deducts component inventory per
+ ** the kit BOM, inserts PICK transactions per component and a RECEIVE
+ ** transaction for the finished kit, creates inventory for the finished kit,
+ ** and optionally creates a billing activity for 3PL clients.
+ *******************************************************************************/
 public class KitAssembleCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(KitAssembleCompletionHandler.class);

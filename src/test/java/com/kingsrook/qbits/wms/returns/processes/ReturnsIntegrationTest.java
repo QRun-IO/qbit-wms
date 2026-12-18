@@ -1,10 +1,17 @@
-/*******************************************************************************
- ** Integration tests for returns processes: create RMA, receive return,
- ** inspect, and disposition.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
 import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
@@ -12,16 +19,14 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Integration tests for returns processes: create RMA, receive return,
+ ** inspect, and disposition.
+ *******************************************************************************/
 class ReturnsIntegrationTest extends BaseTest
 {
 

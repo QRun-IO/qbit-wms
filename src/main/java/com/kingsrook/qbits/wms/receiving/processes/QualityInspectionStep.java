@@ -1,16 +1,19 @@
-/*******************************************************************************
- ** Backend step for QualityInspection.  Contains two named backend steps:
- ** "loadForInspection" loads a receipt line and validates it is pending QC,
- ** while "recordInspection" creates a QC_INSPECT task with the result and
- ** immediately completes it via the TaskCompletionDispatcher.  The
- ** QcInspectTaskCompletionHandler handles releasing or holding the PUTAWAY.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.QcStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.tasks.completion.TaskCompletionDispatcher;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
@@ -27,14 +30,16 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.QcStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.tasks.completion.TaskCompletionDispatcher;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for QualityInspection.  Contains two named backend steps:
+ ** "loadForInspection" loads a receipt line and validates it is pending QC,
+ ** while "recordInspection" creates a QC_INSPECT task with the result and
+ ** immediately completes it via the TaskCompletionDispatcher.  The
+ ** QcInspectTaskCompletionHandler handles releasing or holding the PUTAWAY.
+ *******************************************************************************/
 public class QualityInspectionStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(QualityInspectionStep.class);

@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the CreateCycleCount process.  Generates a count plan
- ** with lines for selected locations and creates COUNT tasks that enter the
- ** task queue for worker assignment.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
@@ -27,6 +27,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the CreateCycleCount process.  Generates a count plan
+ ** with lines for selected locations and creates COUNT tasks that enter the
+ ** task queue for worker assignment.
+ *******************************************************************************/
 public class CycleCountProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsCreateCycleCount";

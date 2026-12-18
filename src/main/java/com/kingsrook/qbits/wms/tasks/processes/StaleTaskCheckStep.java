@@ -1,14 +1,16 @@
-/*******************************************************************************
- ** Backend step for the StaleTaskCheck scheduled process.  Finds ASSIGNED tasks
- ** whose assignedDate is older than the configured threshold and unassigns them
- ** back to PENDING status.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -23,11 +25,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for the StaleTaskCheck scheduled process.  Finds ASSIGNED tasks
+ ** whose assignedDate is older than the configured threshold and unassigns them
+ ** back to PENDING status.
+ *******************************************************************************/
 public class StaleTaskCheckStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(StaleTaskCheckStep.class);

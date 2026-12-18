@@ -1,16 +1,21 @@
-/*******************************************************************************
- ** Completion handler for LOAD tasks.  Handles the final step in the outbound
- ** fulfillment pipeline: updates carton statuses to SHIPPED, sets
- ** order_line.quantity_shipped, inserts a SHIP inventory transaction (perpetual
- ** inventory), updates order.status to SHIPPED, and optionally creates a
- ** billing activity for 3PL clients.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.completion;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.CartonStatus;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -25,16 +30,16 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.CartonStatus;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Completion handler for LOAD tasks.  Handles the final step in the outbound
+ ** fulfillment pipeline: updates carton statuses to SHIPPED, sets
+ ** order_line.quantity_shipped, inserts a SHIP inventory transaction (perpetual
+ ** inventory), updates order.status to SHIPPED, and optionally creates a
+ ** billing activity for 3PL clients.
+ *******************************************************************************/
 public class LoadCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(LoadCompletionHandler.class);

@@ -1,17 +1,12 @@
-/*******************************************************************************
- ** Sanity tests for BaseTest helper methods.
- ** Verifies that each helper inserts correctly and returns valid records.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms;
 
 
 import java.math.BigDecimal;
-import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
-import com.kingsrook.qqq.backend.core.context.QContext;
-import com.kingsrook.qqq.backend.core.exceptions.QException;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
-import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
 import com.kingsrook.qbits.wms.core.enums.CycleCountType;
 import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
@@ -25,10 +20,20 @@ import com.kingsrook.qbits.wms.core.model.WmsLocation;
 import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qbits.wms.core.model.WmsZone;
+import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
+import com.kingsrook.qqq.backend.core.context.QContext;
+import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
+import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Sanity tests for BaseTest helper methods.
+ ** Verifies that each helper inserts correctly and returns valid records.
+ *******************************************************************************/
 class BaseTestSanityTest extends BaseTest
 {
 

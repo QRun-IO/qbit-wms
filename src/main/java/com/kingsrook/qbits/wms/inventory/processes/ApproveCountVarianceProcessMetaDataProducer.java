@@ -1,11 +1,12 @@
-/*******************************************************************************
- ** MetaData producer for the ApproveCountVariance process.  Supervisor reviews
- ** cycle count variances and either approves them (adjusting inventory) or
- ** rejects them (triggering a recount).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
+import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -18,9 +19,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ApproveCountVariance process.  Supervisor reviews
+ ** cycle count variances and either approves them (adjusting inventory) or
+ ** rejects them (triggering a recount).
+ *******************************************************************************/
 public class ApproveCountVarianceProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsApproveCountVariance";

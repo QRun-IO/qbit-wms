@@ -1,19 +1,27 @@
-/*******************************************************************************
- ** Unit tests for WmsReturnReceiptLine entity.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.model;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qqq.backend.core.context.QContext;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsReturnReceiptLine entity.
+ *******************************************************************************/
 class WmsReturnReceiptLineTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify table name constant is correct.
+    ******************************************************************************/
    @Test
    void testTableName_constant_isCorrect()
    {
@@ -22,6 +30,9 @@ class WmsReturnReceiptLineTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify fluent setters chaining returns same instance.
+    ******************************************************************************/
    @Test
    void testFluentSetters_chaining_returnsSameInstance()
    {
@@ -39,6 +50,9 @@ class WmsReturnReceiptLineTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord round trip all fields values preserved.
+    ******************************************************************************/
    @Test
    void testQRecordRoundTrip_allFields_valuesPreserved()
    {
@@ -59,6 +73,9 @@ class WmsReturnReceiptLineTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify table meta data customizer has sections.
+    ******************************************************************************/
    @Test
    void testTableMetaDataCustomizer_hasSections() throws Exception
    {

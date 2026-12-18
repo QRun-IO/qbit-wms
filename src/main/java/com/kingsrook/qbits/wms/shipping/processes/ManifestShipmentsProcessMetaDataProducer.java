@@ -1,7 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the ManifestShipments process.  Gathers unmanifested
- ** shipments for a carrier, creates a manifest, and closes it.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.shipping.processes;
 
 
@@ -19,6 +20,10 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ManifestShipments process.  Gathers unmanifested
+ ** shipments for a carrier, creates a manifest, and closes it.
+ *******************************************************************************/
 public class ManifestShipmentsProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsManifestShipments";

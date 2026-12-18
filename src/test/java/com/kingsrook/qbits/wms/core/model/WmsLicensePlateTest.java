@@ -1,19 +1,27 @@
-/*******************************************************************************
- ** Unit tests for WmsLicensePlate entity.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
 import java.time.Instant;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsLicensePlate entity.
+ *******************************************************************************/
 class WmsLicensePlateTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify table name constant is correct.
+    ******************************************************************************/
    @Test
    void testTableName_constant_isCorrect()
    {
@@ -22,6 +30,9 @@ class WmsLicensePlateTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify default constructor new instance all fields null.
+    ******************************************************************************/
    @Test
    void testDefaultConstructor_newInstance_allFieldsNull()
    {
@@ -32,6 +43,9 @@ class WmsLicensePlateTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify fluent setters chaining returns same instance.
+    ******************************************************************************/
    @Test
    void testFluentSetters_chaining_returnsSameInstance()
    {
@@ -52,6 +66,9 @@ class WmsLicensePlateTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord round trip all fields values preserved.
+    ******************************************************************************/
    @Test
    void testQRecordRoundTrip_allFields_valuesPreserved()
    {
@@ -84,6 +101,9 @@ class WmsLicensePlateTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord constructor empty record all fields null.
+    ******************************************************************************/
    @Test
    void testQRecordConstructor_emptyRecord_allFieldsNull()
    {
@@ -101,6 +121,9 @@ class WmsLicensePlateTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify insert via helper returns non null ID.
+    ******************************************************************************/
    @Test
    void testInsertViaHelper_returnsNonNullId() throws Exception
    {
@@ -111,6 +134,9 @@ class WmsLicensePlateTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify table exists in qinstance.
+    ******************************************************************************/
    @Test
    void testTableExists_inQInstance()
    {

@@ -1,15 +1,24 @@
-/*******************************************************************************
- ** Backend step for DispositionReturn.  Sets disposition on a return receipt
- ** line.  For RESTOCK dispositions, creates a RETURN_PUTAWAY task.  For SCRAP,
- ** inserts a SCRAP transaction (perpetual inventory).  Updates the parent RMA
- ** status to DISPOSITIONED.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.Disposition;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
@@ -23,19 +32,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.Disposition;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for DispositionReturn.  Sets disposition on a return receipt
+ ** line.  For RESTOCK dispositions, creates a RETURN_PUTAWAY task.  For SCRAP,
+ ** inserts a SCRAP transaction (perpetual inventory).  Updates the parent RMA
+ ** status to DISPOSITIONED.
+ *******************************************************************************/
 public class DispositionReturnStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(DispositionReturnStep.class);

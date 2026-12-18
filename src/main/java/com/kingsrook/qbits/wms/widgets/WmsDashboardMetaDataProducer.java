@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the WMS Dashboard application.
- **
- ** Creates a QAppMetaData that assembles all Phase 1 dashboard widgets into
- ** a single dashboard view accessible from the navigation.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -15,6 +14,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.layout.QAppMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.layout.QIcon;
 
 
+/*******************************************************************************
+ ** MetaData producer for the WMS Dashboard application.
+ **
+ ** Creates a QAppMetaData that assembles all Phase 1 dashboard widgets into
+ ** a single dashboard view accessible from the navigation.
+ *******************************************************************************/
 public class WmsDashboardMetaDataProducer extends MetaDataProducer<QAppMetaData>
 {
    public static final String NAME = "wmsDashboard";

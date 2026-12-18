@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the GenerateInvoice process.  Provides a frontend step
- ** to select client and billing period, then a backend step that queries unbilled
- ** billing activities, applies rates from the active rate card, and creates an
- ** invoice with line items.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.billing.processes;
 
 
@@ -21,6 +20,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the GenerateInvoice process.  Provides a frontend step
+ ** to select client and billing period, then a backend step that queries unbilled
+ ** billing activities, applies rates from the active rate card, and creates an
+ ** invoice with line items.
+ *******************************************************************************/
 public class GenerateInvoiceProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsGenerateInvoice";

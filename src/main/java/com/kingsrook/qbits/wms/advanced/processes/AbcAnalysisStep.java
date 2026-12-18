@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Backend step for AbcAnalysis.  Pulls order line history, calculates total
- ** quantity ordered per item, sorts by velocity descending, assigns A/B/C
- ** classification (top 20% = A, next 30% = B, bottom 50% = C), and updates
- ** wmsItem.velocityClassId.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
@@ -13,6 +12,9 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.core.enums.VelocityClass;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -26,12 +28,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.VelocityClass;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for AbcAnalysis.  Pulls order line history, calculates total
+ ** quantity ordered per item, sorts by velocity descending, assigns A/B/C
+ ** classification (top 20% = A, next 30% = B, bottom 50% = C), and updates
+ ** wmsItem.velocityClassId.
+ *******************************************************************************/
 public class AbcAnalysisStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(AbcAnalysisStep.class);

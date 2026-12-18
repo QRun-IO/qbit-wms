@@ -1,13 +1,14 @@
-/*******************************************************************************
- ** Backend "find" step for CreateWave.  Queries ALLOCATED orders matching the
- ** wave criteria (carrier, service level, ship-by date) and makes them
- ** available for review on the next frontend step.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
 import java.time.LocalDate;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -21,10 +22,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend "find" step for CreateWave.  Queries ALLOCATED orders matching the
+ ** wave criteria (carrier, service level, ship-by date) and makes them
+ ** available for review on the next frontend step.
+ *******************************************************************************/
 public class CreateWaveFindStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(CreateWaveFindStep.class);

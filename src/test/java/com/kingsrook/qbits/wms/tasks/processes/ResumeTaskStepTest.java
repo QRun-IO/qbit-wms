@@ -1,9 +1,15 @@
-/*******************************************************************************
- ** Unit tests for {@link ResumeTaskStep}.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -13,15 +19,14 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link ResumeTaskStep}.
+ *******************************************************************************/
 class ResumeTaskStepTest extends BaseTest
 {
 
@@ -38,7 +43,7 @@ class ResumeTaskStepTest extends BaseTest
          .withTaskTypeId(TaskType.PICK.getId())
          .withTaskStatusId(TaskStatus.PAUSED.getId())
          .withPriority(5)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -68,7 +73,7 @@ class ResumeTaskStepTest extends BaseTest
          .withTaskTypeId(TaskType.PICK.getId())
          .withTaskStatusId(TaskStatus.PENDING.getId())
          .withPriority(5)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 

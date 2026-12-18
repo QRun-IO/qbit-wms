@@ -1,7 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsAsnLine table -- individual line items expected on an
- ** Advanced Shipping Notice, with item, quantity, and lot tracking details.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving.model;
 
 
@@ -21,6 +22,10 @@ import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMeta
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsAsnLine table -- individual line items expected on an
+ ** Advanced Shipping Notice, with item, quantity, and lot tracking details.
+ *******************************************************************************/
 @QMetaDataProducingEntity(tableMetaDataCustomizer = WmsAsnLine.TableMetaDataCustomizer.class, produceTableMetaData = true)
 public class WmsAsnLine extends QRecordEntity
 {
@@ -103,47 +108,278 @@ public class WmsAsnLine extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsAsnLine withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getAsnId() { return (this.asnId); }
-   public void setAsnId(Integer asnId) { this.asnId = asnId; }
-   public WmsAsnLine withAsnId(Integer asnId) { this.asnId = asnId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getItemId() { return (this.itemId); }
-   public void setItemId(Integer itemId) { this.itemId = itemId; }
-   public WmsAsnLine withItemId(Integer itemId) { this.itemId = itemId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getExpectedQuantity() { return (this.expectedQuantity); }
-   public void setExpectedQuantity(Integer expectedQuantity) { this.expectedQuantity = expectedQuantity; }
-   public WmsAsnLine withExpectedQuantity(Integer expectedQuantity) { this.expectedQuantity = expectedQuantity; return (this); }
+   /*******************************************************************************
+    ** Return the asn ID.
+    ******************************************************************************/
+   public Integer getAsnId()
+   {
+      return (this.asnId);
+   }
 
-   public Integer getUomId() { return (this.uomId); }
-   public void setUomId(Integer uomId) { this.uomId = uomId; }
-   public WmsAsnLine withUomId(Integer uomId) { this.uomId = uomId; return (this); }
+   /*******************************************************************************
+    ** Set the asn ID.
+    ******************************************************************************/
+   public void setAsnId(Integer asnId)
+   {
+      this.asnId = asnId;
+   }
 
-   public String getLotNumber() { return (this.lotNumber); }
-   public void setLotNumber(String lotNumber) { this.lotNumber = lotNumber; }
-   public WmsAsnLine withLotNumber(String lotNumber) { this.lotNumber = lotNumber; return (this); }
+   /*******************************************************************************
+    ** Set the asn ID and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withAsnId(Integer asnId)
+   {
+      this.asnId = asnId;
+      return (this);
+   }
 
-   public LocalDate getExpirationDate() { return (this.expirationDate); }
-   public void setExpirationDate(LocalDate expirationDate) { this.expirationDate = expirationDate; }
-   public WmsAsnLine withExpirationDate(LocalDate expirationDate) { this.expirationDate = expirationDate; return (this); }
+   /*******************************************************************************
+    ** Return the item ID.
+    ******************************************************************************/
+   public Integer getItemId()
+   {
+      return (this.itemId);
+   }
 
-   public String getLpnBarcode() { return (this.lpnBarcode); }
-   public void setLpnBarcode(String lpnBarcode) { this.lpnBarcode = lpnBarcode; }
-   public WmsAsnLine withLpnBarcode(String lpnBarcode) { this.lpnBarcode = lpnBarcode; return (this); }
+   /*******************************************************************************
+    ** Set the item ID.
+    ******************************************************************************/
+   public void setItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+   }
 
-   public Integer getLineNumber() { return (this.lineNumber); }
-   public void setLineNumber(Integer lineNumber) { this.lineNumber = lineNumber; }
-   public WmsAsnLine withLineNumber(Integer lineNumber) { this.lineNumber = lineNumber; return (this); }
+   /*******************************************************************************
+    ** Set the item ID and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+      return (this);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsAsnLine withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Return the expected quantity.
+    ******************************************************************************/
+   public Integer getExpectedQuantity()
+   {
+      return (this.expectedQuantity);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsAsnLine withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the expected quantity.
+    ******************************************************************************/
+   public void setExpectedQuantity(Integer expectedQuantity)
+   {
+      this.expectedQuantity = expectedQuantity;
+   }
+
+   /*******************************************************************************
+    ** Set the expected quantity and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withExpectedQuantity(Integer expectedQuantity)
+   {
+      this.expectedQuantity = expectedQuantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the uom ID.
+    ******************************************************************************/
+   public Integer getUomId()
+   {
+      return (this.uomId);
+   }
+
+   /*******************************************************************************
+    ** Set the uom ID.
+    ******************************************************************************/
+   public void setUomId(Integer uomId)
+   {
+      this.uomId = uomId;
+   }
+
+   /*******************************************************************************
+    ** Set the uom ID and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withUomId(Integer uomId)
+   {
+      this.uomId = uomId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the lot number.
+    ******************************************************************************/
+   public String getLotNumber()
+   {
+      return (this.lotNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the lot number.
+    ******************************************************************************/
+   public void setLotNumber(String lotNumber)
+   {
+      this.lotNumber = lotNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the lot number and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withLotNumber(String lotNumber)
+   {
+      this.lotNumber = lotNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the expiration date.
+    ******************************************************************************/
+   public LocalDate getExpirationDate()
+   {
+      return (this.expirationDate);
+   }
+
+   /*******************************************************************************
+    ** Set the expiration date.
+    ******************************************************************************/
+   public void setExpirationDate(LocalDate expirationDate)
+   {
+      this.expirationDate = expirationDate;
+   }
+
+   /*******************************************************************************
+    ** Set the expiration date and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withExpirationDate(LocalDate expirationDate)
+   {
+      this.expirationDate = expirationDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the lpn barcode.
+    ******************************************************************************/
+   public String getLpnBarcode()
+   {
+      return (this.lpnBarcode);
+   }
+
+   /*******************************************************************************
+    ** Set the lpn barcode.
+    ******************************************************************************/
+   public void setLpnBarcode(String lpnBarcode)
+   {
+      this.lpnBarcode = lpnBarcode;
+   }
+
+   /*******************************************************************************
+    ** Set the lpn barcode and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withLpnBarcode(String lpnBarcode)
+   {
+      this.lpnBarcode = lpnBarcode;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the line number.
+    ******************************************************************************/
+   public Integer getLineNumber()
+   {
+      return (this.lineNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the line number.
+    ******************************************************************************/
+   public void setLineNumber(Integer lineNumber)
+   {
+      this.lineNumber = lineNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the line number and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withLineNumber(Integer lineNumber)
+   {
+      this.lineNumber = lineNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsAsnLine withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

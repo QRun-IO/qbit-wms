@@ -1,10 +1,16 @@
-/*******************************************************************************
- ** Unit tests for {@link GetNextTaskStep}.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -13,14 +19,13 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link GetNextTaskStep}.
+ *******************************************************************************/
 class GetNextTaskStepTest extends BaseTest
 {
 
@@ -46,7 +51,7 @@ class GetNextTaskStepTest extends BaseTest
          .withTaskTypeId(TaskType.PICK.getId())
          .withTaskStatusId(TaskStatus.PENDING.getId())
          .withPriority(1)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       RunBackendStepInput input = new RunBackendStepInput();
       input.addValue("workerUserId", "worker1");
@@ -89,7 +94,7 @@ class GetNextTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.PENDING.getId())
          .withPriority(5)
          .withZoneId(zone2)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       RunBackendStepInput input = new RunBackendStepInput();
       input.addValue("workerUserId", "worker1");

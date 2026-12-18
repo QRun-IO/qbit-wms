@@ -1,7 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsReturnReceipt table -- represents a physical receipt
- ** event when returned goods arrive at the warehouse against an RMA.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.returns.model;
 
 
@@ -23,6 +24,10 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsReturnReceipt table -- represents a physical receipt
+ ** event when returned goods arrive at the warehouse against an RMA.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -120,39 +125,228 @@ public class WmsReturnReceipt extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsReturnReceipt withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getReturnAuthorizationId() { return (this.returnAuthorizationId); }
-   public void setReturnAuthorizationId(Integer returnAuthorizationId) { this.returnAuthorizationId = returnAuthorizationId; }
-   public WmsReturnReceipt withReturnAuthorizationId(Integer returnAuthorizationId) { this.returnAuthorizationId = returnAuthorizationId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public String getReceiptNumber() { return (this.receiptNumber); }
-   public void setReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; }
-   public WmsReturnReceipt withReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getReceivedBy() { return (this.receivedBy); }
-   public void setReceivedBy(String receivedBy) { this.receivedBy = receivedBy; }
-   public WmsReturnReceipt withReceivedBy(String receivedBy) { this.receivedBy = receivedBy; return (this); }
+   /*******************************************************************************
+    ** Return the return authorization ID.
+    ******************************************************************************/
+   public Integer getReturnAuthorizationId()
+   {
+      return (this.returnAuthorizationId);
+   }
 
-   public Instant getReceivedDate() { return (this.receivedDate); }
-   public void setReceivedDate(Instant receivedDate) { this.receivedDate = receivedDate; }
-   public WmsReturnReceipt withReceivedDate(Instant receivedDate) { this.receivedDate = receivedDate; return (this); }
+   /*******************************************************************************
+    ** Set the return authorization ID.
+    ******************************************************************************/
+   public void setReturnAuthorizationId(Integer returnAuthorizationId)
+   {
+      this.returnAuthorizationId = returnAuthorizationId;
+   }
 
-   public String getCarrierName() { return (this.carrierName); }
-   public void setCarrierName(String carrierName) { this.carrierName = carrierName; }
-   public WmsReturnReceipt withCarrierName(String carrierName) { this.carrierName = carrierName; return (this); }
+   /*******************************************************************************
+    ** Set the return authorization ID and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withReturnAuthorizationId(Integer returnAuthorizationId)
+   {
+      this.returnAuthorizationId = returnAuthorizationId;
+      return (this);
+   }
 
-   public String getTrackingNumber() { return (this.trackingNumber); }
-   public void setTrackingNumber(String trackingNumber) { this.trackingNumber = trackingNumber; }
-   public WmsReturnReceipt withTrackingNumber(String trackingNumber) { this.trackingNumber = trackingNumber; return (this); }
+   /*******************************************************************************
+    ** Return the receipt number.
+    ******************************************************************************/
+   public String getReceiptNumber()
+   {
+      return (this.receiptNumber);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsReturnReceipt withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the receipt number.
+    ******************************************************************************/
+   public void setReceiptNumber(String receiptNumber)
+   {
+      this.receiptNumber = receiptNumber;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsReturnReceipt withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the receipt number and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withReceiptNumber(String receiptNumber)
+   {
+      this.receiptNumber = receiptNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the received by.
+    ******************************************************************************/
+   public String getReceivedBy()
+   {
+      return (this.receivedBy);
+   }
+
+   /*******************************************************************************
+    ** Set the received by.
+    ******************************************************************************/
+   public void setReceivedBy(String receivedBy)
+   {
+      this.receivedBy = receivedBy;
+   }
+
+   /*******************************************************************************
+    ** Set the received by and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withReceivedBy(String receivedBy)
+   {
+      this.receivedBy = receivedBy;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the received date.
+    ******************************************************************************/
+   public Instant getReceivedDate()
+   {
+      return (this.receivedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the received date.
+    ******************************************************************************/
+   public void setReceivedDate(Instant receivedDate)
+   {
+      this.receivedDate = receivedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the received date and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withReceivedDate(Instant receivedDate)
+   {
+      this.receivedDate = receivedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the carrier name.
+    ******************************************************************************/
+   public String getCarrierName()
+   {
+      return (this.carrierName);
+   }
+
+   /*******************************************************************************
+    ** Set the carrier name.
+    ******************************************************************************/
+   public void setCarrierName(String carrierName)
+   {
+      this.carrierName = carrierName;
+   }
+
+   /*******************************************************************************
+    ** Set the carrier name and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withCarrierName(String carrierName)
+   {
+      this.carrierName = carrierName;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the tracking number.
+    ******************************************************************************/
+   public String getTrackingNumber()
+   {
+      return (this.trackingNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the tracking number.
+    ******************************************************************************/
+   public void setTrackingNumber(String trackingNumber)
+   {
+      this.trackingNumber = trackingNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the tracking number and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withTrackingNumber(String trackingNumber)
+   {
+      this.trackingNumber = trackingNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsReturnReceipt withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

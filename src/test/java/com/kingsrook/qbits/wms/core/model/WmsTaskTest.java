@@ -1,23 +1,31 @@
-/*******************************************************************************
- ** Unit tests for WmsTask entity -- the most thorough entity test.
- ** Covers all 37+ fields including fluent setters, getters, QRecord round-trip.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qbits.wms.core.enums.TaskStatus;
 import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsTask entity -- the most thorough entity test.
+ ** Covers all 37+ fields including fluent setters, getters, QRecord round-trip.
+ *******************************************************************************/
 class WmsTaskTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify table name constant is correct.
+    ******************************************************************************/
    @Test
    void testTableName_constant_isCorrect()
    {
@@ -26,6 +34,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify default constructor new instance all fields null.
+    ******************************************************************************/
    @Test
    void testDefaultConstructor_newInstance_allFieldsNull()
    {
@@ -75,6 +86,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify fluent setters chaining returns same instance.
+    ******************************************************************************/
    @Test
    void testFluentSetters_chaining_returnsSameInstance()
    {
@@ -127,6 +141,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord round trip all fields values preserved.
+    ******************************************************************************/
    @Test
    void testQRecordRoundTrip_allFields_valuesPreserved()
    {
@@ -223,6 +240,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord constructor empty record all fields null.
+    ******************************************************************************/
    @Test
    void testQRecordConstructor_emptyRecord_allFieldsNull()
    {
@@ -272,6 +292,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify insert via helper pending task returns non null ID.
+    ******************************************************************************/
    @Test
    void testInsertViaHelper_pendingTask_returnsNonNullId() throws Exception
    {
@@ -282,6 +305,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify insert via helper completed task returns non null ID.
+    ******************************************************************************/
    @Test
    void testInsertViaHelper_completedTask_returnsNonNullId() throws Exception
    {
@@ -292,6 +318,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify insert via helper count task returns non null ID.
+    ******************************************************************************/
    @Test
    void testInsertViaHelper_countTask_returnsNonNullId() throws Exception
    {
@@ -302,6 +331,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify table meta data has sections.
+    ******************************************************************************/
    @Test
    void testTableMetaData_hasSections()
    {
@@ -314,6 +346,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord round trip nullable fields preserve null.
+    ******************************************************************************/
    @Test
    void testQRecordRoundTrip_nullableFields_preserveNull()
    {
@@ -339,6 +374,9 @@ class WmsTaskTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify getters match setters every field same value.
+    ******************************************************************************/
    @Test
    void testGettersMatchSetters_everyField_sameValue()
    {

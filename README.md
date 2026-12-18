@@ -1,6 +1,8 @@
 # QBit: WMS
 
-[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://github.com/QRun-IO/qbit-wms)
+**Local candidate** 0.2.0-RC.4 uses Java 21 and QQQ 4.3.0-RC.1 through `qbit-build-parent` 3.0.0-RC.1. Publication is disabled for this build.
+
+[![Version](https://img.shields.io/badge/version-0.2.0-RC.4-blue.svg)](https://github.com/QRun-IO/qbit-wms)
 [![License](https://img.shields.io/badge/license-GNU%20Affero%20GPL%20v3-green.svg)](https://www.gnu.org/licenses/agpl-3.0.en.html)
 [![Java](https://img.shields.io/badge/java-17+-blue.svg)](https://adoptium.net/)
 
@@ -40,7 +42,7 @@ QBit WMS is 100% open source under AGPL v3. All data stays in your systems. No e
 
 ### Technology Stack
 
-- **Java 17+** with QQQ backend modules
+- **Java 21** with QQQ backend modules
 - **QQQ Framework**: Entities, processes, widgets, permissions, API layer
 - **Database**: RDBMS through QQQ's backend abstraction
 - **MemoryRecordStore**: Full test suite runs in-memory (no database required)
@@ -140,7 +142,7 @@ output.addSelfToInstance(qInstance);
 
 ### Prerequisites
 
-- **Java 17+**
+- **Java 21**
 - **Maven 3.8+**
 - **QQQ Application** (this is a QBit, not a standalone application)
 
@@ -152,7 +154,7 @@ output.addSelfToInstance(qInstance);
 <dependency>
     <groupId>com.kingsrook.qbits</groupId>
     <artifactId>qbit-wms</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.2.0-RC.4</version>
 </dependency>
 ```
 
@@ -740,8 +742,8 @@ mvn test -Dtest=BaseTest    # Verify QBit produces metadata
 - Test classes cover all entities, processes, widgets, completion hooks, and task dispatching
 
 ```bash
-mvn org.jacoco:jacoco-maven-plugin:0.8.11:prepare-agent test \
-    org.jacoco:jacoco-maven-plugin:0.8.11:report
+mvn org.jacoco:jacoco-maven-plugin:0.8.15:prepare-agent test \
+    org.jacoco:jacoco-maven-plugin:0.8.15:report
 # Report at: target/site/jacoco/index.html
 ```
 
@@ -782,3 +784,12 @@ QBit WMS is built by **[Kingsrook](https://qrun.io)** - making engineers more pr
 ## License
 
 This project is licensed under the **GNU Affero General Public License v3.0** - see the [LICENSE](LICENSE) file for details.
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `mvn -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-wms:0.2.0-RC.4` to a test application. The entry point is `com.kingsrook.qbits.wms.WmsQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

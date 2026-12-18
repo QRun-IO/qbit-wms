@@ -1,19 +1,24 @@
-/*******************************************************************************
- ** QRecord Entity for WmsInvoiceLine table -- represents a single line item
- ** on a billing invoice, aggregated from billing activities by type.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.billing.model;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsInvoiceLine table -- represents a single line item
+ ** on a billing invoice, aggregated from billing activities by type.
+ *******************************************************************************/
 @QMetaDataProducingEntity(produceTableMetaData = true)
 public class WmsInvoiceLine extends QRecordEntity
 {
@@ -67,39 +72,228 @@ public class WmsInvoiceLine extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsInvoiceLine withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getInvoiceId() { return (this.invoiceId); }
-   public void setInvoiceId(Integer invoiceId) { this.invoiceId = invoiceId; }
-   public WmsInvoiceLine withInvoiceId(Integer invoiceId) { this.invoiceId = invoiceId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getActivityTypeId() { return (this.activityTypeId); }
-   public void setActivityTypeId(Integer activityTypeId) { this.activityTypeId = activityTypeId; }
-   public WmsInvoiceLine withActivityTypeId(Integer activityTypeId) { this.activityTypeId = activityTypeId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getDescription() { return (this.description); }
-   public void setDescription(String description) { this.description = description; }
-   public WmsInvoiceLine withDescription(String description) { this.description = description; return (this); }
+   /*******************************************************************************
+    ** Return the invoice ID.
+    ******************************************************************************/
+   public Integer getInvoiceId()
+   {
+      return (this.invoiceId);
+   }
 
-   public BigDecimal getQuantity() { return (this.quantity); }
-   public void setQuantity(BigDecimal quantity) { this.quantity = quantity; }
-   public WmsInvoiceLine withQuantity(BigDecimal quantity) { this.quantity = quantity; return (this); }
+   /*******************************************************************************
+    ** Set the invoice ID.
+    ******************************************************************************/
+   public void setInvoiceId(Integer invoiceId)
+   {
+      this.invoiceId = invoiceId;
+   }
 
-   public BigDecimal getUnitRate() { return (this.unitRate); }
-   public void setUnitRate(BigDecimal unitRate) { this.unitRate = unitRate; }
-   public WmsInvoiceLine withUnitRate(BigDecimal unitRate) { this.unitRate = unitRate; return (this); }
+   /*******************************************************************************
+    ** Set the invoice ID and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withInvoiceId(Integer invoiceId)
+   {
+      this.invoiceId = invoiceId;
+      return (this);
+   }
 
-   public BigDecimal getLineTotal() { return (this.lineTotal); }
-   public void setLineTotal(BigDecimal lineTotal) { this.lineTotal = lineTotal; }
-   public WmsInvoiceLine withLineTotal(BigDecimal lineTotal) { this.lineTotal = lineTotal; return (this); }
+   /*******************************************************************************
+    ** Return the activity type ID.
+    ******************************************************************************/
+   public Integer getActivityTypeId()
+   {
+      return (this.activityTypeId);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsInvoiceLine withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the activity type ID.
+    ******************************************************************************/
+   public void setActivityTypeId(Integer activityTypeId)
+   {
+      this.activityTypeId = activityTypeId;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsInvoiceLine withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the activity type ID and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withActivityTypeId(Integer activityTypeId)
+   {
+      this.activityTypeId = activityTypeId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the description.
+    ******************************************************************************/
+   public String getDescription()
+   {
+      return (this.description);
+   }
+
+   /*******************************************************************************
+    ** Set the description.
+    ******************************************************************************/
+   public void setDescription(String description)
+   {
+      this.description = description;
+   }
+
+   /*******************************************************************************
+    ** Set the description and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withDescription(String description)
+   {
+      this.description = description;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the quantity.
+    ******************************************************************************/
+   public BigDecimal getQuantity()
+   {
+      return (this.quantity);
+   }
+
+   /*******************************************************************************
+    ** Set the quantity.
+    ******************************************************************************/
+   public void setQuantity(BigDecimal quantity)
+   {
+      this.quantity = quantity;
+   }
+
+   /*******************************************************************************
+    ** Set the quantity and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withQuantity(BigDecimal quantity)
+   {
+      this.quantity = quantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the unit rate.
+    ******************************************************************************/
+   public BigDecimal getUnitRate()
+   {
+      return (this.unitRate);
+   }
+
+   /*******************************************************************************
+    ** Set the unit rate.
+    ******************************************************************************/
+   public void setUnitRate(BigDecimal unitRate)
+   {
+      this.unitRate = unitRate;
+   }
+
+   /*******************************************************************************
+    ** Set the unit rate and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withUnitRate(BigDecimal unitRate)
+   {
+      this.unitRate = unitRate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the line total.
+    ******************************************************************************/
+   public BigDecimal getLineTotal()
+   {
+      return (this.lineTotal);
+   }
+
+   /*******************************************************************************
+    ** Set the line total.
+    ******************************************************************************/
+   public void setLineTotal(BigDecimal lineTotal)
+   {
+      this.lineTotal = lineTotal;
+   }
+
+   /*******************************************************************************
+    ** Set the line total and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withLineTotal(BigDecimal lineTotal)
+   {
+      this.lineTotal = lineTotal;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsInvoiceLine withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

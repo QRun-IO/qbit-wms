@@ -1,7 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsKitBom table -- defines the bill of materials for a
- ** kit item, mapping a finished kit to its component items and quantities.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.model;
 
 
@@ -26,6 +27,10 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsKitBom table -- defines the bill of materials for a
+ ** kit item, mapping a finished kit to its component items and quantities.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    produceTableMetaData = true,
    tableMetaDataCustomizer = WmsKitBom.TableMetaDataCustomizer.class
@@ -120,35 +125,203 @@ public class WmsKitBom extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsKitBom withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getKitItemId() { return (this.kitItemId); }
-   public void setKitItemId(Integer kitItemId) { this.kitItemId = kitItemId; }
-   public WmsKitBom withKitItemId(Integer kitItemId) { this.kitItemId = kitItemId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getComponentItemId() { return (this.componentItemId); }
-   public void setComponentItemId(Integer componentItemId) { this.componentItemId = componentItemId; }
-   public WmsKitBom withComponentItemId(Integer componentItemId) { this.componentItemId = componentItemId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsKitBom withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getComponentQuantity() { return (this.componentQuantity); }
-   public void setComponentQuantity(Integer componentQuantity) { this.componentQuantity = componentQuantity; }
-   public WmsKitBom withComponentQuantity(Integer componentQuantity) { this.componentQuantity = componentQuantity; return (this); }
+   /*******************************************************************************
+    ** Return the kit item ID.
+    ******************************************************************************/
+   public Integer getKitItemId()
+   {
+      return (this.kitItemId);
+   }
 
-   public Integer getComponentUomId() { return (this.componentUomId); }
-   public void setComponentUomId(Integer componentUomId) { this.componentUomId = componentUomId; }
-   public WmsKitBom withComponentUomId(Integer componentUomId) { this.componentUomId = componentUomId; return (this); }
+   /*******************************************************************************
+    ** Set the kit item ID.
+    ******************************************************************************/
+   public void setKitItemId(Integer kitItemId)
+   {
+      this.kitItemId = kitItemId;
+   }
 
-   public Integer getClientId() { return (this.clientId); }
-   public void setClientId(Integer clientId) { this.clientId = clientId; }
-   public WmsKitBom withClientId(Integer clientId) { this.clientId = clientId; return (this); }
+   /*******************************************************************************
+    ** Set the kit item ID and return this record.
+    ******************************************************************************/
+   public WmsKitBom withKitItemId(Integer kitItemId)
+   {
+      this.kitItemId = kitItemId;
+      return (this);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsKitBom withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Return the component item ID.
+    ******************************************************************************/
+   public Integer getComponentItemId()
+   {
+      return (this.componentItemId);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsKitBom withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the component item ID.
+    ******************************************************************************/
+   public void setComponentItemId(Integer componentItemId)
+   {
+      this.componentItemId = componentItemId;
+   }
+
+   /*******************************************************************************
+    ** Set the component item ID and return this record.
+    ******************************************************************************/
+   public WmsKitBom withComponentItemId(Integer componentItemId)
+   {
+      this.componentItemId = componentItemId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the component quantity.
+    ******************************************************************************/
+   public Integer getComponentQuantity()
+   {
+      return (this.componentQuantity);
+   }
+
+   /*******************************************************************************
+    ** Set the component quantity.
+    ******************************************************************************/
+   public void setComponentQuantity(Integer componentQuantity)
+   {
+      this.componentQuantity = componentQuantity;
+   }
+
+   /*******************************************************************************
+    ** Set the component quantity and return this record.
+    ******************************************************************************/
+   public WmsKitBom withComponentQuantity(Integer componentQuantity)
+   {
+      this.componentQuantity = componentQuantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the component uom ID.
+    ******************************************************************************/
+   public Integer getComponentUomId()
+   {
+      return (this.componentUomId);
+   }
+
+   /*******************************************************************************
+    ** Set the component uom ID.
+    ******************************************************************************/
+   public void setComponentUomId(Integer componentUomId)
+   {
+      this.componentUomId = componentUomId;
+   }
+
+   /*******************************************************************************
+    ** Set the component uom ID and return this record.
+    ******************************************************************************/
+   public WmsKitBom withComponentUomId(Integer componentUomId)
+   {
+      this.componentUomId = componentUomId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the client ID.
+    ******************************************************************************/
+   public Integer getClientId()
+   {
+      return (this.clientId);
+   }
+
+   /*******************************************************************************
+    ** Set the client ID.
+    ******************************************************************************/
+   public void setClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+   }
+
+   /*******************************************************************************
+    ** Set the client ID and return this record.
+    ******************************************************************************/
+   public WmsKitBom withClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsKitBom withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsKitBom withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

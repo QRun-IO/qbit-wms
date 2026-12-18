@@ -1,15 +1,20 @@
-/*******************************************************************************
- ** Backend step for AutoAllocateAndRelease.  Finds PENDING orders for a
- ** warehouse, invokes the allocation logic, and counts how many orders were
- ** fully allocated.  This is a simplified automated version of the manual
- ** AllocateOrders process.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -29,15 +34,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for AutoAllocateAndRelease.  Finds PENDING orders for a
+ ** warehouse, invokes the allocation logic, and counts how many orders were
+ ** fully allocated.  This is a simplified automated version of the manual
+ ** AllocateOrders process.
+ *******************************************************************************/
 public class AutoAllocateAndReleaseStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(AutoAllocateAndReleaseStep.class);
@@ -90,8 +95,14 @@ public class AutoAllocateAndReleaseStep implements BackendStep
             Integer itemId = line.getValueInteger("itemId");
             BigDecimal qtyOrdered = ValueUtils.getValueAsBigDecimal(line.getValue("quantityOrdered"));
             BigDecimal qtyAllocated = ValueUtils.getValueAsBigDecimal(line.getValue("quantityAllocated"));
-            if(qtyOrdered == null) { qtyOrdered = BigDecimal.ZERO; }
-            if(qtyAllocated == null) { qtyAllocated = BigDecimal.ZERO; }
+            if(qtyOrdered == null)
+            {
+               qtyOrdered = BigDecimal.ZERO;
+            }
+            if(qtyAllocated == null)
+            {
+               qtyAllocated = BigDecimal.ZERO;
+            }
 
             BigDecimal remaining = qtyOrdered.subtract(qtyAllocated);
             if(remaining.compareTo(BigDecimal.ZERO) <= 0)
@@ -143,8 +154,14 @@ public class AutoAllocateAndReleaseStep implements BackendStep
 
                BigDecimal curAllocated = ValueUtils.getValueAsBigDecimal(inv.getValue("quantityAllocated"));
                BigDecimal curAvailable = ValueUtils.getValueAsBigDecimal(inv.getValue("quantityAvailable"));
-               if(curAllocated == null) { curAllocated = BigDecimal.ZERO; }
-               if(curAvailable == null) { curAvailable = BigDecimal.ZERO; }
+               if(curAllocated == null)
+               {
+                  curAllocated = BigDecimal.ZERO;
+               }
+               if(curAvailable == null)
+               {
+                  curAvailable = BigDecimal.ZERO;
+               }
 
                new UpdateAction().execute(new UpdateInput(WmsInventory.TABLE_NAME).withRecord(new QRecord()
                   .withValue("id", inv.getValueInteger("id"))

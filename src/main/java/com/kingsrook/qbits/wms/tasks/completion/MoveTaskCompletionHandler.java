@@ -1,19 +1,24 @@
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+package com.kingsrook.qbits.wms.tasks.completion;
+
+
+import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.logging.QLogger;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
+import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
+
+
 /*******************************************************************************
  ** Completion handler for MOVE tasks.  Creates a MOVE inventory transaction,
  ** deducts quantity from the source location, and adds it to the destination
  ** location (creating the inventory record if it does not already exist).
  *******************************************************************************/
-package com.kingsrook.qbits.wms.tasks.completion;
-
-
-import java.math.BigDecimal;
-import com.kingsrook.qqq.backend.core.exceptions.QException;
-import com.kingsrook.qqq.backend.core.logging.QLogger;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
-
-
 public class MoveTaskCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(MoveTaskCompletionHandler.class);

@@ -1,16 +1,20 @@
-/*******************************************************************************
- ** Completion handler for RETURN_PUTAWAY tasks.  Creates inventory at the
- ** destination location, inserts a RETURN inventory transaction (perpetual
- ** inventory principle), sets inventory status based on inspection grade
- ** (A_STOCK -> AVAILABLE, B_STOCK -> B_STOCK), updates the return
- ** authorization status, and optionally creates a billing activity.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.completion;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.InspectionGrade;
+import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -20,15 +24,16 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.InspectionGrade;
-import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Completion handler for RETURN_PUTAWAY tasks.  Creates inventory at the
+ ** destination location, inserts a RETURN inventory transaction (perpetual
+ ** inventory principle), sets inventory status based on inspection grade
+ ** (A_STOCK -> AVAILABLE, B_STOCK -> B_STOCK), updates the return
+ ** authorization status, and optionally creates a billing activity.
+ *******************************************************************************/
 public class ReturnPutawayCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(ReturnPutawayCompletionHandler.class);

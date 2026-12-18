@@ -1,13 +1,13 @@
-/*******************************************************************************
- ** MetaData producer for the CompleteTask process.  The central mobile workflow
- ** that walks a worker through scan verification (source location, item,
- ** quantity, destination) and then fires the TaskCompletionDispatcher for
- ** type-specific side effects.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.util.List;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -20,9 +20,14 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 
 
+/*******************************************************************************
+ ** MetaData producer for the CompleteTask process.  The central mobile workflow
+ ** that walks a worker through scan verification (source location, item,
+ ** quantity, destination) and then fires the TaskCompletionDispatcher for
+ ** type-specific side effects.
+ *******************************************************************************/
 public class CompleteTaskProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsCompleteTask";

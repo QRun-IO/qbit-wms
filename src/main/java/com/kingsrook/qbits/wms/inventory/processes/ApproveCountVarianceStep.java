@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Backend step for ApproveCountVariance.  For approved lines, creates a COUNT
- ** inventory transaction and adjusts inventory.  For rejected lines, creates a
- ** new COUNT task for recount.  When all lines reach terminal status, marks the
- ** cycle count as COMPLETED.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
@@ -13,6 +12,16 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.tasks.completion.AbstractTaskCompletionHandler;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -31,19 +40,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.tasks.completion.AbstractTaskCompletionHandler;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for ApproveCountVariance.  For approved lines, creates a COUNT
+ ** inventory transaction and adjusts inventory.  For rejected lines, creates a
+ ** new COUNT task for recount.  When all lines reach terminal status, marks the
+ ** cycle count as COMPLETED.
+ *******************************************************************************/
 public class ApproveCountVarianceStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ApproveCountVarianceStep.class);
@@ -227,13 +232,22 @@ public class ApproveCountVarianceStep implements BackendStep
       {
          QRecord inv = invRecords.get(0);
          BigDecimal currentQoh = inv.getValueBigDecimal("quantityOnHand");
-         if(currentQoh == null) currentQoh = BigDecimal.ZERO;
+         if(currentQoh == null)
+         {
+            currentQoh = BigDecimal.ZERO;
+         }
 
          BigDecimal newQoh = currentQoh.add(variance);
          BigDecimal allocated = inv.getValueBigDecimal("quantityAllocated");
          BigDecimal onHold = inv.getValueBigDecimal("quantityOnHold");
-         if(allocated == null) allocated = BigDecimal.ZERO;
-         if(onHold == null) onHold = BigDecimal.ZERO;
+         if(allocated == null)
+         {
+            allocated = BigDecimal.ZERO;
+         }
+         if(onHold == null)
+         {
+            onHold = BigDecimal.ZERO;
+         }
 
          BigDecimal newAvailable = newQoh.subtract(allocated).subtract(onHold);
 

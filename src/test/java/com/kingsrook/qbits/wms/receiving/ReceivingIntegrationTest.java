@@ -1,24 +1,12 @@
-/*******************************************************************************
- ** Integration test for the full receiving flow: create a PO, receive against
- ** it, run QC inspection (pass), complete putaway, and verify the end state
- ** of inventory and all records in the chain.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving;
 
 
 import java.math.BigDecimal;
-import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
-import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
-import com.kingsrook.qqq.backend.core.exceptions.QException;
-import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
-import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qbits.wms.core.enums.ConditionCode;
 import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
@@ -33,10 +21,27 @@ import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import com.kingsrook.qbits.wms.receiving.processes.ReceiveAgainstPOStep;
 import com.kingsrook.qbits.wms.tasks.completion.PutawayTaskCompletionHandler;
 import com.kingsrook.qbits.wms.tasks.completion.QcInspectTaskCompletionHandler;
+import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
+import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
+import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
+import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Integration test for the full receiving flow: create a PO, receive against
+ ** it, run QC inspection (pass), complete putaway, and verify the end state
+ ** of inventory and all records in the chain.
+ *******************************************************************************/
 class ReceivingIntegrationTest extends BaseTest
 {
 

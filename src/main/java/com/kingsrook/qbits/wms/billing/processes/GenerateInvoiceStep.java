@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Backend step for GenerateInvoice.  Queries unbilled billing activities for
- ** the selected client within the billing period, groups by activity type,
- ** applies rates from the active rate card, creates an invoice with invoice
- ** lines, and marks activities as billed.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.billing.processes;
 
 
@@ -15,6 +14,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingRate;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingRateCard;
+import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
+import com.kingsrook.qbits.wms.billing.model.WmsInvoiceLine;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.BillingRateCardStatus;
+import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -33,17 +40,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingRate;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingRateCard;
-import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
-import com.kingsrook.qbits.wms.billing.model.WmsInvoiceLine;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.BillingRateCardStatus;
-import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for GenerateInvoice.  Queries unbilled billing activities for
+ ** the selected client within the billing period, groups by activity type,
+ ** applies rates from the active rate card, creates an invoice with invoice
+ ** lines, and marks activities as billed.
+ *******************************************************************************/
 public class GenerateInvoiceStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(GenerateInvoiceStep.class);

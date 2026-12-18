@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Renderer for the Low Stock Alerts widget.
- **
- ** Aggregates wms_inventory by itemId to get total quantity on hand per item,
- ** then joins with wms_item to compare against the reorder point. Displays a
- ** table of SKU, item name, on-hand quantity, reorder point, and deficit.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -14,6 +12,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.AggregateAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -37,10 +37,15 @@ import com.kingsrook.qqq.backend.core.model.metadata.fields.QFieldType;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
 import com.kingsrook.qqq.backend.core.utils.collections.MapBuilder;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
 
 
+/*******************************************************************************
+ ** Renderer for the Low Stock Alerts widget.
+ **
+ ** Aggregates wms_inventory by itemId to get total quantity on hand per item,
+ ** then joins with wms_item to compare against the reorder point. Displays a
+ ** table of SKU, item name, on-hand quantity, reorder point, and deficit.
+ *******************************************************************************/
 public class LowStockAlertsRenderer extends AbstractWidgetRenderer
 {
 

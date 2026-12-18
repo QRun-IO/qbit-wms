@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the AutoAssignTasks process.  Scheduled process that
- ** queries PENDING tasks by priority and assigns them to available workers
- ** (workers with no IN_PROGRESS tasks).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the AutoAssignTasks process.  Scheduled process that
+ ** queries PENDING tasks by priority and assigns them to available workers
+ ** (workers with no IN_PROGRESS tasks).
+ *******************************************************************************/
 public class AutoAssignTasksProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsAutoAssignTasks";

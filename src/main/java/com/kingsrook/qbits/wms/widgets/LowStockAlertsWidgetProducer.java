@@ -1,12 +1,12 @@
-/*******************************************************************************
- ** MetaData producer for the Low Stock Alerts widget.
- **
- ** Provides a TABLE view of inventory items where quantity on hand is at or
- ** below the item's reorder point.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.dashboard.widgets.WidgetType;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducer;
@@ -14,9 +14,14 @@ import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qqq.backend.core.model.metadata.code.QCodeReference;
 import com.kingsrook.qqq.backend.core.model.metadata.dashboard.QWidgetMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.dashboard.WidgetDropdownData;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 
 
+/*******************************************************************************
+ ** MetaData producer for the Low Stock Alerts widget.
+ **
+ ** Provides a TABLE view of inventory items where quantity on hand is at or
+ ** below the item's reorder point.
+ *******************************************************************************/
 public class LowStockAlertsWidgetProducer extends MetaDataProducer<QWidgetMetaData>
 {
    public static final String NAME = "lowStockAlertsWidget";

@@ -1,17 +1,22 @@
-/*******************************************************************************
- ** Unit tests for WmsPurchaseOrderLine entity.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving.model;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsPurchaseOrderLine entity.
+ *******************************************************************************/
 class WmsPurchaseOrderLineTest extends BaseTest
 {
 

@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Backend step for ReceiveAgainstPO.  Contains two named backend steps:
- ** "loadPO" queries and validates a purchase order, while "processReceipt"
- ** creates receipt records, receipt lines, updates PO line quantities, and
- ** creates PUTAWAY and QC_INSPECT tasks following the perpetual inventory
- ** and task-centric design principles.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
@@ -13,6 +11,16 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
+import com.kingsrook.qbits.wms.core.enums.QcStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptType;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
@@ -35,19 +43,16 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
-import com.kingsrook.qbits.wms.core.enums.QcStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptType;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for ReceiveAgainstPO.  Contains two named backend steps:
+ ** "loadPO" queries and validates a purchase order, while "processReceipt"
+ ** creates receipt records, receipt lines, updates PO line quantities, and
+ ** creates PUTAWAY and QC_INSPECT tasks following the perpetual inventory
+ ** and task-centric design principles.
+ *******************************************************************************/
 public class ReceiveAgainstPOStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ReceiveAgainstPOStep.class);
