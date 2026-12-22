@@ -1,7 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the PackOrder process.  Multi-step flow: load order,
- ** scan items into cartons, then complete the carton.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
@@ -19,6 +20,10 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the PackOrder process.  Multi-step flow: load order,
+ ** scan items into cartons, then complete the carton.
+ *******************************************************************************/
 public class PackOrderProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsPackOrder";

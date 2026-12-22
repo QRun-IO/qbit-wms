@@ -1,20 +1,28 @@
-/*******************************************************************************
- ** Tests that all Phase 7 advanced process MetaData producers register
- ** processes correctly in the QInstance.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qqq.backend.core.context.QContext;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.BaseTest;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Tests that all Phase 7 advanced process MetaData producers register
+ ** processes correctly in the QInstance.
+ *******************************************************************************/
 class AdvancedProcessMetaDataProducerTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify replenish check process registered.
+    ******************************************************************************/
    @Test
    void testReplenishCheck_processRegistered()
    {
@@ -26,6 +34,9 @@ class AdvancedProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify abc analysis process registered.
+    ******************************************************************************/
    @Test
    void testAbcAnalysis_processRegistered()
    {
@@ -37,6 +48,9 @@ class AdvancedProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify expiration alert check process registered.
+    ******************************************************************************/
    @Test
    void testExpirationAlertCheck_processRegistered()
    {
@@ -48,6 +62,9 @@ class AdvancedProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify low stock alert check process registered.
+    ******************************************************************************/
    @Test
    void testLowStockAlertCheck_processRegistered()
    {
@@ -59,6 +76,9 @@ class AdvancedProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify auto assign tasks process registered.
+    ******************************************************************************/
    @Test
    void testAutoAssignTasks_processRegistered()
    {
@@ -70,6 +90,9 @@ class AdvancedProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify auto allocate and release process registered.
+    ******************************************************************************/
    @Test
    void testAutoAllocateAndRelease_processRegistered()
    {

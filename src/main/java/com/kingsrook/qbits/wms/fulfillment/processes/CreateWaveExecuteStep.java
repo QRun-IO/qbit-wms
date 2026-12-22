@@ -1,12 +1,14 @@
-/*******************************************************************************
- ** Backend "execute" step for CreateWave.  Creates a wms_wave record and
- ** assigns the waveId to all matching ALLOCATED orders from the find step.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
 import java.time.Instant;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.WaveStatus;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -20,10 +22,13 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.WaveStatus;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend "execute" step for CreateWave.  Creates a wms_wave record and
+ ** assigns the waveId to all matching ALLOCATED orders from the find step.
+ *******************************************************************************/
 public class CreateWaveExecuteStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(CreateWaveExecuteStep.class);

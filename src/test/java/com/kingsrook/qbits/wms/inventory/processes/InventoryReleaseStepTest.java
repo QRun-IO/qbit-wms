@@ -1,11 +1,20 @@
-/*******************************************************************************
- ** Unit tests for {@link InventoryReleaseStep}.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.HoldType;
+import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -18,18 +27,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.HoldType;
-import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link InventoryReleaseStep}.
+ *******************************************************************************/
 class InventoryReleaseStepTest extends BaseTest
 {
 
@@ -65,7 +70,7 @@ class InventoryReleaseStepTest extends BaseTest
          .withValue("placedBy", "admin")
          .withValue("placedDate", Instant.now())
          .withValue("status", "ACTIVE")))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer holdId = holdRecord.getValueInteger("id");
 
@@ -120,7 +125,7 @@ class InventoryReleaseStepTest extends BaseTest
          .withValue("reason", "QC")
          .withValue("placedDate", Instant.now())
          .withValue("status", "ACTIVE")))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer holdId = holdRecord.getValueInteger("id");
 
@@ -152,7 +157,7 @@ class InventoryReleaseStepTest extends BaseTest
          .withValue("itemId", itemId)
          .withValue("holdTypeId", HoldType.QC.getId())
          .withValue("status", "RELEASED")))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer holdId = holdRecord.getValueInteger("id");
 

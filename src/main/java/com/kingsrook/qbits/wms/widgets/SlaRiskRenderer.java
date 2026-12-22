@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Renderer for the SLA Risk widget.
- **
- ** Queries wms_order for non-shipped orders with a ship-by date within the
- ** next 24 hours and produces statistics showing counts by status.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -11,6 +10,8 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.CountAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -24,10 +25,14 @@ import com.kingsrook.qqq.backend.core.model.actions.widgets.RenderWidgetOutput;
 import com.kingsrook.qqq.backend.core.model.dashboard.widgets.MultiStatisticsData;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
 
 
+/*******************************************************************************
+ ** Renderer for the SLA Risk widget.
+ **
+ ** Queries wms_order for non-shipped orders with a ship-by date within the
+ ** next 24 hours and produces statistics showing counts by status.
+ *******************************************************************************/
 public class SlaRiskRenderer extends AbstractWidgetRenderer
 {
 

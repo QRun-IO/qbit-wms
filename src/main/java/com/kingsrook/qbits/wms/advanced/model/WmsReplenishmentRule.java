@@ -1,13 +1,20 @@
-/*******************************************************************************
- ** QRecord Entity for WmsReplenishmentRule table -- defines the min/max
- ** thresholds for automatic replenishment of pick face locations from bulk
- ** storage zones.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.advanced.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
+import com.kingsrook.qbits.wms.core.model.WmsZone;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
@@ -19,12 +26,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
-import com.kingsrook.qbits.wms.core.model.WmsZone;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsReplenishmentRule table -- defines the min/max
+ ** thresholds for automatic replenishment of pick face locations from bulk
+ ** storage zones.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -58,6 +66,14 @@ public class WmsReplenishmentRule extends QRecordEntity
             .withSection(new QFieldSection("source", "Source", new QIcon("source"), Tier.T2,
                java.util.List.of("sourceZoneId")))
             .withSection(SectionFactory.defaultT3("createDate", "modifyDate"));
+
+         // Scope pickLocationId choices to the selected warehouseId.
+         table.getField("pickLocationId").withPossibleValueSourceFilter(new QQueryFilter(
+            new QFilterCriteria("warehouseId", QCriteriaOperator.EQUALS, "${input.warehouseId}")));
+
+         // Scope sourceZoneId choices to the selected warehouseId.
+         table.getField("sourceZoneId").withPossibleValueSourceFilter(new QQueryFilter(
+            new QFilterCriteria("warehouseId", QCriteriaOperator.EQUALS, "${input.warehouseId}")));
 
          return (table);
       }
@@ -122,51 +138,303 @@ public class WmsReplenishmentRule extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsReplenishmentRule withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsReplenishmentRule withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getItemId() { return (this.itemId); }
-   public void setItemId(Integer itemId) { this.itemId = itemId; }
-   public WmsReplenishmentRule withItemId(Integer itemId) { this.itemId = itemId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getPickLocationId() { return (this.pickLocationId); }
-   public void setPickLocationId(Integer pickLocationId) { this.pickLocationId = pickLocationId; }
-   public WmsReplenishmentRule withPickLocationId(Integer pickLocationId) { this.pickLocationId = pickLocationId; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public Integer getMinQuantity() { return (this.minQuantity); }
-   public void setMinQuantity(Integer minQuantity) { this.minQuantity = minQuantity; }
-   public WmsReplenishmentRule withMinQuantity(Integer minQuantity) { this.minQuantity = minQuantity; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public Integer getMaxQuantity() { return (this.maxQuantity); }
-   public void setMaxQuantity(Integer maxQuantity) { this.maxQuantity = maxQuantity; }
-   public WmsReplenishmentRule withMaxQuantity(Integer maxQuantity) { this.maxQuantity = maxQuantity; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public String getReplenishmentUom() { return (this.replenishmentUom); }
-   public void setReplenishmentUom(String replenishmentUom) { this.replenishmentUom = replenishmentUom; }
-   public WmsReplenishmentRule withReplenishmentUom(String replenishmentUom) { this.replenishmentUom = replenishmentUom; return (this); }
+   /*******************************************************************************
+    ** Return the item ID.
+    ******************************************************************************/
+   public Integer getItemId()
+   {
+      return (this.itemId);
+   }
 
-   public Integer getSourceZoneId() { return (this.sourceZoneId); }
-   public void setSourceZoneId(Integer sourceZoneId) { this.sourceZoneId = sourceZoneId; }
-   public WmsReplenishmentRule withSourceZoneId(Integer sourceZoneId) { this.sourceZoneId = sourceZoneId; return (this); }
+   /*******************************************************************************
+    ** Set the item ID.
+    ******************************************************************************/
+   public void setItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+   }
 
-   public Integer getPriority() { return (this.priority); }
-   public void setPriority(Integer priority) { this.priority = priority; }
-   public WmsReplenishmentRule withPriority(Integer priority) { this.priority = priority; return (this); }
+   /*******************************************************************************
+    ** Set the item ID and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+      return (this);
+   }
 
-   public Boolean getIsActive() { return (this.isActive); }
-   public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-   public WmsReplenishmentRule withIsActive(Boolean isActive) { this.isActive = isActive; return (this); }
+   /*******************************************************************************
+    ** Return the pick location ID.
+    ******************************************************************************/
+   public Integer getPickLocationId()
+   {
+      return (this.pickLocationId);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsReplenishmentRule withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the pick location ID.
+    ******************************************************************************/
+   public void setPickLocationId(Integer pickLocationId)
+   {
+      this.pickLocationId = pickLocationId;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsReplenishmentRule withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the pick location ID and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withPickLocationId(Integer pickLocationId)
+   {
+      this.pickLocationId = pickLocationId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the min quantity.
+    ******************************************************************************/
+   public Integer getMinQuantity()
+   {
+      return (this.minQuantity);
+   }
+
+   /*******************************************************************************
+    ** Set the min quantity.
+    ******************************************************************************/
+   public void setMinQuantity(Integer minQuantity)
+   {
+      this.minQuantity = minQuantity;
+   }
+
+   /*******************************************************************************
+    ** Set the min quantity and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withMinQuantity(Integer minQuantity)
+   {
+      this.minQuantity = minQuantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the max quantity.
+    ******************************************************************************/
+   public Integer getMaxQuantity()
+   {
+      return (this.maxQuantity);
+   }
+
+   /*******************************************************************************
+    ** Set the max quantity.
+    ******************************************************************************/
+   public void setMaxQuantity(Integer maxQuantity)
+   {
+      this.maxQuantity = maxQuantity;
+   }
+
+   /*******************************************************************************
+    ** Set the max quantity and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withMaxQuantity(Integer maxQuantity)
+   {
+      this.maxQuantity = maxQuantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the replenishment uom.
+    ******************************************************************************/
+   public String getReplenishmentUom()
+   {
+      return (this.replenishmentUom);
+   }
+
+   /*******************************************************************************
+    ** Set the replenishment uom.
+    ******************************************************************************/
+   public void setReplenishmentUom(String replenishmentUom)
+   {
+      this.replenishmentUom = replenishmentUom;
+   }
+
+   /*******************************************************************************
+    ** Set the replenishment uom and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withReplenishmentUom(String replenishmentUom)
+   {
+      this.replenishmentUom = replenishmentUom;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the source zone ID.
+    ******************************************************************************/
+   public Integer getSourceZoneId()
+   {
+      return (this.sourceZoneId);
+   }
+
+   /*******************************************************************************
+    ** Set the source zone ID.
+    ******************************************************************************/
+   public void setSourceZoneId(Integer sourceZoneId)
+   {
+      this.sourceZoneId = sourceZoneId;
+   }
+
+   /*******************************************************************************
+    ** Set the source zone ID and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withSourceZoneId(Integer sourceZoneId)
+   {
+      this.sourceZoneId = sourceZoneId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the priority.
+    ******************************************************************************/
+   public Integer getPriority()
+   {
+      return (this.priority);
+   }
+
+   /*******************************************************************************
+    ** Set the priority.
+    ******************************************************************************/
+   public void setPriority(Integer priority)
+   {
+      this.priority = priority;
+   }
+
+   /*******************************************************************************
+    ** Set the priority and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withPriority(Integer priority)
+   {
+      this.priority = priority;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is active.
+    ******************************************************************************/
+   public Boolean getIsActive()
+   {
+      return (this.isActive);
+   }
+
+   /*******************************************************************************
+    ** Set the is active.
+    ******************************************************************************/
+   public void setIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+   }
+
+   /*******************************************************************************
+    ** Set the is active and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsReplenishmentRule withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

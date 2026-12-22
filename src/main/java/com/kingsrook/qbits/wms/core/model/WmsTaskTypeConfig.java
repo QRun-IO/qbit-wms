@@ -1,18 +1,23 @@
-/*******************************************************************************
- ** QRecord Entity for WmsTaskTypeConfig table.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.EquipmentType;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
-import com.kingsrook.qbits.wms.core.enums.EquipmentType;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsTaskTypeConfig table.
+ *******************************************************************************/
 @QMetaDataProducingEntity(producePossibleValueSource = true, produceTableMetaData = true)
 public class WmsTaskTypeConfig extends QRecordEntity
 {
@@ -75,51 +80,303 @@ public class WmsTaskTypeConfig extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsTaskTypeConfig withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getTaskTypeId() { return (this.taskTypeId); }
-   public void setTaskTypeId(Integer taskTypeId) { this.taskTypeId = taskTypeId; }
-   public WmsTaskTypeConfig withTaskTypeId(Integer taskTypeId) { this.taskTypeId = taskTypeId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getDefaultPriority() { return (this.defaultPriority); }
-   public void setDefaultPriority(Integer defaultPriority) { this.defaultPriority = defaultPriority; }
-   public WmsTaskTypeConfig withDefaultPriority(Integer defaultPriority) { this.defaultPriority = defaultPriority; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getDefaultEquipmentTypeId() { return (this.defaultEquipmentTypeId); }
-   public void setDefaultEquipmentTypeId(Integer defaultEquipmentTypeId) { this.defaultEquipmentTypeId = defaultEquipmentTypeId; }
-   public WmsTaskTypeConfig withDefaultEquipmentTypeId(Integer defaultEquipmentTypeId) { this.defaultEquipmentTypeId = defaultEquipmentTypeId; return (this); }
+   /*******************************************************************************
+    ** Return the task type ID.
+    ******************************************************************************/
+   public Integer getTaskTypeId()
+   {
+      return (this.taskTypeId);
+   }
 
-   public Boolean getAutoAssignEnabled() { return (this.autoAssignEnabled); }
-   public void setAutoAssignEnabled(Boolean autoAssignEnabled) { this.autoAssignEnabled = autoAssignEnabled; }
-   public WmsTaskTypeConfig withAutoAssignEnabled(Boolean autoAssignEnabled) { this.autoAssignEnabled = autoAssignEnabled; return (this); }
+   /*******************************************************************************
+    ** Set the task type ID.
+    ******************************************************************************/
+   public void setTaskTypeId(Integer taskTypeId)
+   {
+      this.taskTypeId = taskTypeId;
+   }
 
-   public Boolean getScanSourceLocation() { return (this.scanSourceLocation); }
-   public void setScanSourceLocation(Boolean scanSourceLocation) { this.scanSourceLocation = scanSourceLocation; }
-   public WmsTaskTypeConfig withScanSourceLocation(Boolean scanSourceLocation) { this.scanSourceLocation = scanSourceLocation; return (this); }
+   /*******************************************************************************
+    ** Set the task type ID and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withTaskTypeId(Integer taskTypeId)
+   {
+      this.taskTypeId = taskTypeId;
+      return (this);
+   }
 
-   public Boolean getScanDestinationLocation() { return (this.scanDestinationLocation); }
-   public void setScanDestinationLocation(Boolean scanDestinationLocation) { this.scanDestinationLocation = scanDestinationLocation; }
-   public WmsTaskTypeConfig withScanDestinationLocation(Boolean scanDestinationLocation) { this.scanDestinationLocation = scanDestinationLocation; return (this); }
+   /*******************************************************************************
+    ** Return the default priority.
+    ******************************************************************************/
+   public Integer getDefaultPriority()
+   {
+      return (this.defaultPriority);
+   }
 
-   public Boolean getScanItem() { return (this.scanItem); }
-   public void setScanItem(Boolean scanItem) { this.scanItem = scanItem; }
-   public WmsTaskTypeConfig withScanItem(Boolean scanItem) { this.scanItem = scanItem; return (this); }
+   /*******************************************************************************
+    ** Set the default priority.
+    ******************************************************************************/
+   public void setDefaultPriority(Integer defaultPriority)
+   {
+      this.defaultPriority = defaultPriority;
+   }
 
-   public Integer getEscalationMinutes() { return (this.escalationMinutes); }
-   public void setEscalationMinutes(Integer escalationMinutes) { this.escalationMinutes = escalationMinutes; }
-   public WmsTaskTypeConfig withEscalationMinutes(Integer escalationMinutes) { this.escalationMinutes = escalationMinutes; return (this); }
+   /*******************************************************************************
+    ** Set the default priority and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withDefaultPriority(Integer defaultPriority)
+   {
+      this.defaultPriority = defaultPriority;
+      return (this);
+   }
 
-   public String getDescription() { return (this.description); }
-   public void setDescription(String description) { this.description = description; }
-   public WmsTaskTypeConfig withDescription(String description) { this.description = description; return (this); }
+   /*******************************************************************************
+    ** Return the default equipment type ID.
+    ******************************************************************************/
+   public Integer getDefaultEquipmentTypeId()
+   {
+      return (this.defaultEquipmentTypeId);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsTaskTypeConfig withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the default equipment type ID.
+    ******************************************************************************/
+   public void setDefaultEquipmentTypeId(Integer defaultEquipmentTypeId)
+   {
+      this.defaultEquipmentTypeId = defaultEquipmentTypeId;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsTaskTypeConfig withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the default equipment type ID and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withDefaultEquipmentTypeId(Integer defaultEquipmentTypeId)
+   {
+      this.defaultEquipmentTypeId = defaultEquipmentTypeId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the auto assign enabled.
+    ******************************************************************************/
+   public Boolean getAutoAssignEnabled()
+   {
+      return (this.autoAssignEnabled);
+   }
+
+   /*******************************************************************************
+    ** Set the auto assign enabled.
+    ******************************************************************************/
+   public void setAutoAssignEnabled(Boolean autoAssignEnabled)
+   {
+      this.autoAssignEnabled = autoAssignEnabled;
+   }
+
+   /*******************************************************************************
+    ** Set the auto assign enabled and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withAutoAssignEnabled(Boolean autoAssignEnabled)
+   {
+      this.autoAssignEnabled = autoAssignEnabled;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the scan source location.
+    ******************************************************************************/
+   public Boolean getScanSourceLocation()
+   {
+      return (this.scanSourceLocation);
+   }
+
+   /*******************************************************************************
+    ** Set the scan source location.
+    ******************************************************************************/
+   public void setScanSourceLocation(Boolean scanSourceLocation)
+   {
+      this.scanSourceLocation = scanSourceLocation;
+   }
+
+   /*******************************************************************************
+    ** Set the scan source location and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withScanSourceLocation(Boolean scanSourceLocation)
+   {
+      this.scanSourceLocation = scanSourceLocation;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the scan destination location.
+    ******************************************************************************/
+   public Boolean getScanDestinationLocation()
+   {
+      return (this.scanDestinationLocation);
+   }
+
+   /*******************************************************************************
+    ** Set the scan destination location.
+    ******************************************************************************/
+   public void setScanDestinationLocation(Boolean scanDestinationLocation)
+   {
+      this.scanDestinationLocation = scanDestinationLocation;
+   }
+
+   /*******************************************************************************
+    ** Set the scan destination location and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withScanDestinationLocation(Boolean scanDestinationLocation)
+   {
+      this.scanDestinationLocation = scanDestinationLocation;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the scan item.
+    ******************************************************************************/
+   public Boolean getScanItem()
+   {
+      return (this.scanItem);
+   }
+
+   /*******************************************************************************
+    ** Set the scan item.
+    ******************************************************************************/
+   public void setScanItem(Boolean scanItem)
+   {
+      this.scanItem = scanItem;
+   }
+
+   /*******************************************************************************
+    ** Set the scan item and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withScanItem(Boolean scanItem)
+   {
+      this.scanItem = scanItem;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the escalation minutes.
+    ******************************************************************************/
+   public Integer getEscalationMinutes()
+   {
+      return (this.escalationMinutes);
+   }
+
+   /*******************************************************************************
+    ** Set the escalation minutes.
+    ******************************************************************************/
+   public void setEscalationMinutes(Integer escalationMinutes)
+   {
+      this.escalationMinutes = escalationMinutes;
+   }
+
+   /*******************************************************************************
+    ** Set the escalation minutes and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withEscalationMinutes(Integer escalationMinutes)
+   {
+      this.escalationMinutes = escalationMinutes;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the description.
+    ******************************************************************************/
+   public String getDescription()
+   {
+      return (this.description);
+   }
+
+   /*******************************************************************************
+    ** Set the description.
+    ******************************************************************************/
+   public void setDescription(String description)
+   {
+      this.description = description;
+   }
+
+   /*******************************************************************************
+    ** Set the description and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withDescription(String description)
+   {
+      this.description = description;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsTaskTypeConfig withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

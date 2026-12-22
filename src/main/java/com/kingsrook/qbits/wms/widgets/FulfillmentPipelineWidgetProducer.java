@@ -1,13 +1,12 @@
-/*******************************************************************************
- ** MetaData producer for the Fulfillment Pipeline widget.
- **
- ** Displays a stacked bar chart showing order counts at each stage of the
- ** fulfillment pipeline (Pending, Allocated, Picking, Picked, Packing,
- ** Packed, Shipped).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.dashboard.widgets.WidgetType;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducer;
@@ -16,9 +15,15 @@ import com.kingsrook.qqq.backend.core.model.metadata.code.QCodeReference;
 import com.kingsrook.qqq.backend.core.model.metadata.dashboard.QWidgetMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.dashboard.WidgetDropdownData;
 import com.kingsrook.qqq.backend.core.model.metadata.layout.QIcon;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 
 
+/*******************************************************************************
+ ** MetaData producer for the Fulfillment Pipeline widget.
+ **
+ ** Displays a stacked bar chart showing order counts at each stage of the
+ ** fulfillment pipeline (Pending, Allocated, Picking, Picked, Packing,
+ ** Packed, Shipped).
+ *******************************************************************************/
 public class FulfillmentPipelineWidgetProducer extends MetaDataProducer<QWidgetMetaData>
 {
    public static final String NAME = "fulfillmentPipelineWidget";

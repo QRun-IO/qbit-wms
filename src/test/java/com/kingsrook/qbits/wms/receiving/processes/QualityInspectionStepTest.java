@@ -1,11 +1,18 @@
-/*******************************************************************************
- ** Unit tests for QualityInspectionStep.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
-import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.QcStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
+import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
 import com.kingsrook.qqq.backend.core.exceptions.QUserFacingException;
@@ -16,16 +23,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.QcStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
+/*******************************************************************************
+ ** Unit tests for QualityInspectionStep.
+ *******************************************************************************/
 class QualityInspectionStepTest extends BaseTest
 {
 

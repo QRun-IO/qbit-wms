@@ -1,12 +1,20 @@
-/*******************************************************************************
- ** QRecord Entity for WmsReceipt table -- represents a single receiving event,
- ** optionally linked to a purchase order.  Blind receipts have no PO reference.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptType;
+import com.kingsrook.qbits.wms.core.model.WmsClient;
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
@@ -21,12 +29,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptType;
-import com.kingsrook.qbits.wms.core.model.WmsClient;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsReceipt table -- represents a single receiving event,
+ ** optionally linked to a purchase order.  Blind receipts have no PO reference.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -72,6 +80,11 @@ public class WmsReceipt extends QRecordEntity
             .withSection(new QFieldSection("notes", "Notes", new QIcon("notes"), Tier.T2,
                java.util.List.of("notes")))
             .withSection(SectionFactory.defaultT3("createDate", "modifyDate"));
+
+         // Scope purchaseOrderId choices to the selected warehouseId and clientId.
+         table.getField("purchaseOrderId").withPossibleValueSourceFilter(new QQueryFilter(
+            new QFilterCriteria("warehouseId", QCriteriaOperator.EQUALS, "${input.warehouseId}"),
+            new QFilterCriteria("clientId", QCriteriaOperator.EQUALS, "${input.clientId}")));
 
          return (table);
       }
@@ -145,63 +158,378 @@ public class WmsReceipt extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsReceipt withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsReceipt withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getClientId() { return (this.clientId); }
-   public void setClientId(Integer clientId) { this.clientId = clientId; }
-   public WmsReceipt withClientId(Integer clientId) { this.clientId = clientId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsReceipt withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getPurchaseOrderId() { return (this.purchaseOrderId); }
-   public void setPurchaseOrderId(Integer purchaseOrderId) { this.purchaseOrderId = purchaseOrderId; }
-   public WmsReceipt withPurchaseOrderId(Integer purchaseOrderId) { this.purchaseOrderId = purchaseOrderId; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public String getReceiptNumber() { return (this.receiptNumber); }
-   public void setReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; }
-   public WmsReceipt withReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public Integer getReceiptTypeId() { return (this.receiptTypeId); }
-   public void setReceiptTypeId(Integer receiptTypeId) { this.receiptTypeId = receiptTypeId; }
-   public WmsReceipt withReceiptTypeId(Integer receiptTypeId) { this.receiptTypeId = receiptTypeId; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsReceipt withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public Integer getStatusId() { return (this.statusId); }
-   public void setStatusId(Integer statusId) { this.statusId = statusId; }
-   public WmsReceipt withStatusId(Integer statusId) { this.statusId = statusId; return (this); }
+   /*******************************************************************************
+    ** Return the client ID.
+    ******************************************************************************/
+   public Integer getClientId()
+   {
+      return (this.clientId);
+   }
 
-   public String getReceivedBy() { return (this.receivedBy); }
-   public void setReceivedBy(String receivedBy) { this.receivedBy = receivedBy; }
-   public WmsReceipt withReceivedBy(String receivedBy) { this.receivedBy = receivedBy; return (this); }
+   /*******************************************************************************
+    ** Set the client ID.
+    ******************************************************************************/
+   public void setClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+   }
 
-   public Instant getReceivedDate() { return (this.receivedDate); }
-   public void setReceivedDate(Instant receivedDate) { this.receivedDate = receivedDate; }
-   public WmsReceipt withReceivedDate(Instant receivedDate) { this.receivedDate = receivedDate; return (this); }
+   /*******************************************************************************
+    ** Set the client ID and return this record.
+    ******************************************************************************/
+   public WmsReceipt withClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+      return (this);
+   }
 
-   public String getCarrierName() { return (this.carrierName); }
-   public void setCarrierName(String carrierName) { this.carrierName = carrierName; }
-   public WmsReceipt withCarrierName(String carrierName) { this.carrierName = carrierName; return (this); }
+   /*******************************************************************************
+    ** Return the purchase order ID.
+    ******************************************************************************/
+   public Integer getPurchaseOrderId()
+   {
+      return (this.purchaseOrderId);
+   }
 
-   public String getTrailerNumber() { return (this.trailerNumber); }
-   public void setTrailerNumber(String trailerNumber) { this.trailerNumber = trailerNumber; }
-   public WmsReceipt withTrailerNumber(String trailerNumber) { this.trailerNumber = trailerNumber; return (this); }
+   /*******************************************************************************
+    ** Set the purchase order ID.
+    ******************************************************************************/
+   public void setPurchaseOrderId(Integer purchaseOrderId)
+   {
+      this.purchaseOrderId = purchaseOrderId;
+   }
 
-   public String getSealNumber() { return (this.sealNumber); }
-   public void setSealNumber(String sealNumber) { this.sealNumber = sealNumber; }
-   public WmsReceipt withSealNumber(String sealNumber) { this.sealNumber = sealNumber; return (this); }
+   /*******************************************************************************
+    ** Set the purchase order ID and return this record.
+    ******************************************************************************/
+   public WmsReceipt withPurchaseOrderId(Integer purchaseOrderId)
+   {
+      this.purchaseOrderId = purchaseOrderId;
+      return (this);
+   }
 
-   public String getNotes() { return (this.notes); }
-   public void setNotes(String notes) { this.notes = notes; }
-   public WmsReceipt withNotes(String notes) { this.notes = notes; return (this); }
+   /*******************************************************************************
+    ** Return the receipt number.
+    ******************************************************************************/
+   public String getReceiptNumber()
+   {
+      return (this.receiptNumber);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsReceipt withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the receipt number.
+    ******************************************************************************/
+   public void setReceiptNumber(String receiptNumber)
+   {
+      this.receiptNumber = receiptNumber;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsReceipt withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the receipt number and return this record.
+    ******************************************************************************/
+   public WmsReceipt withReceiptNumber(String receiptNumber)
+   {
+      this.receiptNumber = receiptNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the receipt type ID.
+    ******************************************************************************/
+   public Integer getReceiptTypeId()
+   {
+      return (this.receiptTypeId);
+   }
+
+   /*******************************************************************************
+    ** Set the receipt type ID.
+    ******************************************************************************/
+   public void setReceiptTypeId(Integer receiptTypeId)
+   {
+      this.receiptTypeId = receiptTypeId;
+   }
+
+   /*******************************************************************************
+    ** Set the receipt type ID and return this record.
+    ******************************************************************************/
+   public WmsReceipt withReceiptTypeId(Integer receiptTypeId)
+   {
+      this.receiptTypeId = receiptTypeId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the status ID.
+    ******************************************************************************/
+   public Integer getStatusId()
+   {
+      return (this.statusId);
+   }
+
+   /*******************************************************************************
+    ** Set the status ID.
+    ******************************************************************************/
+   public void setStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+   }
+
+   /*******************************************************************************
+    ** Set the status ID and return this record.
+    ******************************************************************************/
+   public WmsReceipt withStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the received by.
+    ******************************************************************************/
+   public String getReceivedBy()
+   {
+      return (this.receivedBy);
+   }
+
+   /*******************************************************************************
+    ** Set the received by.
+    ******************************************************************************/
+   public void setReceivedBy(String receivedBy)
+   {
+      this.receivedBy = receivedBy;
+   }
+
+   /*******************************************************************************
+    ** Set the received by and return this record.
+    ******************************************************************************/
+   public WmsReceipt withReceivedBy(String receivedBy)
+   {
+      this.receivedBy = receivedBy;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the received date.
+    ******************************************************************************/
+   public Instant getReceivedDate()
+   {
+      return (this.receivedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the received date.
+    ******************************************************************************/
+   public void setReceivedDate(Instant receivedDate)
+   {
+      this.receivedDate = receivedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the received date and return this record.
+    ******************************************************************************/
+   public WmsReceipt withReceivedDate(Instant receivedDate)
+   {
+      this.receivedDate = receivedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the carrier name.
+    ******************************************************************************/
+   public String getCarrierName()
+   {
+      return (this.carrierName);
+   }
+
+   /*******************************************************************************
+    ** Set the carrier name.
+    ******************************************************************************/
+   public void setCarrierName(String carrierName)
+   {
+      this.carrierName = carrierName;
+   }
+
+   /*******************************************************************************
+    ** Set the carrier name and return this record.
+    ******************************************************************************/
+   public WmsReceipt withCarrierName(String carrierName)
+   {
+      this.carrierName = carrierName;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the trailer number.
+    ******************************************************************************/
+   public String getTrailerNumber()
+   {
+      return (this.trailerNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the trailer number.
+    ******************************************************************************/
+   public void setTrailerNumber(String trailerNumber)
+   {
+      this.trailerNumber = trailerNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the trailer number and return this record.
+    ******************************************************************************/
+   public WmsReceipt withTrailerNumber(String trailerNumber)
+   {
+      this.trailerNumber = trailerNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the seal number.
+    ******************************************************************************/
+   public String getSealNumber()
+   {
+      return (this.sealNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the seal number.
+    ******************************************************************************/
+   public void setSealNumber(String sealNumber)
+   {
+      this.sealNumber = sealNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the seal number and return this record.
+    ******************************************************************************/
+   public WmsReceipt withSealNumber(String sealNumber)
+   {
+      this.sealNumber = sealNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the notes.
+    ******************************************************************************/
+   public String getNotes()
+   {
+      return (this.notes);
+   }
+
+   /*******************************************************************************
+    ** Set the notes.
+    ******************************************************************************/
+   public void setNotes(String notes)
+   {
+      this.notes = notes;
+   }
+
+   /*******************************************************************************
+    ** Set the notes and return this record.
+    ******************************************************************************/
+   public WmsReceipt withNotes(String notes)
+   {
+      this.notes = notes;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsReceipt withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsReceipt withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the QualityInspection process.  Allows QC staff
- ** to inspect received items, record pass/fail results, and trigger
- ** downstream PUTAWAY task release or hold via the TaskCompletionDispatcher.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the QualityInspection process.  Allows QC staff
+ ** to inspect received items, record pass/fail results, and trigger
+ ** downstream PUTAWAY task release or hold via the TaskCompletionDispatcher.
+ *******************************************************************************/
 public class QualityInspectionProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsQualityInspection";

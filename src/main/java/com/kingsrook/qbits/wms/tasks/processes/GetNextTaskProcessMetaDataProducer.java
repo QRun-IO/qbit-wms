@@ -1,12 +1,15 @@
-/*******************************************************************************
- ** MetaData producer for the GetNextTask process.  Presents a mobile workflow
- ** where a worker selects optional zone/equipment filters, receives their next
- ** highest-priority PENDING task, and can begin working it.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.EquipmentType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.core.model.WmsZone;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -19,11 +22,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.enums.EquipmentType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.core.model.WmsZone;
 
 
+/*******************************************************************************
+ ** MetaData producer for the GetNextTask process.  Presents a mobile workflow
+ ** where a worker selects optional zone/equipment filters, receives their next
+ ** highest-priority PENDING task, and can begin working it.
+ *******************************************************************************/
 public class GetNextTaskProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsGetNextTask";

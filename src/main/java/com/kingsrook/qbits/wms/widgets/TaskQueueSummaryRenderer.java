@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Renderer for the Task Queue Summary widget.
- **
- ** Queries wms_task and groups counts by task type and status, producing a
- ** MultiStatisticsData structure with one statistics group per task type.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -12,6 +11,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.AggregateAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -30,11 +32,14 @@ import com.kingsrook.qqq.backend.core.model.dashboard.widgets.MultiStatisticsDat
 import com.kingsrook.qqq.backend.core.model.metadata.fields.QFieldType;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 
 
+/*******************************************************************************
+ ** Renderer for the Task Queue Summary widget.
+ **
+ ** Queries wms_task and groups counts by task type and status, producing a
+ ** MultiStatisticsData structure with one statistics group per task type.
+ *******************************************************************************/
 public class TaskQueueSummaryRenderer extends AbstractWidgetRenderer
 {
    private static final List<TaskStatus> ACTIVE_STATUSES = List.of(

@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Completion handler for QC_INSPECT tasks.  Reads the inspection result from
- ** the countedQuantity field (1 = PASS, 2 = FAIL).  On pass, the associated
- ** PUTAWAY task is released from ON_HOLD to PENDING.  On fail, an inventory
- ** hold record is created and a HOLD transaction is logged.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.tasks.completion;
 
 
@@ -11,6 +10,14 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.HoldType;
+import com.kingsrook.qbits.wms.core.enums.QcStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -24,17 +31,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.HoldType;
-import com.kingsrook.qbits.wms.core.enums.QcStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Completion handler for QC_INSPECT tasks.  Reads the inspection result from
+ ** the countedQuantity field (1 = PASS, 2 = FAIL).  On pass, the associated
+ ** PUTAWAY task is released from ON_HOLD to PENDING.  On fail, an inventory
+ ** hold record is created and a HOLD transaction is logged.
+ *******************************************************************************/
 public class QcInspectTaskCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(QcInspectTaskCompletionHandler.class);

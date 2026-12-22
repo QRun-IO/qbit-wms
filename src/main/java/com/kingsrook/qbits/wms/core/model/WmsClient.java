@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsClient table (3PL client/tenant).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
@@ -11,6 +13,9 @@ import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsClient table (3PL client/tenant).
+ *******************************************************************************/
 @QMetaDataProducingEntity(producePossibleValueSource = true, produceTableMetaData = true)
 public class WmsClient extends QRecordEntity
 {
@@ -73,51 +78,303 @@ public class WmsClient extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsClient withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public String getName() { return (this.name); }
-   public void setName(String name) { this.name = name; }
-   public WmsClient withName(String name) { this.name = name; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public String getCode() { return (this.code); }
-   public void setCode(String code) { this.code = code; }
-   public WmsClient withCode(String code) { this.code = code; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsClient withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getContactName() { return (this.contactName); }
-   public void setContactName(String contactName) { this.contactName = contactName; }
-   public WmsClient withContactName(String contactName) { this.contactName = contactName; return (this); }
+   /*******************************************************************************
+    ** Return the name.
+    ******************************************************************************/
+   public String getName()
+   {
+      return (this.name);
+   }
 
-   public String getContactEmail() { return (this.contactEmail); }
-   public void setContactEmail(String contactEmail) { this.contactEmail = contactEmail; }
-   public WmsClient withContactEmail(String contactEmail) { this.contactEmail = contactEmail; return (this); }
+   /*******************************************************************************
+    ** Set the name.
+    ******************************************************************************/
+   public void setName(String name)
+   {
+      this.name = name;
+   }
 
-   public String getContactPhone() { return (this.contactPhone); }
-   public void setContactPhone(String contactPhone) { this.contactPhone = contactPhone; }
-   public WmsClient withContactPhone(String contactPhone) { this.contactPhone = contactPhone; return (this); }
+   /*******************************************************************************
+    ** Set the name and return this record.
+    ******************************************************************************/
+   public WmsClient withName(String name)
+   {
+      this.name = name;
+      return (this);
+   }
 
-   public String getBillingEmail() { return (this.billingEmail); }
-   public void setBillingEmail(String billingEmail) { this.billingEmail = billingEmail; }
-   public WmsClient withBillingEmail(String billingEmail) { this.billingEmail = billingEmail; return (this); }
+   /*******************************************************************************
+    ** Return the code.
+    ******************************************************************************/
+   public String getCode()
+   {
+      return (this.code);
+   }
 
-   public String getDefaultCarrier() { return (this.defaultCarrier); }
-   public void setDefaultCarrier(String defaultCarrier) { this.defaultCarrier = defaultCarrier; }
-   public WmsClient withDefaultCarrier(String defaultCarrier) { this.defaultCarrier = defaultCarrier; return (this); }
+   /*******************************************************************************
+    ** Set the code.
+    ******************************************************************************/
+   public void setCode(String code)
+   {
+      this.code = code;
+   }
 
-   public String getDefaultServiceLevel() { return (this.defaultServiceLevel); }
-   public void setDefaultServiceLevel(String defaultServiceLevel) { this.defaultServiceLevel = defaultServiceLevel; }
-   public WmsClient withDefaultServiceLevel(String defaultServiceLevel) { this.defaultServiceLevel = defaultServiceLevel; return (this); }
+   /*******************************************************************************
+    ** Set the code and return this record.
+    ******************************************************************************/
+   public WmsClient withCode(String code)
+   {
+      this.code = code;
+      return (this);
+   }
 
-   public Boolean getIsActive() { return (this.isActive); }
-   public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-   public WmsClient withIsActive(Boolean isActive) { this.isActive = isActive; return (this); }
+   /*******************************************************************************
+    ** Return the contact name.
+    ******************************************************************************/
+   public String getContactName()
+   {
+      return (this.contactName);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsClient withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the contact name.
+    ******************************************************************************/
+   public void setContactName(String contactName)
+   {
+      this.contactName = contactName;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsClient withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the contact name and return this record.
+    ******************************************************************************/
+   public WmsClient withContactName(String contactName)
+   {
+      this.contactName = contactName;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the contact email.
+    ******************************************************************************/
+   public String getContactEmail()
+   {
+      return (this.contactEmail);
+   }
+
+   /*******************************************************************************
+    ** Set the contact email.
+    ******************************************************************************/
+   public void setContactEmail(String contactEmail)
+   {
+      this.contactEmail = contactEmail;
+   }
+
+   /*******************************************************************************
+    ** Set the contact email and return this record.
+    ******************************************************************************/
+   public WmsClient withContactEmail(String contactEmail)
+   {
+      this.contactEmail = contactEmail;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the contact phone.
+    ******************************************************************************/
+   public String getContactPhone()
+   {
+      return (this.contactPhone);
+   }
+
+   /*******************************************************************************
+    ** Set the contact phone.
+    ******************************************************************************/
+   public void setContactPhone(String contactPhone)
+   {
+      this.contactPhone = contactPhone;
+   }
+
+   /*******************************************************************************
+    ** Set the contact phone and return this record.
+    ******************************************************************************/
+   public WmsClient withContactPhone(String contactPhone)
+   {
+      this.contactPhone = contactPhone;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the billing email.
+    ******************************************************************************/
+   public String getBillingEmail()
+   {
+      return (this.billingEmail);
+   }
+
+   /*******************************************************************************
+    ** Set the billing email.
+    ******************************************************************************/
+   public void setBillingEmail(String billingEmail)
+   {
+      this.billingEmail = billingEmail;
+   }
+
+   /*******************************************************************************
+    ** Set the billing email and return this record.
+    ******************************************************************************/
+   public WmsClient withBillingEmail(String billingEmail)
+   {
+      this.billingEmail = billingEmail;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the default carrier.
+    ******************************************************************************/
+   public String getDefaultCarrier()
+   {
+      return (this.defaultCarrier);
+   }
+
+   /*******************************************************************************
+    ** Set the default carrier.
+    ******************************************************************************/
+   public void setDefaultCarrier(String defaultCarrier)
+   {
+      this.defaultCarrier = defaultCarrier;
+   }
+
+   /*******************************************************************************
+    ** Set the default carrier and return this record.
+    ******************************************************************************/
+   public WmsClient withDefaultCarrier(String defaultCarrier)
+   {
+      this.defaultCarrier = defaultCarrier;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the default service level.
+    ******************************************************************************/
+   public String getDefaultServiceLevel()
+   {
+      return (this.defaultServiceLevel);
+   }
+
+   /*******************************************************************************
+    ** Set the default service level.
+    ******************************************************************************/
+   public void setDefaultServiceLevel(String defaultServiceLevel)
+   {
+      this.defaultServiceLevel = defaultServiceLevel;
+   }
+
+   /*******************************************************************************
+    ** Set the default service level and return this record.
+    ******************************************************************************/
+   public WmsClient withDefaultServiceLevel(String defaultServiceLevel)
+   {
+      this.defaultServiceLevel = defaultServiceLevel;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is active.
+    ******************************************************************************/
+   public Boolean getIsActive()
+   {
+      return (this.isActive);
+   }
+
+   /*******************************************************************************
+    ** Set the is active.
+    ******************************************************************************/
+   public void setIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+   }
+
+   /*******************************************************************************
+    ** Set the is active and return this record.
+    ******************************************************************************/
+   public WmsClient withIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsClient withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsClient withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

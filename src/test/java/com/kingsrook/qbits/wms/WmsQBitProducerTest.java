@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** Unit tests for WmsQBitProducer.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms;
 
 
@@ -10,6 +12,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsQBitProducer.
+ *******************************************************************************/
 class WmsQBitProducerTest extends BaseTest
 {
 
@@ -27,7 +32,7 @@ class WmsQBitProducerTest extends BaseTest
       assertThat(metaData).isNotNull();
       assertThat(metaData.getGroupId()).isEqualTo("com.kingsrook.qbits");
       assertThat(metaData.getArtifactId()).isEqualTo("qbit-wms");
-      assertThat(metaData.getVersion()).isEqualTo("0.1.0");
+      assertThat(metaData.getVersion()).isNotBlank().isEqualTo(System.getProperty("qbit.artifactVersion"));
    }
 
 

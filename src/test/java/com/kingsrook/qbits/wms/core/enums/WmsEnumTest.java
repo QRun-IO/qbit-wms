@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** Comprehensive test covering all 38 WMS enums.
- ** Exercises getPossibleValueId, getPossibleValueLabel, values count,
- ** getById found, and getById not-found for every enum type.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.core.enums;
 
 
@@ -16,6 +16,11 @@ import org.junit.jupiter.params.provider.MethodSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Comprehensive test covering all 38 WMS enums.
+ ** Exercises getPossibleValueId, getPossibleValueLabel, values count,
+ ** getById found, and getById not-found for every enum type.
+ *******************************************************************************/
 class WmsEnumTest
 {
 

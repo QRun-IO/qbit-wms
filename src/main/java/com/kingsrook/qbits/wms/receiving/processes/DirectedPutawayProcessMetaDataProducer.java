@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the DirectedPutaway process.  A utility process
- ** (backend-only, no UI) that evaluates wmsPutawayRule records to determine
- ** the best putaway location for a given item and warehouse.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
@@ -15,6 +15,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QBackendStepMetaD
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the DirectedPutaway process.  A utility process
+ ** (backend-only, no UI) that evaluates wmsPutawayRule records to determine
+ ** the best putaway location for a given item and warehouse.
+ *******************************************************************************/
 public class DirectedPutawayProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsDirectedPutaway";

@@ -1,10 +1,17 @@
-/*******************************************************************************
- ** Integration tests for shipping processes: generate label, manifest, and
- ** ship confirm.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.shipping.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.CartonStatus;
+import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
+import com.kingsrook.qbits.wms.shipping.model.WmsShipment;
+import com.kingsrook.qbits.wms.shipping.model.WmsShipmentOrder;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -18,16 +25,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.CartonStatus;
-import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
-import com.kingsrook.qbits.wms.shipping.model.WmsShipment;
-import com.kingsrook.qbits.wms.shipping.model.WmsShipmentOrder;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Integration tests for shipping processes: generate label, manifest, and
+ ** ship confirm.
+ *******************************************************************************/
 class ShippingIntegrationTest extends BaseTest
 {
 

@@ -1,11 +1,8 @@
-/*******************************************************************************
- ** Backend step for AllocateOrders.  Queries PENDING orders matching the
- ** user-supplied criteria, then for each order line queries available inventory
- ** using FEFO (First Expired, First Out) ordering.  Increments
- ** wms_inventory.quantity_allocated, updates order_line.quantity_allocated,
- ** and sets order.status to ALLOCATED.  All inventory changes go through
- ** transaction records first (perpetual inventory).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
@@ -14,6 +11,10 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -34,13 +35,17 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for AllocateOrders.  Queries PENDING orders matching the
+ ** user-supplied criteria, then for each order line queries available inventory
+ ** using FEFO (First Expired, First Out) ordering.  Increments
+ ** wms_inventory.quantity_allocated, updates order_line.quantity_allocated,
+ ** and sets order.status to ALLOCATED.  All inventory changes go through
+ ** transaction records first (perpetual inventory).
+ *******************************************************************************/
 public class AllocateOrdersStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(AllocateOrdersStep.class);
@@ -190,8 +195,14 @@ public class AllocateOrdersStep implements BackendStep
                ///////////////////////////////////////////////////////////////
                BigDecimal currentAllocated = ValueUtils.getValueAsBigDecimal(inv.getValue("quantityAllocated"));
                BigDecimal currentAvailable = ValueUtils.getValueAsBigDecimal(inv.getValue("quantityAvailable"));
-               if(currentAllocated == null) { currentAllocated = BigDecimal.ZERO; }
-               if(currentAvailable == null) { currentAvailable = BigDecimal.ZERO; }
+               if(currentAllocated == null)
+               {
+                  currentAllocated = BigDecimal.ZERO;
+               }
+               if(currentAvailable == null)
+               {
+                  currentAvailable = BigDecimal.ZERO;
+               }
 
                new UpdateAction().execute(new UpdateInput(WmsInventory.TABLE_NAME).withRecord(new QRecord()
                   .withValue("id", inv.getValueInteger("id"))

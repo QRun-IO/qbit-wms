@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the SyncInvoiceToAccounting process.  Updates invoice
- ** status to SENT and sets the sentDate.  Serves as a placeholder for actual
- ** accounting system integration.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.billing.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the SyncInvoiceToAccounting process.  Updates invoice
+ ** status to SENT and sets the sentDate.  Serves as a placeholder for actual
+ ** accounting system integration.
+ *******************************************************************************/
 public class SyncInvoiceToAccountingProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsSyncInvoiceToAccounting";

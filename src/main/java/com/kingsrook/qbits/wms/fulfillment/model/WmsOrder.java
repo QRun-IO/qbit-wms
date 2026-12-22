@@ -1,13 +1,20 @@
-/*******************************************************************************
- ** QRecord Entity for WmsOrder table -- represents an outbound customer order
- ** tracked through allocation, picking, packing, and shipping.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.model;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
+import com.kingsrook.qbits.wms.core.model.WmsClient;
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
@@ -22,11 +29,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.model.WmsClient;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsOrder table -- represents an outbound customer order
+ ** tracked through allocation, picking, packing, and shipping.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -74,6 +82,10 @@ public class WmsOrder extends QRecordEntity
                java.util.List.of("carrier", "serviceLevel", "shipByDate", "cancelDate", "externalOrderId",
                   "totalLineCount", "totalUnitCount", "orderValue", "specialInstructions")))
             .withSection(SectionFactory.defaultT3("createDate", "modifyDate"));
+
+         // Scope waveId choices to the selected warehouseId.
+         table.getField("waveId").withPossibleValueSourceFilter(new QQueryFilter(
+            new QFilterCriteria("warehouseId", QCriteriaOperator.EQUALS, "${input.warehouseId}")));
 
          return (table);
       }
@@ -204,139 +216,853 @@ public class WmsOrder extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsOrder withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsOrder withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getClientId() { return (this.clientId); }
-   public void setClientId(Integer clientId) { this.clientId = clientId; }
-   public WmsOrder withClientId(Integer clientId) { this.clientId = clientId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsOrder withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getOrderNumber() { return (this.orderNumber); }
-   public void setOrderNumber(String orderNumber) { this.orderNumber = orderNumber; }
-   public WmsOrder withOrderNumber(String orderNumber) { this.orderNumber = orderNumber; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public String getExternalOrderId() { return (this.externalOrderId); }
-   public void setExternalOrderId(String externalOrderId) { this.externalOrderId = externalOrderId; }
-   public WmsOrder withExternalOrderId(String externalOrderId) { this.externalOrderId = externalOrderId; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public String getOrderSource() { return (this.orderSource); }
-   public void setOrderSource(String orderSource) { this.orderSource = orderSource; }
-   public WmsOrder withOrderSource(String orderSource) { this.orderSource = orderSource; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsOrder withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public Integer getStatusId() { return (this.statusId); }
-   public void setStatusId(Integer statusId) { this.statusId = statusId; }
-   public WmsOrder withStatusId(Integer statusId) { this.statusId = statusId; return (this); }
+   /*******************************************************************************
+    ** Return the client ID.
+    ******************************************************************************/
+   public Integer getClientId()
+   {
+      return (this.clientId);
+   }
 
-   public Integer getPriority() { return (this.priority); }
-   public void setPriority(Integer priority) { this.priority = priority; }
-   public WmsOrder withPriority(Integer priority) { this.priority = priority; return (this); }
+   /*******************************************************************************
+    ** Set the client ID.
+    ******************************************************************************/
+   public void setClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+   }
 
-   public Instant getShipByDate() { return (this.shipByDate); }
-   public void setShipByDate(Instant shipByDate) { this.shipByDate = shipByDate; }
-   public WmsOrder withShipByDate(Instant shipByDate) { this.shipByDate = shipByDate; return (this); }
+   /*******************************************************************************
+    ** Set the client ID and return this record.
+    ******************************************************************************/
+   public WmsOrder withClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+      return (this);
+   }
 
-   public Instant getCancelDate() { return (this.cancelDate); }
-   public void setCancelDate(Instant cancelDate) { this.cancelDate = cancelDate; }
-   public WmsOrder withCancelDate(Instant cancelDate) { this.cancelDate = cancelDate; return (this); }
+   /*******************************************************************************
+    ** Return the order number.
+    ******************************************************************************/
+   public String getOrderNumber()
+   {
+      return (this.orderNumber);
+   }
 
-   public String getCarrier() { return (this.carrier); }
-   public void setCarrier(String carrier) { this.carrier = carrier; }
-   public WmsOrder withCarrier(String carrier) { this.carrier = carrier; return (this); }
+   /*******************************************************************************
+    ** Set the order number.
+    ******************************************************************************/
+   public void setOrderNumber(String orderNumber)
+   {
+      this.orderNumber = orderNumber;
+   }
 
-   public String getServiceLevel() { return (this.serviceLevel); }
-   public void setServiceLevel(String serviceLevel) { this.serviceLevel = serviceLevel; }
-   public WmsOrder withServiceLevel(String serviceLevel) { this.serviceLevel = serviceLevel; return (this); }
+   /*******************************************************************************
+    ** Set the order number and return this record.
+    ******************************************************************************/
+   public WmsOrder withOrderNumber(String orderNumber)
+   {
+      this.orderNumber = orderNumber;
+      return (this);
+   }
 
-   public String getShipToName() { return (this.shipToName); }
-   public void setShipToName(String shipToName) { this.shipToName = shipToName; }
-   public WmsOrder withShipToName(String shipToName) { this.shipToName = shipToName; return (this); }
+   /*******************************************************************************
+    ** Return the external order ID.
+    ******************************************************************************/
+   public String getExternalOrderId()
+   {
+      return (this.externalOrderId);
+   }
 
-   public String getShipToCompany() { return (this.shipToCompany); }
-   public void setShipToCompany(String shipToCompany) { this.shipToCompany = shipToCompany; }
-   public WmsOrder withShipToCompany(String shipToCompany) { this.shipToCompany = shipToCompany; return (this); }
+   /*******************************************************************************
+    ** Set the external order ID.
+    ******************************************************************************/
+   public void setExternalOrderId(String externalOrderId)
+   {
+      this.externalOrderId = externalOrderId;
+   }
 
-   public String getShipToAddress1() { return (this.shipToAddress1); }
-   public void setShipToAddress1(String shipToAddress1) { this.shipToAddress1 = shipToAddress1; }
-   public WmsOrder withShipToAddress1(String shipToAddress1) { this.shipToAddress1 = shipToAddress1; return (this); }
+   /*******************************************************************************
+    ** Set the external order ID and return this record.
+    ******************************************************************************/
+   public WmsOrder withExternalOrderId(String externalOrderId)
+   {
+      this.externalOrderId = externalOrderId;
+      return (this);
+   }
 
-   public String getShipToAddress2() { return (this.shipToAddress2); }
-   public void setShipToAddress2(String shipToAddress2) { this.shipToAddress2 = shipToAddress2; }
-   public WmsOrder withShipToAddress2(String shipToAddress2) { this.shipToAddress2 = shipToAddress2; return (this); }
+   /*******************************************************************************
+    ** Return the order source.
+    ******************************************************************************/
+   public String getOrderSource()
+   {
+      return (this.orderSource);
+   }
 
-   public String getShipToCity() { return (this.shipToCity); }
-   public void setShipToCity(String shipToCity) { this.shipToCity = shipToCity; }
-   public WmsOrder withShipToCity(String shipToCity) { this.shipToCity = shipToCity; return (this); }
+   /*******************************************************************************
+    ** Set the order source.
+    ******************************************************************************/
+   public void setOrderSource(String orderSource)
+   {
+      this.orderSource = orderSource;
+   }
 
-   public String getShipToState() { return (this.shipToState); }
-   public void setShipToState(String shipToState) { this.shipToState = shipToState; }
-   public WmsOrder withShipToState(String shipToState) { this.shipToState = shipToState; return (this); }
+   /*******************************************************************************
+    ** Set the order source and return this record.
+    ******************************************************************************/
+   public WmsOrder withOrderSource(String orderSource)
+   {
+      this.orderSource = orderSource;
+      return (this);
+   }
 
-   public String getShipToPostalCode() { return (this.shipToPostalCode); }
-   public void setShipToPostalCode(String shipToPostalCode) { this.shipToPostalCode = shipToPostalCode; }
-   public WmsOrder withShipToPostalCode(String shipToPostalCode) { this.shipToPostalCode = shipToPostalCode; return (this); }
+   /*******************************************************************************
+    ** Return the status ID.
+    ******************************************************************************/
+   public Integer getStatusId()
+   {
+      return (this.statusId);
+   }
 
-   public String getShipToCountry() { return (this.shipToCountry); }
-   public void setShipToCountry(String shipToCountry) { this.shipToCountry = shipToCountry; }
-   public WmsOrder withShipToCountry(String shipToCountry) { this.shipToCountry = shipToCountry; return (this); }
+   /*******************************************************************************
+    ** Set the status ID.
+    ******************************************************************************/
+   public void setStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+   }
 
-   public String getShipToPhone() { return (this.shipToPhone); }
-   public void setShipToPhone(String shipToPhone) { this.shipToPhone = shipToPhone; }
-   public WmsOrder withShipToPhone(String shipToPhone) { this.shipToPhone = shipToPhone; return (this); }
+   /*******************************************************************************
+    ** Set the status ID and return this record.
+    ******************************************************************************/
+   public WmsOrder withStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+      return (this);
+   }
 
-   public String getShipToEmail() { return (this.shipToEmail); }
-   public void setShipToEmail(String shipToEmail) { this.shipToEmail = shipToEmail; }
-   public WmsOrder withShipToEmail(String shipToEmail) { this.shipToEmail = shipToEmail; return (this); }
+   /*******************************************************************************
+    ** Return the priority.
+    ******************************************************************************/
+   public Integer getPriority()
+   {
+      return (this.priority);
+   }
 
-   public Boolean getIsResidential() { return (this.isResidential); }
-   public void setIsResidential(Boolean isResidential) { this.isResidential = isResidential; }
-   public WmsOrder withIsResidential(Boolean isResidential) { this.isResidential = isResidential; return (this); }
+   /*******************************************************************************
+    ** Set the priority.
+    ******************************************************************************/
+   public void setPriority(Integer priority)
+   {
+      this.priority = priority;
+   }
 
-   public String getSpecialInstructions() { return (this.specialInstructions); }
-   public void setSpecialInstructions(String specialInstructions) { this.specialInstructions = specialInstructions; }
-   public WmsOrder withSpecialInstructions(String specialInstructions) { this.specialInstructions = specialInstructions; return (this); }
+   /*******************************************************************************
+    ** Set the priority and return this record.
+    ******************************************************************************/
+   public WmsOrder withPriority(Integer priority)
+   {
+      this.priority = priority;
+      return (this);
+   }
 
-   public Integer getWaveId() { return (this.waveId); }
-   public void setWaveId(Integer waveId) { this.waveId = waveId; }
-   public WmsOrder withWaveId(Integer waveId) { this.waveId = waveId; return (this); }
+   /*******************************************************************************
+    ** Return the ship by date.
+    ******************************************************************************/
+   public Instant getShipByDate()
+   {
+      return (this.shipByDate);
+   }
 
-   public Instant getAllocatedDate() { return (this.allocatedDate); }
-   public void setAllocatedDate(Instant allocatedDate) { this.allocatedDate = allocatedDate; }
-   public WmsOrder withAllocatedDate(Instant allocatedDate) { this.allocatedDate = allocatedDate; return (this); }
+   /*******************************************************************************
+    ** Set the ship by date.
+    ******************************************************************************/
+   public void setShipByDate(Instant shipByDate)
+   {
+      this.shipByDate = shipByDate;
+   }
 
-   public Instant getPickedDate() { return (this.pickedDate); }
-   public void setPickedDate(Instant pickedDate) { this.pickedDate = pickedDate; }
-   public WmsOrder withPickedDate(Instant pickedDate) { this.pickedDate = pickedDate; return (this); }
+   /*******************************************************************************
+    ** Set the ship by date and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipByDate(Instant shipByDate)
+   {
+      this.shipByDate = shipByDate;
+      return (this);
+   }
 
-   public Instant getPackedDate() { return (this.packedDate); }
-   public void setPackedDate(Instant packedDate) { this.packedDate = packedDate; }
-   public WmsOrder withPackedDate(Instant packedDate) { this.packedDate = packedDate; return (this); }
+   /*******************************************************************************
+    ** Return the cancel date.
+    ******************************************************************************/
+   public Instant getCancelDate()
+   {
+      return (this.cancelDate);
+   }
 
-   public Instant getShippedDate() { return (this.shippedDate); }
-   public void setShippedDate(Instant shippedDate) { this.shippedDate = shippedDate; }
-   public WmsOrder withShippedDate(Instant shippedDate) { this.shippedDate = shippedDate; return (this); }
+   /*******************************************************************************
+    ** Set the cancel date.
+    ******************************************************************************/
+   public void setCancelDate(Instant cancelDate)
+   {
+      this.cancelDate = cancelDate;
+   }
 
-   public Integer getTotalLineCount() { return (this.totalLineCount); }
-   public void setTotalLineCount(Integer totalLineCount) { this.totalLineCount = totalLineCount; }
-   public WmsOrder withTotalLineCount(Integer totalLineCount) { this.totalLineCount = totalLineCount; return (this); }
+   /*******************************************************************************
+    ** Set the cancel date and return this record.
+    ******************************************************************************/
+   public WmsOrder withCancelDate(Instant cancelDate)
+   {
+      this.cancelDate = cancelDate;
+      return (this);
+   }
 
-   public Integer getTotalUnitCount() { return (this.totalUnitCount); }
-   public void setTotalUnitCount(Integer totalUnitCount) { this.totalUnitCount = totalUnitCount; }
-   public WmsOrder withTotalUnitCount(Integer totalUnitCount) { this.totalUnitCount = totalUnitCount; return (this); }
+   /*******************************************************************************
+    ** Return the carrier.
+    ******************************************************************************/
+   public String getCarrier()
+   {
+      return (this.carrier);
+   }
 
-   public BigDecimal getOrderValue() { return (this.orderValue); }
-   public void setOrderValue(BigDecimal orderValue) { this.orderValue = orderValue; }
-   public WmsOrder withOrderValue(BigDecimal orderValue) { this.orderValue = orderValue; return (this); }
+   /*******************************************************************************
+    ** Set the carrier.
+    ******************************************************************************/
+   public void setCarrier(String carrier)
+   {
+      this.carrier = carrier;
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsOrder withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the carrier and return this record.
+    ******************************************************************************/
+   public WmsOrder withCarrier(String carrier)
+   {
+      this.carrier = carrier;
+      return (this);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsOrder withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Return the service level.
+    ******************************************************************************/
+   public String getServiceLevel()
+   {
+      return (this.serviceLevel);
+   }
+
+   /*******************************************************************************
+    ** Set the service level.
+    ******************************************************************************/
+   public void setServiceLevel(String serviceLevel)
+   {
+      this.serviceLevel = serviceLevel;
+   }
+
+   /*******************************************************************************
+    ** Set the service level and return this record.
+    ******************************************************************************/
+   public WmsOrder withServiceLevel(String serviceLevel)
+   {
+      this.serviceLevel = serviceLevel;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to name.
+    ******************************************************************************/
+   public String getShipToName()
+   {
+      return (this.shipToName);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to name.
+    ******************************************************************************/
+   public void setShipToName(String shipToName)
+   {
+      this.shipToName = shipToName;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to name and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToName(String shipToName)
+   {
+      this.shipToName = shipToName;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to company.
+    ******************************************************************************/
+   public String getShipToCompany()
+   {
+      return (this.shipToCompany);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to company.
+    ******************************************************************************/
+   public void setShipToCompany(String shipToCompany)
+   {
+      this.shipToCompany = shipToCompany;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to company and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToCompany(String shipToCompany)
+   {
+      this.shipToCompany = shipToCompany;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to address1.
+    ******************************************************************************/
+   public String getShipToAddress1()
+   {
+      return (this.shipToAddress1);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to address1.
+    ******************************************************************************/
+   public void setShipToAddress1(String shipToAddress1)
+   {
+      this.shipToAddress1 = shipToAddress1;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to address1 and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToAddress1(String shipToAddress1)
+   {
+      this.shipToAddress1 = shipToAddress1;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to address2.
+    ******************************************************************************/
+   public String getShipToAddress2()
+   {
+      return (this.shipToAddress2);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to address2.
+    ******************************************************************************/
+   public void setShipToAddress2(String shipToAddress2)
+   {
+      this.shipToAddress2 = shipToAddress2;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to address2 and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToAddress2(String shipToAddress2)
+   {
+      this.shipToAddress2 = shipToAddress2;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to city.
+    ******************************************************************************/
+   public String getShipToCity()
+   {
+      return (this.shipToCity);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to city.
+    ******************************************************************************/
+   public void setShipToCity(String shipToCity)
+   {
+      this.shipToCity = shipToCity;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to city and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToCity(String shipToCity)
+   {
+      this.shipToCity = shipToCity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to state.
+    ******************************************************************************/
+   public String getShipToState()
+   {
+      return (this.shipToState);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to state.
+    ******************************************************************************/
+   public void setShipToState(String shipToState)
+   {
+      this.shipToState = shipToState;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to state and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToState(String shipToState)
+   {
+      this.shipToState = shipToState;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to postal code.
+    ******************************************************************************/
+   public String getShipToPostalCode()
+   {
+      return (this.shipToPostalCode);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to postal code.
+    ******************************************************************************/
+   public void setShipToPostalCode(String shipToPostalCode)
+   {
+      this.shipToPostalCode = shipToPostalCode;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to postal code and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToPostalCode(String shipToPostalCode)
+   {
+      this.shipToPostalCode = shipToPostalCode;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to country.
+    ******************************************************************************/
+   public String getShipToCountry()
+   {
+      return (this.shipToCountry);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to country.
+    ******************************************************************************/
+   public void setShipToCountry(String shipToCountry)
+   {
+      this.shipToCountry = shipToCountry;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to country and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToCountry(String shipToCountry)
+   {
+      this.shipToCountry = shipToCountry;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to phone.
+    ******************************************************************************/
+   public String getShipToPhone()
+   {
+      return (this.shipToPhone);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to phone.
+    ******************************************************************************/
+   public void setShipToPhone(String shipToPhone)
+   {
+      this.shipToPhone = shipToPhone;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to phone and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToPhone(String shipToPhone)
+   {
+      this.shipToPhone = shipToPhone;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the ship to email.
+    ******************************************************************************/
+   public String getShipToEmail()
+   {
+      return (this.shipToEmail);
+   }
+
+   /*******************************************************************************
+    ** Set the ship to email.
+    ******************************************************************************/
+   public void setShipToEmail(String shipToEmail)
+   {
+      this.shipToEmail = shipToEmail;
+   }
+
+   /*******************************************************************************
+    ** Set the ship to email and return this record.
+    ******************************************************************************/
+   public WmsOrder withShipToEmail(String shipToEmail)
+   {
+      this.shipToEmail = shipToEmail;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is residential.
+    ******************************************************************************/
+   public Boolean getIsResidential()
+   {
+      return (this.isResidential);
+   }
+
+   /*******************************************************************************
+    ** Set the is residential.
+    ******************************************************************************/
+   public void setIsResidential(Boolean isResidential)
+   {
+      this.isResidential = isResidential;
+   }
+
+   /*******************************************************************************
+    ** Set the is residential and return this record.
+    ******************************************************************************/
+   public WmsOrder withIsResidential(Boolean isResidential)
+   {
+      this.isResidential = isResidential;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the special instructions.
+    ******************************************************************************/
+   public String getSpecialInstructions()
+   {
+      return (this.specialInstructions);
+   }
+
+   /*******************************************************************************
+    ** Set the special instructions.
+    ******************************************************************************/
+   public void setSpecialInstructions(String specialInstructions)
+   {
+      this.specialInstructions = specialInstructions;
+   }
+
+   /*******************************************************************************
+    ** Set the special instructions and return this record.
+    ******************************************************************************/
+   public WmsOrder withSpecialInstructions(String specialInstructions)
+   {
+      this.specialInstructions = specialInstructions;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the wave ID.
+    ******************************************************************************/
+   public Integer getWaveId()
+   {
+      return (this.waveId);
+   }
+
+   /*******************************************************************************
+    ** Set the wave ID.
+    ******************************************************************************/
+   public void setWaveId(Integer waveId)
+   {
+      this.waveId = waveId;
+   }
+
+   /*******************************************************************************
+    ** Set the wave ID and return this record.
+    ******************************************************************************/
+   public WmsOrder withWaveId(Integer waveId)
+   {
+      this.waveId = waveId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the allocated date.
+    ******************************************************************************/
+   public Instant getAllocatedDate()
+   {
+      return (this.allocatedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the allocated date.
+    ******************************************************************************/
+   public void setAllocatedDate(Instant allocatedDate)
+   {
+      this.allocatedDate = allocatedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the allocated date and return this record.
+    ******************************************************************************/
+   public WmsOrder withAllocatedDate(Instant allocatedDate)
+   {
+      this.allocatedDate = allocatedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the picked date.
+    ******************************************************************************/
+   public Instant getPickedDate()
+   {
+      return (this.pickedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the picked date.
+    ******************************************************************************/
+   public void setPickedDate(Instant pickedDate)
+   {
+      this.pickedDate = pickedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the picked date and return this record.
+    ******************************************************************************/
+   public WmsOrder withPickedDate(Instant pickedDate)
+   {
+      this.pickedDate = pickedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the packed date.
+    ******************************************************************************/
+   public Instant getPackedDate()
+   {
+      return (this.packedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the packed date.
+    ******************************************************************************/
+   public void setPackedDate(Instant packedDate)
+   {
+      this.packedDate = packedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the packed date and return this record.
+    ******************************************************************************/
+   public WmsOrder withPackedDate(Instant packedDate)
+   {
+      this.packedDate = packedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the shipped date.
+    ******************************************************************************/
+   public Instant getShippedDate()
+   {
+      return (this.shippedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the shipped date.
+    ******************************************************************************/
+   public void setShippedDate(Instant shippedDate)
+   {
+      this.shippedDate = shippedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the shipped date and return this record.
+    ******************************************************************************/
+   public WmsOrder withShippedDate(Instant shippedDate)
+   {
+      this.shippedDate = shippedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the total line count.
+    ******************************************************************************/
+   public Integer getTotalLineCount()
+   {
+      return (this.totalLineCount);
+   }
+
+   /*******************************************************************************
+    ** Set the total line count.
+    ******************************************************************************/
+   public void setTotalLineCount(Integer totalLineCount)
+   {
+      this.totalLineCount = totalLineCount;
+   }
+
+   /*******************************************************************************
+    ** Set the total line count and return this record.
+    ******************************************************************************/
+   public WmsOrder withTotalLineCount(Integer totalLineCount)
+   {
+      this.totalLineCount = totalLineCount;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the total unit count.
+    ******************************************************************************/
+   public Integer getTotalUnitCount()
+   {
+      return (this.totalUnitCount);
+   }
+
+   /*******************************************************************************
+    ** Set the total unit count.
+    ******************************************************************************/
+   public void setTotalUnitCount(Integer totalUnitCount)
+   {
+      this.totalUnitCount = totalUnitCount;
+   }
+
+   /*******************************************************************************
+    ** Set the total unit count and return this record.
+    ******************************************************************************/
+   public WmsOrder withTotalUnitCount(Integer totalUnitCount)
+   {
+      this.totalUnitCount = totalUnitCount;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the order value.
+    ******************************************************************************/
+   public BigDecimal getOrderValue()
+   {
+      return (this.orderValue);
+   }
+
+   /*******************************************************************************
+    ** Set the order value.
+    ******************************************************************************/
+   public void setOrderValue(BigDecimal orderValue)
+   {
+      this.orderValue = orderValue;
+   }
+
+   /*******************************************************************************
+    ** Set the order value and return this record.
+    ******************************************************************************/
+   public WmsOrder withOrderValue(BigDecimal orderValue)
+   {
+      this.orderValue = orderValue;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsOrder withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsOrder withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

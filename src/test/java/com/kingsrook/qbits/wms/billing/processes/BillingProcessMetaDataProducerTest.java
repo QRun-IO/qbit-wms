@@ -1,20 +1,28 @@
-/*******************************************************************************
- ** Tests that all Phase 6 billing process MetaData producers register processes
- ** correctly in the QInstance.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.billing.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qqq.backend.core.context.QContext;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.BaseTest;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Tests that all Phase 6 billing process MetaData producers register processes
+ ** correctly in the QInstance.
+ *******************************************************************************/
 class BillingProcessMetaDataProducerTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify generate invoice process registered.
+    ******************************************************************************/
    @Test
    void testGenerateInvoice_processRegistered()
    {
@@ -26,6 +34,9 @@ class BillingProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify storage snapshot process registered.
+    ******************************************************************************/
    @Test
    void testStorageSnapshot_processRegistered()
    {
@@ -37,6 +48,9 @@ class BillingProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify sync invoice to accounting process registered.
+    ******************************************************************************/
    @Test
    void testSyncInvoiceToAccounting_processRegistered()
    {

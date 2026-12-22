@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the ExpirationAlertCheck process.  Scheduled process
- ** that finds inventory with expiration dates within a configurable threshold
- ** number of days.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ExpirationAlertCheck process.  Scheduled process
+ ** that finds inventory with expiration dates within a configurable threshold
+ ** number of days.
+ *******************************************************************************/
 public class ExpirationAlertCheckProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsExpirationAlertCheck";

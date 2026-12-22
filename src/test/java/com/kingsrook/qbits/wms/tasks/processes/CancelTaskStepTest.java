@@ -1,10 +1,18 @@
-/*******************************************************************************
- ** Unit tests for {@link CancelTaskStep}.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -19,17 +27,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link CancelTaskStep}.
+ *******************************************************************************/
 class CancelTaskStepTest extends BaseTest
 {
 
@@ -71,7 +76,7 @@ class CancelTaskStepTest extends BaseTest
          .withTaskStatusId(TaskStatus.ASSIGNED.getId())
          .withPriority(5)
          .withAssignedTo("worker1")))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -101,7 +106,7 @@ class CancelTaskStepTest extends BaseTest
          .withTaskTypeId(TaskType.MOVE.getId())
          .withTaskStatusId(TaskStatus.COMPLETED.getId())
          .withPriority(5)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -135,7 +140,7 @@ class CancelTaskStepTest extends BaseTest
          .withItemId(itemId)
          .withSourceLocationId(locationId)
          .withCycleCountId(cycleCountId)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 
@@ -191,7 +196,7 @@ class CancelTaskStepTest extends BaseTest
          .withItemId(itemId)
          .withSourceLocationId(locationId)
          .withQuantityRequested(new BigDecimal("20"))))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer taskId = taskRecord.getValueInteger("id");
 

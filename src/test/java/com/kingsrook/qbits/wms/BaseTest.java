@@ -1,36 +1,50 @@
-/*******************************************************************************
- ** Base test class for WMS QBit tests.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms;
 
 
 import java.math.BigDecimal;
-import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
-import com.kingsrook.qqq.backend.core.context.QContext;
-import com.kingsrook.qqq.backend.core.exceptions.QException;
-import com.kingsrook.qqq.backend.core.instances.QInstanceValidator;
-import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
-import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerMultiOutput;
-import com.kingsrook.qqq.backend.core.model.metadata.QAuthenticationType;
-import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
-import com.kingsrook.qqq.backend.core.model.metadata.QBackendMetaData;
-import com.kingsrook.qqq.backend.core.model.metadata.authentication.QAuthenticationMetaData;
-import com.kingsrook.qqq.backend.core.model.session.QSession;
-import com.kingsrook.qqq.backend.core.modules.backend.implementations.memory.MemoryBackendModule;
-import com.kingsrook.qqq.backend.core.modules.backend.implementations.memory.MemoryRecordStore;
+import java.time.Instant;
+import java.time.LocalDate;
+import com.kingsrook.qbits.wms.advanced.model.WmsReplenishmentRule;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingRate;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingRateCard;
+import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
+import com.kingsrook.qbits.wms.billing.model.WmsInvoiceLine;
+import com.kingsrook.qbits.wms.core.enums.AllocationStrategy;
 import com.kingsrook.qbits.wms.core.enums.AsnStatus;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.BillingRateCardStatus;
+import com.kingsrook.qbits.wms.core.enums.CartonStatus;
 import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
 import com.kingsrook.qbits.wms.core.enums.CycleCountType;
+import com.kingsrook.qbits.wms.core.enums.DockAppointmentStatus;
+import com.kingsrook.qbits.wms.core.enums.DockAppointmentType;
 import com.kingsrook.qbits.wms.core.enums.EquipmentType;
 import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
+import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
+import com.kingsrook.qbits.wms.core.enums.KitWorkOrderStatus;
+import com.kingsrook.qbits.wms.core.enums.KitWorkOrderType;
 import com.kingsrook.qbits.wms.core.enums.LocationType;
 import com.kingsrook.qbits.wms.core.enums.LpnStatus;
+import com.kingsrook.qbits.wms.core.enums.ManifestStatus;
+import com.kingsrook.qbits.wms.core.enums.OrderStatus;
 import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
 import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
 import com.kingsrook.qbits.wms.core.enums.ReceiptType;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.core.enums.ReturnReasonCode;
+import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
 import com.kingsrook.qbits.wms.core.enums.TaskStatus;
 import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.WaveStatus;
+import com.kingsrook.qbits.wms.core.enums.WaveType;
 import com.kingsrook.qbits.wms.core.enums.ZoneType;
+import com.kingsrook.qbits.wms.core.model.WmsClient;
 import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
 import com.kingsrook.qbits.wms.core.model.WmsInventory;
 import com.kingsrook.qbits.wms.core.model.WmsItem;
@@ -40,27 +54,6 @@ import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qbits.wms.core.model.WmsVendor;
 import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qbits.wms.core.model.WmsZone;
-import com.kingsrook.qbits.wms.receiving.model.WmsAsn;
-import com.kingsrook.qbits.wms.receiving.model.WmsAsnLine;
-import com.kingsrook.qbits.wms.receiving.model.WmsPurchaseOrder;
-import com.kingsrook.qbits.wms.receiving.model.WmsPurchaseOrderLine;
-import com.kingsrook.qbits.wms.receiving.model.WmsPutawayRule;
-import com.kingsrook.qbits.wms.receiving.model.WmsReceipt;
-import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
-import com.kingsrook.qbits.wms.core.enums.OrderStatus;
-import com.kingsrook.qbits.wms.core.enums.CartonStatus;
-import com.kingsrook.qbits.wms.core.enums.WaveStatus;
-import com.kingsrook.qbits.wms.core.enums.WaveType;
-import com.kingsrook.qbits.wms.core.enums.AllocationStrategy;
-import com.kingsrook.qbits.wms.core.enums.DockAppointmentStatus;
-import com.kingsrook.qbits.wms.core.enums.DockAppointmentType;
-import com.kingsrook.qbits.wms.core.enums.KitWorkOrderStatus;
-import com.kingsrook.qbits.wms.core.enums.KitWorkOrderType;
-import com.kingsrook.qbits.wms.core.enums.ManifestStatus;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.core.enums.ReturnReasonCode;
-import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
-import com.kingsrook.qbits.wms.core.model.WmsClient;
 import com.kingsrook.qbits.wms.fulfillment.model.WmsAllocationRule;
 import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
 import com.kingsrook.qbits.wms.fulfillment.model.WmsCartonLine;
@@ -70,27 +63,39 @@ import com.kingsrook.qbits.wms.fulfillment.model.WmsKitWorkOrder;
 import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
 import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import com.kingsrook.qbits.wms.fulfillment.model.WmsWave;
+import com.kingsrook.qbits.wms.receiving.model.WmsAsn;
+import com.kingsrook.qbits.wms.receiving.model.WmsAsnLine;
+import com.kingsrook.qbits.wms.receiving.model.WmsPurchaseOrder;
+import com.kingsrook.qbits.wms.receiving.model.WmsPurchaseOrderLine;
+import com.kingsrook.qbits.wms.receiving.model.WmsPutawayRule;
+import com.kingsrook.qbits.wms.receiving.model.WmsReceipt;
+import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
 import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorizationLine;
 import com.kingsrook.qbits.wms.shipping.model.WmsDockAppointment;
 import com.kingsrook.qbits.wms.shipping.model.WmsManifest;
 import com.kingsrook.qbits.wms.shipping.model.WmsShipment;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingRate;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingRateCard;
-import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
-import com.kingsrook.qbits.wms.billing.model.WmsInvoiceLine;
-import com.kingsrook.qbits.wms.advanced.model.WmsReplenishmentRule;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.BillingRateCardStatus;
-import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
-import java.time.Instant;
-import java.time.LocalDate;
+import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
+import com.kingsrook.qqq.backend.core.context.QContext;
+import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.instances.QInstanceValidator;
+import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
+import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerMultiOutput;
+import com.kingsrook.qqq.backend.core.model.metadata.QAuthenticationType;
+import com.kingsrook.qqq.backend.core.model.metadata.QBackendMetaData;
+import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
+import com.kingsrook.qqq.backend.core.model.metadata.authentication.QAuthenticationMetaData;
+import com.kingsrook.qqq.backend.core.model.session.QSession;
+import com.kingsrook.qqq.backend.core.modules.backend.implementations.memory.MemoryBackendModule;
+import com.kingsrook.qqq.backend.core.modules.backend.implementations.memory.MemoryRecordStore;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
+/*******************************************************************************
+ ** Base test class for WMS QBit tests.
+ *******************************************************************************/
 public class BaseTest
 {
    public static final String BACKEND_NAME = "memory";
@@ -131,7 +136,7 @@ public class BaseTest
    {
       QInstance qInstance = new QInstance();
 
-      qInstance.setAuthentication(new QAuthenticationMetaData().withType(QAuthenticationType.FULLY_ANONYMOUS));
+      qInstance.withInstanceDefaultAuthentication(new QAuthenticationMetaData().withType(QAuthenticationType.FULLY_ANONYMOUS));
 
       qInstance.addBackend(new QBackendMetaData()
          .withName(BACKEND_NAME)

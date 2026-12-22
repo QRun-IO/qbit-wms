@@ -1,10 +1,12 @@
-/*******************************************************************************
- ** MetaData producer for the PauseTask process.  Sets an IN_PROGRESS task to
- ** PAUSED status and saves partial progress so the worker can resume later.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -17,9 +19,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 
 
+/*******************************************************************************
+ ** MetaData producer for the PauseTask process.  Sets an IN_PROGRESS task to
+ ** PAUSED status and saves partial progress so the worker can resume later.
+ *******************************************************************************/
 public class PauseTaskProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsPauseTask";

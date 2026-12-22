@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Renderer for the Task Aging widget.
- **
- ** Queries wms_task for PENDING and ASSIGNED tasks and buckets them by age
- ** from createDate: 0-15 min, 15-30 min, 30-60 min, 1-4 h, and 4h+. Produces
- ** a bar chart with one bar per bucket.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -12,6 +10,8 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -26,10 +26,15 @@ import com.kingsrook.qqq.backend.core.model.dashboard.widgets.ChartData;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 
 
+/*******************************************************************************
+ ** Renderer for the Task Aging widget.
+ **
+ ** Queries wms_task for PENDING and ASSIGNED tasks and buckets them by age
+ ** from createDate: 0-15 min, 15-30 min, 30-60 min, 1-4 h, and 4h+. Produces
+ ** a bar chart with one bar per bucket.
+ *******************************************************************************/
 public class TaskAgingRenderer extends AbstractWidgetRenderer
 {
    private static final String COLOR_0_15   = "#4CAF50";

@@ -1,20 +1,28 @@
-/*******************************************************************************
- ** Tests that all Phase 3 process MetaData producers register processes
- ** correctly in the QInstance.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qqq.backend.core.context.QContext;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.BaseTest;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Tests that all Phase 3 process MetaData producers register processes
+ ** correctly in the QInstance.
+ *******************************************************************************/
 class FulfillmentProcessMetaDataProducerTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify allocate orders process registered.
+    ******************************************************************************/
    @Test
    void testAllocateOrders_processRegistered()
    {
@@ -26,6 +34,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify create wave process registered.
+    ******************************************************************************/
    @Test
    void testCreateWave_processRegistered()
    {
@@ -36,6 +47,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify release wave process registered.
+    ******************************************************************************/
    @Test
    void testReleaseWave_processRegistered()
    {
@@ -46,6 +60,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify pack order process registered.
+    ******************************************************************************/
    @Test
    void testPackOrder_processRegistered()
    {
@@ -56,6 +73,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify short pick resolution process registered.
+    ******************************************************************************/
    @Test
    void testShortPickResolution_processRegistered()
    {
@@ -66,6 +86,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify cancel wave process registered.
+    ******************************************************************************/
    @Test
    void testCancelWave_processRegistered()
    {
@@ -76,6 +99,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify hold order process registered.
+    ******************************************************************************/
    @Test
    void testHoldOrder_processRegistered()
    {
@@ -86,6 +112,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify release order process registered.
+    ******************************************************************************/
    @Test
    void testReleaseOrder_processRegistered()
    {
@@ -96,6 +125,9 @@ class FulfillmentProcessMetaDataProducerTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify void carton process registered.
+    ******************************************************************************/
    @Test
    void testVoidCarton_processRegistered()
    {

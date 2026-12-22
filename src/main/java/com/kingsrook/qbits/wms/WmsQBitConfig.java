@@ -1,19 +1,24 @@
-/*******************************************************************************
- ** Configuration class for the WMS QBit.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms;
 
 
 import java.math.BigDecimal;
 import java.util.List;
+import com.kingsrook.qbits.wms.billing.AccountingAdapter;
+import com.kingsrook.qbits.wms.shipping.CarrierAdapter;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qqq.backend.core.model.metadata.qbits.QBitConfig;
 import com.kingsrook.qqq.backend.core.model.metadata.security.RecordSecurityLock;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
-import com.kingsrook.qbits.wms.billing.AccountingAdapter;
-import com.kingsrook.qbits.wms.shipping.CarrierAdapter;
 
 
+/*******************************************************************************
+ ** Configuration class for the WMS QBit.
+ *******************************************************************************/
 public class WmsQBitConfig implements QBitConfig
 {
    private String     backendName;

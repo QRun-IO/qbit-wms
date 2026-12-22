@@ -1,10 +1,14 @@
-/*******************************************************************************
- ** Backend step for PackOrder scan phase.  Validates the scanned item barcode
- ** against expected order lines and records the scan into a carton line.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.processes;
 
 
+import com.kingsrook.qbits.wms.core.model.WmsItem;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsCartonLine;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -20,12 +24,13 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsCartonLine;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrderLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for PackOrder scan phase.  Validates the scanned item barcode
+ ** against expected order lines and records the scan into a carton line.
+ *******************************************************************************/
 public class PackOrderScanStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(PackOrderScanStep.class);

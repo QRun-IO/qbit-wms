@@ -1,11 +1,12 @@
-/*******************************************************************************
- ** MetaData producer for the InventoryRelease process.  Releases an active
- ** hold on inventory, restoring the inventory status to AVAILABLE and creating
- ** a RELEASE transaction.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
+import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -18,9 +19,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryHold;
 
 
+/*******************************************************************************
+ ** MetaData producer for the InventoryRelease process.  Releases an active
+ ** hold on inventory, restoring the inventory status to AVAILABLE and creating
+ ** a RELEASE transaction.
+ *******************************************************************************/
 public class InventoryReleaseProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsInventoryRelease";

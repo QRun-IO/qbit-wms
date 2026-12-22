@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** Backend step for StorageSnapshot.  For each active client, counts occupied
- ** pallet positions and bin positions in wmsInventory, then creates STORAGE
- ** billing activities with appropriate activity types.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.billing.processes;
 
 
@@ -11,6 +11,12 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.LocationType;
+import com.kingsrook.qbits.wms.core.model.WmsClient;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -26,15 +32,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.LocationType;
-import com.kingsrook.qbits.wms.core.model.WmsClient;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for StorageSnapshot.  For each active client, counts occupied
+ ** pallet positions and bin positions in wmsInventory, then creates STORAGE
+ ** billing activities with appropriate activity types.
+ *******************************************************************************/
 public class StorageSnapshotStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(StorageSnapshotStep.class);

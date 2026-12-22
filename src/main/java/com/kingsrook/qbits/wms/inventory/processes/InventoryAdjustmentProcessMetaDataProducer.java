@@ -1,11 +1,15 @@
-/*******************************************************************************
- ** MetaData producer for the InventoryAdjustment process.  Allows supervisors
- ** to manually adjust inventory quantities at a specific location with a
- ** reason code and notes.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
+import com.kingsrook.qbits.wms.core.enums.AdjustmentReasonCode;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -18,12 +22,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.enums.AdjustmentReasonCode;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
 
 
+/*******************************************************************************
+ ** MetaData producer for the InventoryAdjustment process.  Allows supervisors
+ ** to manually adjust inventory quantities at a specific location with a
+ ** reason code and notes.
+ *******************************************************************************/
 public class InventoryAdjustmentProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsInventoryAdjust";

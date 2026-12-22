@@ -1,21 +1,26 @@
-/*******************************************************************************
- ** Unit tests for LowStockAlertCheckStep.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
 import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
 import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for LowStockAlertCheckStep.
+ *******************************************************************************/
 class LowStockAlertCheckStepTest extends BaseTest
 {
 
@@ -36,7 +41,7 @@ class LowStockAlertCheckStepTest extends BaseTest
          .withName("Low Stock Item")
          .withReorderPoint(100)
          .withIsActive(true)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer itemId = itemRecord.getValueInteger("id");
 
@@ -69,7 +74,7 @@ class LowStockAlertCheckStepTest extends BaseTest
          .withName("Well Stocked Item")
          .withReorderPoint(10)
          .withIsActive(true)))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer itemId = itemRecord.getValueInteger("id");
       insertInventory(warehouseId, itemId, locationId, new BigDecimal("500"));

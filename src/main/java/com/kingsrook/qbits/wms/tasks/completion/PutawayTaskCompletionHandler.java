@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Completion handler for PUTAWAY tasks.  Creates inventory at the destination
- ** location, logs a PUTAWAY inventory transaction, updates receipt line status
- ** to COMPLETED, cascades completion up to receipt and purchase order, and
- ** optionally creates a billing activity for 3PL clients.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.tasks.completion;
 
 
@@ -11,6 +10,16 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
+import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.receiving.model.WmsPurchaseOrder;
+import com.kingsrook.qbits.wms.receiving.model.WmsReceipt;
+import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -24,19 +33,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
-import com.kingsrook.qbits.wms.core.enums.ReceiptStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.receiving.model.WmsPurchaseOrder;
-import com.kingsrook.qbits.wms.receiving.model.WmsReceipt;
-import com.kingsrook.qbits.wms.receiving.model.WmsReceiptLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Completion handler for PUTAWAY tasks.  Creates inventory at the destination
+ ** location, logs a PUTAWAY inventory transaction, updates receipt line status
+ ** to COMPLETED, cascades completion up to receipt and purchase order, and
+ ** optionally creates a billing activity for 3PL clients.
+ *******************************************************************************/
 public class PutawayTaskCompletionHandler extends AbstractTaskCompletionHandler
 {
    private static final QLogger LOG = QLogger.getLogger(PutawayTaskCompletionHandler.class);

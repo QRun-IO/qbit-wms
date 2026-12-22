@@ -1,12 +1,16 @@
-/*******************************************************************************
- ** Backend step for InspectReturn.  Updates a return receipt line with
- ** inspection grade, condition, and inspector details.  Updates the parent
- ** RMA status to INSPECTING.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -18,13 +22,14 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for InspectReturn.  Updates a return receipt line with
+ ** inspection grade, condition, and inspector details.  Updates the parent
+ ** RMA status to INSPECTING.
+ *******************************************************************************/
 public class InspectReturnStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(InspectReturnStep.class);

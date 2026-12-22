@@ -1,16 +1,17 @@
-/*******************************************************************************
- ** Renderer for the Inventory Accuracy widget.
- **
- ** Queries completed COUNT-type tasks and calculates the percentage where
- ** countedQuantity matches expectedQuantity. Displays the result as a
- ** StatisticsData widget.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -25,11 +26,15 @@ import com.kingsrook.qqq.backend.core.model.dashboard.widgets.StatisticsData;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 
 
+/*******************************************************************************
+ ** Renderer for the Inventory Accuracy widget.
+ **
+ ** Queries completed COUNT-type tasks and calculates the percentage where
+ ** countedQuantity matches expectedQuantity. Displays the result as a
+ ** StatisticsData widget.
+ *******************************************************************************/
 public class InventoryAccuracyRenderer extends AbstractWidgetRenderer
 {
 

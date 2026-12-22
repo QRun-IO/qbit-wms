@@ -1,11 +1,14 @@
-/*******************************************************************************
- ** QRecord Entity for WmsReturnAuthorizationLine table -- individual line item
- ** within a return authorization, tracking authorized vs received quantities.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.returns.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.ConditionCode;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
@@ -18,10 +21,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.enums.ConditionCode;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsReturnAuthorizationLine table -- individual line item
+ ** within a return authorization, tracking authorized vs received quantities.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -105,35 +110,203 @@ public class WmsReturnAuthorizationLine extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsReturnAuthorizationLine withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getReturnAuthorizationId() { return (this.returnAuthorizationId); }
-   public void setReturnAuthorizationId(Integer returnAuthorizationId) { this.returnAuthorizationId = returnAuthorizationId; }
-   public WmsReturnAuthorizationLine withReturnAuthorizationId(Integer returnAuthorizationId) { this.returnAuthorizationId = returnAuthorizationId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getItemId() { return (this.itemId); }
-   public void setItemId(Integer itemId) { this.itemId = itemId; }
-   public WmsReturnAuthorizationLine withItemId(Integer itemId) { this.itemId = itemId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getQuantityAuthorized() { return (this.quantityAuthorized); }
-   public void setQuantityAuthorized(Integer quantityAuthorized) { this.quantityAuthorized = quantityAuthorized; }
-   public WmsReturnAuthorizationLine withQuantityAuthorized(Integer quantityAuthorized) { this.quantityAuthorized = quantityAuthorized; return (this); }
+   /*******************************************************************************
+    ** Return the return authorization ID.
+    ******************************************************************************/
+   public Integer getReturnAuthorizationId()
+   {
+      return (this.returnAuthorizationId);
+   }
 
-   public Integer getQuantityReceived() { return (this.quantityReceived); }
-   public void setQuantityReceived(Integer quantityReceived) { this.quantityReceived = quantityReceived; }
-   public WmsReturnAuthorizationLine withQuantityReceived(Integer quantityReceived) { this.quantityReceived = quantityReceived; return (this); }
+   /*******************************************************************************
+    ** Set the return authorization ID.
+    ******************************************************************************/
+   public void setReturnAuthorizationId(Integer returnAuthorizationId)
+   {
+      this.returnAuthorizationId = returnAuthorizationId;
+   }
 
-   public Integer getExpectedConditionId() { return (this.expectedConditionId); }
-   public void setExpectedConditionId(Integer expectedConditionId) { this.expectedConditionId = expectedConditionId; }
-   public WmsReturnAuthorizationLine withExpectedConditionId(Integer expectedConditionId) { this.expectedConditionId = expectedConditionId; return (this); }
+   /*******************************************************************************
+    ** Set the return authorization ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withReturnAuthorizationId(Integer returnAuthorizationId)
+   {
+      this.returnAuthorizationId = returnAuthorizationId;
+      return (this);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsReturnAuthorizationLine withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Return the item ID.
+    ******************************************************************************/
+   public Integer getItemId()
+   {
+      return (this.itemId);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsReturnAuthorizationLine withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the item ID.
+    ******************************************************************************/
+   public void setItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+   }
+
+   /*******************************************************************************
+    ** Set the item ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the quantity authorized.
+    ******************************************************************************/
+   public Integer getQuantityAuthorized()
+   {
+      return (this.quantityAuthorized);
+   }
+
+   /*******************************************************************************
+    ** Set the quantity authorized.
+    ******************************************************************************/
+   public void setQuantityAuthorized(Integer quantityAuthorized)
+   {
+      this.quantityAuthorized = quantityAuthorized;
+   }
+
+   /*******************************************************************************
+    ** Set the quantity authorized and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withQuantityAuthorized(Integer quantityAuthorized)
+   {
+      this.quantityAuthorized = quantityAuthorized;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the quantity received.
+    ******************************************************************************/
+   public Integer getQuantityReceived()
+   {
+      return (this.quantityReceived);
+   }
+
+   /*******************************************************************************
+    ** Set the quantity received.
+    ******************************************************************************/
+   public void setQuantityReceived(Integer quantityReceived)
+   {
+      this.quantityReceived = quantityReceived;
+   }
+
+   /*******************************************************************************
+    ** Set the quantity received and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withQuantityReceived(Integer quantityReceived)
+   {
+      this.quantityReceived = quantityReceived;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the expected condition ID.
+    ******************************************************************************/
+   public Integer getExpectedConditionId()
+   {
+      return (this.expectedConditionId);
+   }
+
+   /*******************************************************************************
+    ** Set the expected condition ID.
+    ******************************************************************************/
+   public void setExpectedConditionId(Integer expectedConditionId)
+   {
+      this.expectedConditionId = expectedConditionId;
+   }
+
+   /*******************************************************************************
+    ** Set the expected condition ID and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withExpectedConditionId(Integer expectedConditionId)
+   {
+      this.expectedConditionId = expectedConditionId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsReturnAuthorizationLine withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

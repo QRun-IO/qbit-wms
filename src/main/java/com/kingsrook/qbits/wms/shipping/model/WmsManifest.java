@@ -1,13 +1,16 @@
-/*******************************************************************************
- ** QRecord Entity for WmsManifest table -- represents a carrier manifest that
- ** groups multiple shipments for end-of-day closeout and carrier pickup.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.shipping.model;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import com.kingsrook.qbits.wms.core.enums.ManifestStatus;
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
@@ -20,10 +23,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.enums.ManifestStatus;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsManifest table -- represents a carrier manifest that
+ ** groups multiple shipments for end-of-day closeout and carrier pickup.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -116,47 +121,278 @@ public class WmsManifest extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsManifest withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsManifest withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public String getCarrier() { return (this.carrier); }
-   public void setCarrier(String carrier) { this.carrier = carrier; }
-   public WmsManifest withCarrier(String carrier) { this.carrier = carrier; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsManifest withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getManifestNumber() { return (this.manifestNumber); }
-   public void setManifestNumber(String manifestNumber) { this.manifestNumber = manifestNumber; }
-   public WmsManifest withManifestNumber(String manifestNumber) { this.manifestNumber = manifestNumber; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public LocalDate getManifestDate() { return (this.manifestDate); }
-   public void setManifestDate(LocalDate manifestDate) { this.manifestDate = manifestDate; }
-   public WmsManifest withManifestDate(LocalDate manifestDate) { this.manifestDate = manifestDate; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public Integer getTotalShipments() { return (this.totalShipments); }
-   public void setTotalShipments(Integer totalShipments) { this.totalShipments = totalShipments; }
-   public WmsManifest withTotalShipments(Integer totalShipments) { this.totalShipments = totalShipments; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsManifest withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public BigDecimal getTotalWeightLbs() { return (this.totalWeightLbs); }
-   public void setTotalWeightLbs(BigDecimal totalWeightLbs) { this.totalWeightLbs = totalWeightLbs; }
-   public WmsManifest withTotalWeightLbs(BigDecimal totalWeightLbs) { this.totalWeightLbs = totalWeightLbs; return (this); }
+   /*******************************************************************************
+    ** Return the carrier.
+    ******************************************************************************/
+   public String getCarrier()
+   {
+      return (this.carrier);
+   }
 
-   public Integer getStatusId() { return (this.statusId); }
-   public void setStatusId(Integer statusId) { this.statusId = statusId; }
-   public WmsManifest withStatusId(Integer statusId) { this.statusId = statusId; return (this); }
+   /*******************************************************************************
+    ** Set the carrier.
+    ******************************************************************************/
+   public void setCarrier(String carrier)
+   {
+      this.carrier = carrier;
+   }
 
-   public Instant getClosedDate() { return (this.closedDate); }
-   public void setClosedDate(Instant closedDate) { this.closedDate = closedDate; }
-   public WmsManifest withClosedDate(Instant closedDate) { this.closedDate = closedDate; return (this); }
+   /*******************************************************************************
+    ** Set the carrier and return this record.
+    ******************************************************************************/
+   public WmsManifest withCarrier(String carrier)
+   {
+      this.carrier = carrier;
+      return (this);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsManifest withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Return the manifest number.
+    ******************************************************************************/
+   public String getManifestNumber()
+   {
+      return (this.manifestNumber);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsManifest withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the manifest number.
+    ******************************************************************************/
+   public void setManifestNumber(String manifestNumber)
+   {
+      this.manifestNumber = manifestNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the manifest number and return this record.
+    ******************************************************************************/
+   public WmsManifest withManifestNumber(String manifestNumber)
+   {
+      this.manifestNumber = manifestNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the manifest date.
+    ******************************************************************************/
+   public LocalDate getManifestDate()
+   {
+      return (this.manifestDate);
+   }
+
+   /*******************************************************************************
+    ** Set the manifest date.
+    ******************************************************************************/
+   public void setManifestDate(LocalDate manifestDate)
+   {
+      this.manifestDate = manifestDate;
+   }
+
+   /*******************************************************************************
+    ** Set the manifest date and return this record.
+    ******************************************************************************/
+   public WmsManifest withManifestDate(LocalDate manifestDate)
+   {
+      this.manifestDate = manifestDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the total shipments.
+    ******************************************************************************/
+   public Integer getTotalShipments()
+   {
+      return (this.totalShipments);
+   }
+
+   /*******************************************************************************
+    ** Set the total shipments.
+    ******************************************************************************/
+   public void setTotalShipments(Integer totalShipments)
+   {
+      this.totalShipments = totalShipments;
+   }
+
+   /*******************************************************************************
+    ** Set the total shipments and return this record.
+    ******************************************************************************/
+   public WmsManifest withTotalShipments(Integer totalShipments)
+   {
+      this.totalShipments = totalShipments;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the total weight lbs.
+    ******************************************************************************/
+   public BigDecimal getTotalWeightLbs()
+   {
+      return (this.totalWeightLbs);
+   }
+
+   /*******************************************************************************
+    ** Set the total weight lbs.
+    ******************************************************************************/
+   public void setTotalWeightLbs(BigDecimal totalWeightLbs)
+   {
+      this.totalWeightLbs = totalWeightLbs;
+   }
+
+   /*******************************************************************************
+    ** Set the total weight lbs and return this record.
+    ******************************************************************************/
+   public WmsManifest withTotalWeightLbs(BigDecimal totalWeightLbs)
+   {
+      this.totalWeightLbs = totalWeightLbs;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the status ID.
+    ******************************************************************************/
+   public Integer getStatusId()
+   {
+      return (this.statusId);
+   }
+
+   /*******************************************************************************
+    ** Set the status ID.
+    ******************************************************************************/
+   public void setStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+   }
+
+   /*******************************************************************************
+    ** Set the status ID and return this record.
+    ******************************************************************************/
+   public WmsManifest withStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the closed date.
+    ******************************************************************************/
+   public Instant getClosedDate()
+   {
+      return (this.closedDate);
+   }
+
+   /*******************************************************************************
+    ** Set the closed date.
+    ******************************************************************************/
+   public void setClosedDate(Instant closedDate)
+   {
+      this.closedDate = closedDate;
+   }
+
+   /*******************************************************************************
+    ** Set the closed date and return this record.
+    ******************************************************************************/
+   public WmsManifest withClosedDate(Instant closedDate)
+   {
+      this.closedDate = closedDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsManifest withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsManifest withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

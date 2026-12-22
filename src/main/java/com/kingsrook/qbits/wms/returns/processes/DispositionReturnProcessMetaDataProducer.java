@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the DispositionReturn process.  Assigns a disposition
- ** (restock, scrap, return to vendor, etc.) to inspected return lines and
- ** creates RETURN_PUTAWAY tasks for restocked items.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the DispositionReturn process.  Assigns a disposition
+ ** (restock, scrap, return to vendor, etc.) to inspected return lines and
+ ** creates RETURN_PUTAWAY tasks for restocked items.
+ *******************************************************************************/
 public class DispositionReturnProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsDispositionReturn";

@@ -1,10 +1,20 @@
-/*******************************************************************************
- ** Unit tests for {@link ApproveCountVarianceStep}.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.inventory.processes;
 
 
 import java.math.BigDecimal;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
+import com.kingsrook.qbits.wms.core.enums.TransactionType;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -17,18 +27,13 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
-import com.kingsrook.qbits.wms.core.enums.TransactionType;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCount;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsInventoryTransaction;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for {@link ApproveCountVarianceStep}.
+ *******************************************************************************/
 class ApproveCountVarianceStepTest extends BaseTest
 {
 
@@ -53,7 +58,7 @@ class ApproveCountVarianceStepTest extends BaseTest
          .withValue("countedQuantity", new BigDecimal("95"))
          .withValue("variance", new BigDecimal("-5"))
          .withValue("status", "COUNTED")))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       RunBackendStepInput input = new RunBackendStepInput();
       input.addValue("cycleCountId", cycleCountId);
@@ -113,7 +118,7 @@ class ApproveCountVarianceStepTest extends BaseTest
          .withValue("countedQuantity", new BigDecimal("30"))
          .withValue("variance", new BigDecimal("-20"))
          .withValue("status", "COUNTED")))
-      .getRecords().get(0);
+         .getRecords().get(0);
 
       Integer lineId = line.getValueInteger("id");
 

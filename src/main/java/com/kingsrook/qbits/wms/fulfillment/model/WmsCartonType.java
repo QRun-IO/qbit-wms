@@ -1,7 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsCartonType table -- defines standard carton sizes
- ** with dimensions, weight limits, and cost for packing operations.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.model;
 
 
@@ -21,6 +22,10 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsCartonType table -- defines standard carton sizes
+ ** with dimensions, weight limits, and cost for packing operations.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -116,47 +121,278 @@ public class WmsCartonType extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsCartonType withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public String getName() { return (this.name); }
-   public void setName(String name) { this.name = name; }
-   public WmsCartonType withName(String name) { this.name = name; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public BigDecimal getLengthIn() { return (this.lengthIn); }
-   public void setLengthIn(BigDecimal lengthIn) { this.lengthIn = lengthIn; }
-   public WmsCartonType withLengthIn(BigDecimal lengthIn) { this.lengthIn = lengthIn; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsCartonType withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public BigDecimal getWidthIn() { return (this.widthIn); }
-   public void setWidthIn(BigDecimal widthIn) { this.widthIn = widthIn; }
-   public WmsCartonType withWidthIn(BigDecimal widthIn) { this.widthIn = widthIn; return (this); }
+   /*******************************************************************************
+    ** Return the name.
+    ******************************************************************************/
+   public String getName()
+   {
+      return (this.name);
+   }
 
-   public BigDecimal getHeightIn() { return (this.heightIn); }
-   public void setHeightIn(BigDecimal heightIn) { this.heightIn = heightIn; }
-   public WmsCartonType withHeightIn(BigDecimal heightIn) { this.heightIn = heightIn; return (this); }
+   /*******************************************************************************
+    ** Set the name.
+    ******************************************************************************/
+   public void setName(String name)
+   {
+      this.name = name;
+   }
 
-   public BigDecimal getMaxWeightLbs() { return (this.maxWeightLbs); }
-   public void setMaxWeightLbs(BigDecimal maxWeightLbs) { this.maxWeightLbs = maxWeightLbs; }
-   public WmsCartonType withMaxWeightLbs(BigDecimal maxWeightLbs) { this.maxWeightLbs = maxWeightLbs; return (this); }
+   /*******************************************************************************
+    ** Set the name and return this record.
+    ******************************************************************************/
+   public WmsCartonType withName(String name)
+   {
+      this.name = name;
+      return (this);
+   }
 
-   public BigDecimal getTareWeightLbs() { return (this.tareWeightLbs); }
-   public void setTareWeightLbs(BigDecimal tareWeightLbs) { this.tareWeightLbs = tareWeightLbs; }
-   public WmsCartonType withTareWeightLbs(BigDecimal tareWeightLbs) { this.tareWeightLbs = tareWeightLbs; return (this); }
+   /*******************************************************************************
+    ** Return the length in.
+    ******************************************************************************/
+   public BigDecimal getLengthIn()
+   {
+      return (this.lengthIn);
+   }
 
-   public BigDecimal getCost() { return (this.cost); }
-   public void setCost(BigDecimal cost) { this.cost = cost; }
-   public WmsCartonType withCost(BigDecimal cost) { this.cost = cost; return (this); }
+   /*******************************************************************************
+    ** Set the length in.
+    ******************************************************************************/
+   public void setLengthIn(BigDecimal lengthIn)
+   {
+      this.lengthIn = lengthIn;
+   }
 
-   public Boolean getIsActive() { return (this.isActive); }
-   public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-   public WmsCartonType withIsActive(Boolean isActive) { this.isActive = isActive; return (this); }
+   /*******************************************************************************
+    ** Set the length in and return this record.
+    ******************************************************************************/
+   public WmsCartonType withLengthIn(BigDecimal lengthIn)
+   {
+      this.lengthIn = lengthIn;
+      return (this);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsCartonType withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Return the width in.
+    ******************************************************************************/
+   public BigDecimal getWidthIn()
+   {
+      return (this.widthIn);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsCartonType withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the width in.
+    ******************************************************************************/
+   public void setWidthIn(BigDecimal widthIn)
+   {
+      this.widthIn = widthIn;
+   }
+
+   /*******************************************************************************
+    ** Set the width in and return this record.
+    ******************************************************************************/
+   public WmsCartonType withWidthIn(BigDecimal widthIn)
+   {
+      this.widthIn = widthIn;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the height in.
+    ******************************************************************************/
+   public BigDecimal getHeightIn()
+   {
+      return (this.heightIn);
+   }
+
+   /*******************************************************************************
+    ** Set the height in.
+    ******************************************************************************/
+   public void setHeightIn(BigDecimal heightIn)
+   {
+      this.heightIn = heightIn;
+   }
+
+   /*******************************************************************************
+    ** Set the height in and return this record.
+    ******************************************************************************/
+   public WmsCartonType withHeightIn(BigDecimal heightIn)
+   {
+      this.heightIn = heightIn;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the max weight lbs.
+    ******************************************************************************/
+   public BigDecimal getMaxWeightLbs()
+   {
+      return (this.maxWeightLbs);
+   }
+
+   /*******************************************************************************
+    ** Set the max weight lbs.
+    ******************************************************************************/
+   public void setMaxWeightLbs(BigDecimal maxWeightLbs)
+   {
+      this.maxWeightLbs = maxWeightLbs;
+   }
+
+   /*******************************************************************************
+    ** Set the max weight lbs and return this record.
+    ******************************************************************************/
+   public WmsCartonType withMaxWeightLbs(BigDecimal maxWeightLbs)
+   {
+      this.maxWeightLbs = maxWeightLbs;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the tare weight lbs.
+    ******************************************************************************/
+   public BigDecimal getTareWeightLbs()
+   {
+      return (this.tareWeightLbs);
+   }
+
+   /*******************************************************************************
+    ** Set the tare weight lbs.
+    ******************************************************************************/
+   public void setTareWeightLbs(BigDecimal tareWeightLbs)
+   {
+      this.tareWeightLbs = tareWeightLbs;
+   }
+
+   /*******************************************************************************
+    ** Set the tare weight lbs and return this record.
+    ******************************************************************************/
+   public WmsCartonType withTareWeightLbs(BigDecimal tareWeightLbs)
+   {
+      this.tareWeightLbs = tareWeightLbs;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the cost.
+    ******************************************************************************/
+   public BigDecimal getCost()
+   {
+      return (this.cost);
+   }
+
+   /*******************************************************************************
+    ** Set the cost.
+    ******************************************************************************/
+   public void setCost(BigDecimal cost)
+   {
+      this.cost = cost;
+   }
+
+   /*******************************************************************************
+    ** Set the cost and return this record.
+    ******************************************************************************/
+   public WmsCartonType withCost(BigDecimal cost)
+   {
+      this.cost = cost;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is active.
+    ******************************************************************************/
+   public Boolean getIsActive()
+   {
+      return (this.isActive);
+   }
+
+   /*******************************************************************************
+    ** Set the is active.
+    ******************************************************************************/
+   public void setIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+   }
+
+   /*******************************************************************************
+    ** Set the is active and return this record.
+    ******************************************************************************/
+   public WmsCartonType withIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsCartonType withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsCartonType withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

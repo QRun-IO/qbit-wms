@@ -1,13 +1,18 @@
-/*******************************************************************************
- ** Backend step for CancelTask.  Sets the task status to CANCELLED and
- ** performs type-specific rollback.  For PICK tasks, reverses quantity
- ** allocation.  For COUNT tasks, marks the cycle_count_line as cancelled.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.math.BigDecimal;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -26,14 +31,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsCycleCountLine;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for CancelTask.  Sets the task status to CANCELLED and
+ ** performs type-specific rollback.  For PICK tasks, reverses quantity
+ ** allocation.  For COUNT tasks, marks the cycle_count_line as cancelled.
+ *******************************************************************************/
 public class CancelTaskStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(CancelTaskStep.class);
@@ -139,8 +144,14 @@ public class CancelTaskStep implements BackendStep
 
                BigDecimal qoh = inv.getValueBigDecimal("quantityOnHand");
                BigDecimal onHold = inv.getValueBigDecimal("quantityOnHold");
-               if(qoh == null) qoh = BigDecimal.ZERO;
-               if(onHold == null) onHold = BigDecimal.ZERO;
+               if(qoh == null)
+               {
+                  qoh = BigDecimal.ZERO;
+               }
+               if(onHold == null)
+               {
+                  onHold = BigDecimal.ZERO;
+               }
 
                new UpdateAction().execute(new UpdateInput(WmsInventory.TABLE_NAME).withRecord(new QRecord()
                   .withValue("id", inv.getValueInteger("id"))

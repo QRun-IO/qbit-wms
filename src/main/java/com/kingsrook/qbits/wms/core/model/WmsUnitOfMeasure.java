@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsUnitOfMeasure table.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
@@ -12,6 +14,9 @@ import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsUnitOfMeasure table.
+ *******************************************************************************/
 @QMetaDataProducingEntity(producePossibleValueSource = true, produceTableMetaData = true)
 public class WmsUnitOfMeasure extends QRecordEntity
 {
@@ -74,51 +79,303 @@ public class WmsUnitOfMeasure extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsUnitOfMeasure withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getItemId() { return (this.itemId); }
-   public void setItemId(Integer itemId) { this.itemId = itemId; }
-   public WmsUnitOfMeasure withItemId(Integer itemId) { this.itemId = itemId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public String getUomType() { return (this.uomType); }
-   public void setUomType(String uomType) { this.uomType = uomType; }
-   public WmsUnitOfMeasure withUomType(String uomType) { this.uomType = uomType; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getLabel() { return (this.label); }
-   public void setLabel(String label) { this.label = label; }
-   public WmsUnitOfMeasure withLabel(String label) { this.label = label; return (this); }
+   /*******************************************************************************
+    ** Return the item ID.
+    ******************************************************************************/
+   public Integer getItemId()
+   {
+      return (this.itemId);
+   }
 
-   public Integer getQuantityOfBase() { return (this.quantityOfBase); }
-   public void setQuantityOfBase(Integer quantityOfBase) { this.quantityOfBase = quantityOfBase; }
-   public WmsUnitOfMeasure withQuantityOfBase(Integer quantityOfBase) { this.quantityOfBase = quantityOfBase; return (this); }
+   /*******************************************************************************
+    ** Set the item ID.
+    ******************************************************************************/
+   public void setItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+   }
 
-   public String getBarcode() { return (this.barcode); }
-   public void setBarcode(String barcode) { this.barcode = barcode; }
-   public WmsUnitOfMeasure withBarcode(String barcode) { this.barcode = barcode; return (this); }
+   /*******************************************************************************
+    ** Set the item ID and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+      return (this);
+   }
 
-   public BigDecimal getWeightLbs() { return (this.weightLbs); }
-   public void setWeightLbs(BigDecimal weightLbs) { this.weightLbs = weightLbs; }
-   public WmsUnitOfMeasure withWeightLbs(BigDecimal weightLbs) { this.weightLbs = weightLbs; return (this); }
+   /*******************************************************************************
+    ** Return the uom type.
+    ******************************************************************************/
+   public String getUomType()
+   {
+      return (this.uomType);
+   }
 
-   public BigDecimal getLengthIn() { return (this.lengthIn); }
-   public void setLengthIn(BigDecimal lengthIn) { this.lengthIn = lengthIn; }
-   public WmsUnitOfMeasure withLengthIn(BigDecimal lengthIn) { this.lengthIn = lengthIn; return (this); }
+   /*******************************************************************************
+    ** Set the uom type.
+    ******************************************************************************/
+   public void setUomType(String uomType)
+   {
+      this.uomType = uomType;
+   }
 
-   public BigDecimal getWidthIn() { return (this.widthIn); }
-   public void setWidthIn(BigDecimal widthIn) { this.widthIn = widthIn; }
-   public WmsUnitOfMeasure withWidthIn(BigDecimal widthIn) { this.widthIn = widthIn; return (this); }
+   /*******************************************************************************
+    ** Set the uom type and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withUomType(String uomType)
+   {
+      this.uomType = uomType;
+      return (this);
+   }
 
-   public BigDecimal getHeightIn() { return (this.heightIn); }
-   public void setHeightIn(BigDecimal heightIn) { this.heightIn = heightIn; }
-   public WmsUnitOfMeasure withHeightIn(BigDecimal heightIn) { this.heightIn = heightIn; return (this); }
+   /*******************************************************************************
+    ** Return the label.
+    ******************************************************************************/
+   public String getLabel()
+   {
+      return (this.label);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsUnitOfMeasure withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the label.
+    ******************************************************************************/
+   public void setLabel(String label)
+   {
+      this.label = label;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsUnitOfMeasure withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the label and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withLabel(String label)
+   {
+      this.label = label;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the quantity of base.
+    ******************************************************************************/
+   public Integer getQuantityOfBase()
+   {
+      return (this.quantityOfBase);
+   }
+
+   /*******************************************************************************
+    ** Set the quantity of base.
+    ******************************************************************************/
+   public void setQuantityOfBase(Integer quantityOfBase)
+   {
+      this.quantityOfBase = quantityOfBase;
+   }
+
+   /*******************************************************************************
+    ** Set the quantity of base and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withQuantityOfBase(Integer quantityOfBase)
+   {
+      this.quantityOfBase = quantityOfBase;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the barcode.
+    ******************************************************************************/
+   public String getBarcode()
+   {
+      return (this.barcode);
+   }
+
+   /*******************************************************************************
+    ** Set the barcode.
+    ******************************************************************************/
+   public void setBarcode(String barcode)
+   {
+      this.barcode = barcode;
+   }
+
+   /*******************************************************************************
+    ** Set the barcode and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withBarcode(String barcode)
+   {
+      this.barcode = barcode;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the weight lbs.
+    ******************************************************************************/
+   public BigDecimal getWeightLbs()
+   {
+      return (this.weightLbs);
+   }
+
+   /*******************************************************************************
+    ** Set the weight lbs.
+    ******************************************************************************/
+   public void setWeightLbs(BigDecimal weightLbs)
+   {
+      this.weightLbs = weightLbs;
+   }
+
+   /*******************************************************************************
+    ** Set the weight lbs and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withWeightLbs(BigDecimal weightLbs)
+   {
+      this.weightLbs = weightLbs;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the length in.
+    ******************************************************************************/
+   public BigDecimal getLengthIn()
+   {
+      return (this.lengthIn);
+   }
+
+   /*******************************************************************************
+    ** Set the length in.
+    ******************************************************************************/
+   public void setLengthIn(BigDecimal lengthIn)
+   {
+      this.lengthIn = lengthIn;
+   }
+
+   /*******************************************************************************
+    ** Set the length in and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withLengthIn(BigDecimal lengthIn)
+   {
+      this.lengthIn = lengthIn;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the width in.
+    ******************************************************************************/
+   public BigDecimal getWidthIn()
+   {
+      return (this.widthIn);
+   }
+
+   /*******************************************************************************
+    ** Set the width in.
+    ******************************************************************************/
+   public void setWidthIn(BigDecimal widthIn)
+   {
+      this.widthIn = widthIn;
+   }
+
+   /*******************************************************************************
+    ** Set the width in and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withWidthIn(BigDecimal widthIn)
+   {
+      this.widthIn = widthIn;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the height in.
+    ******************************************************************************/
+   public BigDecimal getHeightIn()
+   {
+      return (this.heightIn);
+   }
+
+   /*******************************************************************************
+    ** Set the height in.
+    ******************************************************************************/
+   public void setHeightIn(BigDecimal heightIn)
+   {
+      this.heightIn = heightIn;
+   }
+
+   /*******************************************************************************
+    ** Set the height in and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withHeightIn(BigDecimal heightIn)
+   {
+      this.heightIn = heightIn;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsUnitOfMeasure withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

@@ -1,11 +1,13 @@
-/*******************************************************************************
- ** QRecord Entity for WmsCartonLine table -- represents an individual item line
- ** packed into a carton, with optional lot and serial tracking.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.model.WmsItem;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
@@ -18,9 +20,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.model.WmsItem;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsCartonLine table -- represents an individual item line
+ ** packed into a carton, with optional lot and serial tracking.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    produceTableMetaData = true,
    tableMetaDataCustomizer = WmsCartonLine.TableMetaDataCustomizer.class
@@ -106,39 +111,228 @@ public class WmsCartonLine extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsCartonLine withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getCartonId() { return (this.cartonId); }
-   public void setCartonId(Integer cartonId) { this.cartonId = cartonId; }
-   public WmsCartonLine withCartonId(Integer cartonId) { this.cartonId = cartonId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getOrderLineId() { return (this.orderLineId); }
-   public void setOrderLineId(Integer orderLineId) { this.orderLineId = orderLineId; }
-   public WmsCartonLine withOrderLineId(Integer orderLineId) { this.orderLineId = orderLineId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getItemId() { return (this.itemId); }
-   public void setItemId(Integer itemId) { this.itemId = itemId; }
-   public WmsCartonLine withItemId(Integer itemId) { this.itemId = itemId; return (this); }
+   /*******************************************************************************
+    ** Return the carton ID.
+    ******************************************************************************/
+   public Integer getCartonId()
+   {
+      return (this.cartonId);
+   }
 
-   public Integer getQuantity() { return (this.quantity); }
-   public void setQuantity(Integer quantity) { this.quantity = quantity; }
-   public WmsCartonLine withQuantity(Integer quantity) { this.quantity = quantity; return (this); }
+   /*******************************************************************************
+    ** Set the carton ID.
+    ******************************************************************************/
+   public void setCartonId(Integer cartonId)
+   {
+      this.cartonId = cartonId;
+   }
 
-   public String getLotNumber() { return (this.lotNumber); }
-   public void setLotNumber(String lotNumber) { this.lotNumber = lotNumber; }
-   public WmsCartonLine withLotNumber(String lotNumber) { this.lotNumber = lotNumber; return (this); }
+   /*******************************************************************************
+    ** Set the carton ID and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withCartonId(Integer cartonId)
+   {
+      this.cartonId = cartonId;
+      return (this);
+   }
 
-   public String getSerialNumber() { return (this.serialNumber); }
-   public void setSerialNumber(String serialNumber) { this.serialNumber = serialNumber; }
-   public WmsCartonLine withSerialNumber(String serialNumber) { this.serialNumber = serialNumber; return (this); }
+   /*******************************************************************************
+    ** Return the order line ID.
+    ******************************************************************************/
+   public Integer getOrderLineId()
+   {
+      return (this.orderLineId);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsCartonLine withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the order line ID.
+    ******************************************************************************/
+   public void setOrderLineId(Integer orderLineId)
+   {
+      this.orderLineId = orderLineId;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsCartonLine withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the order line ID and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withOrderLineId(Integer orderLineId)
+   {
+      this.orderLineId = orderLineId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the item ID.
+    ******************************************************************************/
+   public Integer getItemId()
+   {
+      return (this.itemId);
+   }
+
+   /*******************************************************************************
+    ** Set the item ID.
+    ******************************************************************************/
+   public void setItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+   }
+
+   /*******************************************************************************
+    ** Set the item ID and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withItemId(Integer itemId)
+   {
+      this.itemId = itemId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the quantity.
+    ******************************************************************************/
+   public Integer getQuantity()
+   {
+      return (this.quantity);
+   }
+
+   /*******************************************************************************
+    ** Set the quantity.
+    ******************************************************************************/
+   public void setQuantity(Integer quantity)
+   {
+      this.quantity = quantity;
+   }
+
+   /*******************************************************************************
+    ** Set the quantity and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withQuantity(Integer quantity)
+   {
+      this.quantity = quantity;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the lot number.
+    ******************************************************************************/
+   public String getLotNumber()
+   {
+      return (this.lotNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the lot number.
+    ******************************************************************************/
+   public void setLotNumber(String lotNumber)
+   {
+      this.lotNumber = lotNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the lot number and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withLotNumber(String lotNumber)
+   {
+      this.lotNumber = lotNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the serial number.
+    ******************************************************************************/
+   public String getSerialNumber()
+   {
+      return (this.serialNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the serial number.
+    ******************************************************************************/
+   public void setSerialNumber(String serialNumber)
+   {
+      this.serialNumber = serialNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the serial number and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withSerialNumber(String serialNumber)
+   {
+      this.serialNumber = serialNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsCartonLine withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

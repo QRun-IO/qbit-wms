@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** Unit tests for WmsQBitConfig.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms;
 
 
@@ -12,6 +14,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsQBitConfig.
+ *******************************************************************************/
 class WmsQBitConfigTest extends BaseTest
 {
 

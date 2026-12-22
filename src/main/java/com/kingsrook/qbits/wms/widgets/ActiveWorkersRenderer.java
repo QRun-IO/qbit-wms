@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Renderer for the Active Workers widget.
- **
- ** Queries wms_task where status is IN_PROGRESS and produces a table showing
- ** worker name, current task type, task ID, item, location, and duration since
- ** the task's startedDate.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.widgets;
 
 
@@ -13,6 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
@@ -28,11 +29,15 @@ import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
 import com.kingsrook.qqq.backend.core.utils.collections.MapBuilder;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 
 
+/*******************************************************************************
+ ** Renderer for the Active Workers widget.
+ **
+ ** Queries wms_task where status is IN_PROGRESS and produces a table showing
+ ** worker name, current task type, task ID, item, location, and duration since
+ ** the task's startedDate.
+ *******************************************************************************/
 public class ActiveWorkersRenderer extends AbstractWidgetRenderer
 {
 

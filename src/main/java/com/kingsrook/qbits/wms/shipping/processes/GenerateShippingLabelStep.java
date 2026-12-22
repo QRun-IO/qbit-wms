@@ -1,13 +1,19 @@
-/*******************************************************************************
- ** Backend step for GenerateShippingLabel.  Validates the carton is PACKED,
- ** creates a wms_shipment with tracking info, creates a wms_shipment_order
- ** junction record, updates the carton status to LABELED, and updates the
- ** shipment status to LABEL_PRINTED.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.shipping.processes;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.CartonStatus;
+import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
+import com.kingsrook.qbits.wms.shipping.CarrierAdapter;
+import com.kingsrook.qbits.wms.shipping.DefaultCarrierAdapter;
+import com.kingsrook.qbits.wms.shipping.model.WmsShipment;
+import com.kingsrook.qbits.wms.shipping.model.WmsShipmentOrder;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
@@ -21,16 +27,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.CartonStatus;
-import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsCarton;
-import com.kingsrook.qbits.wms.shipping.CarrierAdapter;
-import com.kingsrook.qbits.wms.shipping.DefaultCarrierAdapter;
-import com.kingsrook.qbits.wms.shipping.model.WmsShipment;
-import com.kingsrook.qbits.wms.shipping.model.WmsShipmentOrder;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for GenerateShippingLabel.  Validates the carton is PACKED,
+ ** creates a wms_shipment with tracking info, creates a wms_shipment_order
+ ** junction record, updates the carton status to LABELED, and updates the
+ ** shipment status to LABEL_PRINTED.
+ *******************************************************************************/
 public class GenerateShippingLabelStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(GenerateShippingLabelStep.class);

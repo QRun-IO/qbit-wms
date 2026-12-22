@@ -1,12 +1,12 @@
-/*******************************************************************************
- ** MetaData producer for the ReceiveAgainstPO process.  Allows warehouse
- ** staff to receive goods against an existing purchase order, validate
- ** received items, create receipt records, and generate PUTAWAY and QC
- ** tasks as appropriate.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
+import com.kingsrook.qbits.wms.core.enums.ConditionCode;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -19,9 +19,14 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.enums.ConditionCode;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ReceiveAgainstPO process.  Allows warehouse
+ ** staff to receive goods against an existing purchase order, validate
+ ** received items, create receipt records, and generate PUTAWAY and QC
+ ** tasks as appropriate.
+ *******************************************************************************/
 public class ReceiveAgainstPOProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsReceiveAgainstPO";

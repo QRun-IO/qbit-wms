@@ -1,22 +1,13 @@
-/*******************************************************************************
- ** Full integration test for the WMS QBit.
- ** Exercises registration, insert, query, and cross-entity operations
- ** using the in-memory backend.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
-import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
-import com.kingsrook.qqq.backend.core.context.QContext;
-import com.kingsrook.qqq.backend.core.exceptions.QException;
-import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qbits.wms.core.enums.CycleCountStatus;
 import com.kingsrook.qbits.wms.core.enums.CycleCountType;
 import com.kingsrook.qbits.wms.core.enums.InventoryStatus;
@@ -39,10 +30,24 @@ import com.kingsrook.qbits.wms.core.model.WmsUnitOfMeasure;
 import com.kingsrook.qbits.wms.core.model.WmsVendor;
 import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qbits.wms.core.model.WmsZone;
+import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
+import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
+import com.kingsrook.qqq.backend.core.context.QContext;
+import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
+import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Full integration test for the WMS QBit.
+ ** Exercises registration, insert, query, and cross-entity operations
+ ** using the in-memory backend.
+ *******************************************************************************/
 class WmsQBitIntegrationTest extends BaseTest
 {
 

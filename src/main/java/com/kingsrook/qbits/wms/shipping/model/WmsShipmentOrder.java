@@ -1,11 +1,13 @@
-/*******************************************************************************
- ** QRecord Entity for WmsShipmentOrder table -- junction table linking
- ** shipments to orders, supporting split shipments and order consolidation.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.shipping.model;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
@@ -18,9 +20,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.fulfillment.model.WmsOrder;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsShipmentOrder table -- junction table linking
+ ** shipments to orders, supporting split shipments and order consolidation.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    produceTableMetaData = true,
    tableMetaDataCustomizer = WmsShipmentOrder.TableMetaDataCustomizer.class
@@ -92,23 +97,128 @@ public class WmsShipmentOrder extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsShipmentOrder withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getShipmentId() { return (this.shipmentId); }
-   public void setShipmentId(Integer shipmentId) { this.shipmentId = shipmentId; }
-   public WmsShipmentOrder withShipmentId(Integer shipmentId) { this.shipmentId = shipmentId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getOrderId() { return (this.orderId); }
-   public void setOrderId(Integer orderId) { this.orderId = orderId; }
-   public WmsShipmentOrder withOrderId(Integer orderId) { this.orderId = orderId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsShipmentOrder withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsShipmentOrder withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Return the shipment ID.
+    ******************************************************************************/
+   public Integer getShipmentId()
+   {
+      return (this.shipmentId);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsShipmentOrder withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the shipment ID.
+    ******************************************************************************/
+   public void setShipmentId(Integer shipmentId)
+   {
+      this.shipmentId = shipmentId;
+   }
+
+   /*******************************************************************************
+    ** Set the shipment ID and return this record.
+    ******************************************************************************/
+   public WmsShipmentOrder withShipmentId(Integer shipmentId)
+   {
+      this.shipmentId = shipmentId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the order ID.
+    ******************************************************************************/
+   public Integer getOrderId()
+   {
+      return (this.orderId);
+   }
+
+   /*******************************************************************************
+    ** Set the order ID.
+    ******************************************************************************/
+   public void setOrderId(Integer orderId)
+   {
+      this.orderId = orderId;
+   }
+
+   /*******************************************************************************
+    ** Set the order ID and return this record.
+    ******************************************************************************/
+   public WmsShipmentOrder withOrderId(Integer orderId)
+   {
+      this.orderId = orderId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsShipmentOrder withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsShipmentOrder withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

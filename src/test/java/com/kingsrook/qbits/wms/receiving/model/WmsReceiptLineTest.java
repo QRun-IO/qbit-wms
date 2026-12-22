@@ -1,17 +1,22 @@
-/*******************************************************************************
- ** Unit tests for WmsReceiptLine entity.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.model;
 
 
 import java.time.Instant;
 import java.time.LocalDate;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsReceiptLine entity.
+ *******************************************************************************/
 class WmsReceiptLineTest extends BaseTest
 {
 

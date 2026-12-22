@@ -1,14 +1,19 @@
-/*******************************************************************************
- ** Backend steps for the CompleteTask process.  Organized as inner classes
- ** corresponding to the validate-source, validate-item, validate-destination,
- ** and execute-completion stages of the process.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.tasks.processes;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
+import com.kingsrook.qbits.wms.tasks.completion.TaskCompletionDispatcher;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -29,14 +34,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
-import com.kingsrook.qbits.wms.tasks.completion.TaskCompletionDispatcher;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend steps for the CompleteTask process.  Organized as inner classes
+ ** corresponding to the validate-source, validate-item, validate-destination,
+ ** and execute-completion stages of the process.
+ *******************************************************************************/
 public class CompleteTaskStep
 {
    private static final QLogger LOG = QLogger.getLogger(CompleteTaskStep.class);

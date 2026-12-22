@@ -1,14 +1,19 @@
-/*******************************************************************************
- ** Interface for carrier integrations.  Provides label generation and rate
- ** lookup methods.  Implement this interface to integrate with a real carrier
- ** API (e.g., EasyPost, ShipEngine, UPS, FedEx).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.shipping;
 
 
 import java.math.BigDecimal;
 
 
+/*******************************************************************************
+ ** Interface for carrier integrations.  Provides label generation and rate
+ ** lookup methods.  Implement this interface to integrate with a real carrier
+ ** API (e.g., EasyPost, ShipEngine, UPS, FedEx).
+ *******************************************************************************/
 public interface CarrierAdapter
 {
 

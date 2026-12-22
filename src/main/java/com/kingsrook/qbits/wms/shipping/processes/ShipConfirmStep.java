@@ -1,14 +1,15 @@
-/*******************************************************************************
- ** Backend step for ShipConfirm.  Validates the shipment exists and is labeled
- ** or manifested, then marks it as PICKED_UP (ready for carrier).  Note:
- ** actual inventory deductions and order status updates are handled by the
- ** LOAD task completion handler, not this process.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.shipping.processes;
 
 
 import java.time.Instant;
 import java.util.Objects;
+import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
+import com.kingsrook.qbits.wms.shipping.model.WmsShipment;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -20,11 +21,15 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.ShipmentStatus;
-import com.kingsrook.qbits.wms.shipping.model.WmsShipment;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for ShipConfirm.  Validates the shipment exists and is labeled
+ ** or manifested, then marks it as PICKED_UP (ready for carrier).  Note:
+ ** actual inventory deductions and order status updates are handled by the
+ ** LOAD task completion handler, not this process.
+ *******************************************************************************/
 public class ShipConfirmStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ShipConfirmStep.class);

@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the CreateRMA process.  Looks up the original order,
- ** lets the user select items and quantities to return, and creates a return
- ** authorization with lines.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the CreateRMA process.  Looks up the original order,
+ ** lets the user select items and quantities to return, and creates a return
+ ** authorization with lines.
+ *******************************************************************************/
 public class CreateRMAProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsCreateRMA";

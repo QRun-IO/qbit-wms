@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the StorageSnapshot process.  Scheduled nightly to
- ** capture a snapshot of occupied storage positions and create STORAGE billing
- ** activities for each active client.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.billing.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the StorageSnapshot process.  Scheduled nightly to
+ ** capture a snapshot of occupied storage positions and create STORAGE billing
+ ** activities for each active client.
+ *******************************************************************************/
 public class StorageSnapshotProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsStorageSnapshot";

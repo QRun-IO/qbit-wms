@@ -1,25 +1,12 @@
-/*******************************************************************************
- ** Integration test for the full order-to-packed fulfillment flow.
- ** Creates an order, allocates it, creates a wave, releases the wave to
- ** generate picks, completes the picks, and completes the pack.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.fulfillment;
 
 
 import java.math.BigDecimal;
-import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
-import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
-import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
-import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
-import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
-import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qbits.wms.BaseTest;
 import com.kingsrook.qbits.wms.core.enums.CartonStatus;
 import com.kingsrook.qbits.wms.core.enums.OrderStatus;
@@ -35,10 +22,28 @@ import com.kingsrook.qbits.wms.fulfillment.processes.AllocateOrdersStep;
 import com.kingsrook.qbits.wms.fulfillment.processes.ReleaseWaveGeneratePicksStep;
 import com.kingsrook.qbits.wms.tasks.completion.PackCompletionHandler;
 import com.kingsrook.qbits.wms.tasks.completion.PickCompletionHandler;
+import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
+import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
+import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
+import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
+import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
+import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Integration test for the full order-to-packed fulfillment flow.
+ ** Creates an order, allocates it, creates a wave, releases the wave to
+ ** generate picks, completes the picks, and completes the pack.
+ *******************************************************************************/
 class FulfillmentIntegrationTest extends BaseTest
 {
 

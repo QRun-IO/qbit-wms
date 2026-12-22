@@ -1,12 +1,19 @@
-/*******************************************************************************
- ** Integration test for billing workflow: create rate card -> perform billable
- ** operations -> generate invoice -> verify line items and totals.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.billing.processes;
 
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
+import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
+import com.kingsrook.qbits.wms.billing.model.WmsInvoiceLine;
+import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
+import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
 import com.kingsrook.qqq.backend.core.actions.processes.RunProcessAction;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -20,16 +27,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.billing.model.WmsBillingActivity;
-import com.kingsrook.qbits.wms.billing.model.WmsInvoice;
-import com.kingsrook.qbits.wms.billing.model.WmsInvoiceLine;
-import com.kingsrook.qbits.wms.core.enums.BillingActivityType;
-import com.kingsrook.qbits.wms.core.enums.InvoiceStatus;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Integration test for billing workflow: create rate card -> perform billable
+ ** operations -> generate invoice -> verify line items and totals.
+ *******************************************************************************/
 class BillingIntegrationTest extends BaseTest
 {
 

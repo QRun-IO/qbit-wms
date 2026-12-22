@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Backend step for AutoAssignTasks.  Queries PENDING tasks by priority,
- ** finds available workers (identified by distinct assignedTo values from
- ** completed tasks who do not currently have an IN_PROGRESS task), and assigns
- ** tasks to workers in a round-robin fashion.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
@@ -12,6 +11,8 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
@@ -27,11 +28,15 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for AutoAssignTasks.  Queries PENDING tasks by priority,
+ ** finds available workers (identified by distinct assignedTo values from
+ ** completed tasks who do not currently have an IN_PROGRESS task), and assigns
+ ** tasks to workers in a round-robin fashion.
+ *******************************************************************************/
 public class AutoAssignTasksStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(AutoAssignTasksStep.class);

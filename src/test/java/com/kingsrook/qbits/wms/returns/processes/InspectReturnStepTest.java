@@ -1,9 +1,17 @@
-/*******************************************************************************
- ** Unit tests for InspectReturnStep.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
+import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qbits.wms.core.enums.InspectionGrade;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
@@ -11,16 +19,13 @@ import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutp
 import com.kingsrook.qqq.backend.core.model.actions.tables.get.GetInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.BaseTest;
-import com.kingsrook.qbits.wms.core.enums.InspectionGrade;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for InspectReturnStep.
+ *******************************************************************************/
 class InspectReturnStepTest extends BaseTest
 {
 

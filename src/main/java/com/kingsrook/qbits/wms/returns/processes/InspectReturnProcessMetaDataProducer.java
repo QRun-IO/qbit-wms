@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the InspectReturn process.  Provides a frontend to
- ** enter inspection details (grade, condition) for returned items and a backend
- ** step that updates the receipt lines and RMA status.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the InspectReturn process.  Provides a frontend to
+ ** enter inspection details (grade, condition) for returned items and a backend
+ ** step that updates the receipt lines and RMA status.
+ *******************************************************************************/
 public class InspectReturnProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsInspectReturn";

@@ -1,14 +1,19 @@
-/*******************************************************************************
- ** Interface for accounting system integrations.  Implement this interface
- ** to sync invoices to an external accounting system (e.g., QuickBooks,
- ** Xero, NetSuite).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.billing;
 
 
 import java.math.BigDecimal;
 
 
+/*******************************************************************************
+ ** Interface for accounting system integrations.  Implement this interface
+ ** to sync invoices to an external accounting system (e.g., QuickBooks,
+ ** Xero, NetSuite).
+ *******************************************************************************/
 public interface AccountingAdapter
 {
 

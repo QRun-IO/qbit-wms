@@ -1,12 +1,17 @@
-/*******************************************************************************
- ** Backend step for ReceiveReturn.  Creates a return receipt, receipt lines for
- ** each authorized line, updates the RMA status to RECEIVED, and inserts a
- ** RETURN inventory transaction at a quarantine location (perpetual inventory).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.returns.processes;
 
 
 import java.time.Instant;
+import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorizationLine;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
+import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.GetAction;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
@@ -26,14 +31,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.update.UpdateInput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
-import com.kingsrook.qbits.wms.core.enums.ReturnAuthorizationStatus;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorization;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnAuthorizationLine;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceipt;
-import com.kingsrook.qbits.wms.returns.model.WmsReturnReceiptLine;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for ReceiveReturn.  Creates a return receipt, receipt lines for
+ ** each authorized line, updates the RMA status to RECEIVED, and inserts a
+ ** RETURN inventory transaction at a quarantine location (perpetual inventory).
+ *******************************************************************************/
 public class ReceiveReturnStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ReceiveReturnStep.class);

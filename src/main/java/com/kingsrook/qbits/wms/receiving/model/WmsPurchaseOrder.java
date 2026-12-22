@@ -1,13 +1,22 @@
-/*******************************************************************************
- ** QRecord Entity for WmsPurchaseOrder table -- represents an inbound purchase
- ** order from a vendor, tracking expected and actual receipt of goods.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.model;
 
 
 import java.time.Instant;
 import java.time.LocalDate;
+import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
+import com.kingsrook.qbits.wms.core.model.WmsClient;
+import com.kingsrook.qbits.wms.core.model.WmsLocation;
+import com.kingsrook.qbits.wms.core.model.WmsVendor;
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QCriteriaOperator;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QFilterCriteria;
+import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
@@ -22,13 +31,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
-import com.kingsrook.qbits.wms.core.enums.PurchaseOrderStatus;
-import com.kingsrook.qbits.wms.core.model.WmsClient;
-import com.kingsrook.qbits.wms.core.model.WmsLocation;
-import com.kingsrook.qbits.wms.core.model.WmsVendor;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsPurchaseOrder table -- represents an inbound purchase
+ ** order from a vendor, tracking expected and actual receipt of goods.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -72,6 +80,10 @@ public class WmsPurchaseOrder extends QRecordEntity
             .withSection(new QFieldSection("notes", "Notes", new QIcon("notes"), Tier.T2,
                java.util.List.of("notes")))
             .withSection(SectionFactory.defaultT3("createDate", "modifyDate"));
+
+         // Scope dockDoorId choices to the selected warehouseId.
+         table.getField("dockDoorId").withPossibleValueSourceFilter(new QQueryFilter(
+            new QFilterCriteria("warehouseId", QCriteriaOperator.EQUALS, "${input.warehouseId}")));
 
          return (table);
       }
@@ -136,51 +148,303 @@ public class WmsPurchaseOrder extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsPurchaseOrder withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public Integer getWarehouseId() { return (this.warehouseId); }
-   public void setWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; }
-   public WmsPurchaseOrder withWarehouseId(Integer warehouseId) { this.warehouseId = warehouseId; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public Integer getClientId() { return (this.clientId); }
-   public void setClientId(Integer clientId) { this.clientId = clientId; }
-   public WmsPurchaseOrder withClientId(Integer clientId) { this.clientId = clientId; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public Integer getVendorId() { return (this.vendorId); }
-   public void setVendorId(Integer vendorId) { this.vendorId = vendorId; }
-   public WmsPurchaseOrder withVendorId(Integer vendorId) { this.vendorId = vendorId; return (this); }
+   /*******************************************************************************
+    ** Return the warehouse ID.
+    ******************************************************************************/
+   public Integer getWarehouseId()
+   {
+      return (this.warehouseId);
+   }
 
-   public String getPoNumber() { return (this.poNumber); }
-   public void setPoNumber(String poNumber) { this.poNumber = poNumber; }
-   public WmsPurchaseOrder withPoNumber(String poNumber) { this.poNumber = poNumber; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID.
+    ******************************************************************************/
+   public void setWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+   }
 
-   public Integer getStatusId() { return (this.statusId); }
-   public void setStatusId(Integer statusId) { this.statusId = statusId; }
-   public WmsPurchaseOrder withStatusId(Integer statusId) { this.statusId = statusId; return (this); }
+   /*******************************************************************************
+    ** Set the warehouse ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withWarehouseId(Integer warehouseId)
+   {
+      this.warehouseId = warehouseId;
+      return (this);
+   }
 
-   public LocalDate getExpectedDeliveryDate() { return (this.expectedDeliveryDate); }
-   public void setExpectedDeliveryDate(LocalDate expectedDeliveryDate) { this.expectedDeliveryDate = expectedDeliveryDate; }
-   public WmsPurchaseOrder withExpectedDeliveryDate(LocalDate expectedDeliveryDate) { this.expectedDeliveryDate = expectedDeliveryDate; return (this); }
+   /*******************************************************************************
+    ** Return the client ID.
+    ******************************************************************************/
+   public Integer getClientId()
+   {
+      return (this.clientId);
+   }
 
-   public LocalDate getActualDeliveryDate() { return (this.actualDeliveryDate); }
-   public void setActualDeliveryDate(LocalDate actualDeliveryDate) { this.actualDeliveryDate = actualDeliveryDate; }
-   public WmsPurchaseOrder withActualDeliveryDate(LocalDate actualDeliveryDate) { this.actualDeliveryDate = actualDeliveryDate; return (this); }
+   /*******************************************************************************
+    ** Set the client ID.
+    ******************************************************************************/
+   public void setClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+   }
 
-   public Integer getDockDoorId() { return (this.dockDoorId); }
-   public void setDockDoorId(Integer dockDoorId) { this.dockDoorId = dockDoorId; }
-   public WmsPurchaseOrder withDockDoorId(Integer dockDoorId) { this.dockDoorId = dockDoorId; return (this); }
+   /*******************************************************************************
+    ** Set the client ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withClientId(Integer clientId)
+   {
+      this.clientId = clientId;
+      return (this);
+   }
 
-   public String getNotes() { return (this.notes); }
-   public void setNotes(String notes) { this.notes = notes; }
-   public WmsPurchaseOrder withNotes(String notes) { this.notes = notes; return (this); }
+   /*******************************************************************************
+    ** Return the vendor ID.
+    ******************************************************************************/
+   public Integer getVendorId()
+   {
+      return (this.vendorId);
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsPurchaseOrder withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the vendor ID.
+    ******************************************************************************/
+   public void setVendorId(Integer vendorId)
+   {
+      this.vendorId = vendorId;
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsPurchaseOrder withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Set the vendor ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withVendorId(Integer vendorId)
+   {
+      this.vendorId = vendorId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the po number.
+    ******************************************************************************/
+   public String getPoNumber()
+   {
+      return (this.poNumber);
+   }
+
+   /*******************************************************************************
+    ** Set the po number.
+    ******************************************************************************/
+   public void setPoNumber(String poNumber)
+   {
+      this.poNumber = poNumber;
+   }
+
+   /*******************************************************************************
+    ** Set the po number and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withPoNumber(String poNumber)
+   {
+      this.poNumber = poNumber;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the status ID.
+    ******************************************************************************/
+   public Integer getStatusId()
+   {
+      return (this.statusId);
+   }
+
+   /*******************************************************************************
+    ** Set the status ID.
+    ******************************************************************************/
+   public void setStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+   }
+
+   /*******************************************************************************
+    ** Set the status ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withStatusId(Integer statusId)
+   {
+      this.statusId = statusId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the expected delivery date.
+    ******************************************************************************/
+   public LocalDate getExpectedDeliveryDate()
+   {
+      return (this.expectedDeliveryDate);
+   }
+
+   /*******************************************************************************
+    ** Set the expected delivery date.
+    ******************************************************************************/
+   public void setExpectedDeliveryDate(LocalDate expectedDeliveryDate)
+   {
+      this.expectedDeliveryDate = expectedDeliveryDate;
+   }
+
+   /*******************************************************************************
+    ** Set the expected delivery date and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withExpectedDeliveryDate(LocalDate expectedDeliveryDate)
+   {
+      this.expectedDeliveryDate = expectedDeliveryDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the actual delivery date.
+    ******************************************************************************/
+   public LocalDate getActualDeliveryDate()
+   {
+      return (this.actualDeliveryDate);
+   }
+
+   /*******************************************************************************
+    ** Set the actual delivery date.
+    ******************************************************************************/
+   public void setActualDeliveryDate(LocalDate actualDeliveryDate)
+   {
+      this.actualDeliveryDate = actualDeliveryDate;
+   }
+
+   /*******************************************************************************
+    ** Set the actual delivery date and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withActualDeliveryDate(LocalDate actualDeliveryDate)
+   {
+      this.actualDeliveryDate = actualDeliveryDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the dock door ID.
+    ******************************************************************************/
+   public Integer getDockDoorId()
+   {
+      return (this.dockDoorId);
+   }
+
+   /*******************************************************************************
+    ** Set the dock door ID.
+    ******************************************************************************/
+   public void setDockDoorId(Integer dockDoorId)
+   {
+      this.dockDoorId = dockDoorId;
+   }
+
+   /*******************************************************************************
+    ** Set the dock door ID and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withDockDoorId(Integer dockDoorId)
+   {
+      this.dockDoorId = dockDoorId;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the notes.
+    ******************************************************************************/
+   public String getNotes()
+   {
+      return (this.notes);
+   }
+
+   /*******************************************************************************
+    ** Set the notes.
+    ******************************************************************************/
+   public void setNotes(String notes)
+   {
+      this.notes = notes;
+   }
+
+   /*******************************************************************************
+    ** Set the notes and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withNotes(String notes)
+   {
+      this.notes = notes;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsPurchaseOrder withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

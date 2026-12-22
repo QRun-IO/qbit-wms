@@ -1,13 +1,18 @@
-/*******************************************************************************
- ** Backend step for ReplenishCheck.  Queries active replenishment rules,
- ** compares pick location inventory to min threshold, and creates REPLENISH
- ** tasks for items below min (filling to max).
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
 import java.math.BigDecimal;
 import java.util.List;
+import com.kingsrook.qbits.wms.advanced.model.WmsReplenishmentRule;
+import com.kingsrook.qbits.wms.core.enums.TaskStatus;
+import com.kingsrook.qbits.wms.core.enums.TaskType;
+import com.kingsrook.qbits.wms.core.model.WmsInventory;
+import com.kingsrook.qbits.wms.core.model.WmsTask;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
@@ -24,14 +29,14 @@ import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryOutput;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.utils.ValueUtils;
-import com.kingsrook.qbits.wms.advanced.model.WmsReplenishmentRule;
-import com.kingsrook.qbits.wms.core.enums.TaskStatus;
-import com.kingsrook.qbits.wms.core.enums.TaskType;
-import com.kingsrook.qbits.wms.core.model.WmsInventory;
-import com.kingsrook.qbits.wms.core.model.WmsTask;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Backend step for ReplenishCheck.  Queries active replenishment rules,
+ ** compares pick location inventory to min threshold, and creates REPLENISH
+ ** tasks for items below min (filling to max).
+ *******************************************************************************/
 public class ReplenishCheckStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(ReplenishCheckStep.class);

@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** QRecord Entity for WmsWarehouse table.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
@@ -17,11 +19,14 @@ import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.Child
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.ChildTable;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
-import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
+import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 
 
+/*******************************************************************************
+ ** QRecord Entity for WmsWarehouse table.
+ *******************************************************************************/
 @QMetaDataProducingEntity(
    producePossibleValueSource = true,
    produceTableMetaData = true,
@@ -129,55 +134,328 @@ public class WmsWarehouse extends QRecordEntity
 
 
 
-   public Integer getId() { return (this.id); }
-   public void setId(Integer id) { this.id = id; }
-   public WmsWarehouse withId(Integer id) { this.id = id; return (this); }
+   /*******************************************************************************
+    ** Return the ID.
+    ******************************************************************************/
+   public Integer getId()
+   {
+      return (this.id);
+   }
 
-   public String getName() { return (this.name); }
-   public void setName(String name) { this.name = name; }
-   public WmsWarehouse withName(String name) { this.name = name; return (this); }
+   /*******************************************************************************
+    ** Set the ID.
+    ******************************************************************************/
+   public void setId(Integer id)
+   {
+      this.id = id;
+   }
 
-   public String getCode() { return (this.code); }
-   public void setCode(String code) { this.code = code; }
-   public WmsWarehouse withCode(String code) { this.code = code; return (this); }
+   /*******************************************************************************
+    ** Set the ID and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withId(Integer id)
+   {
+      this.id = id;
+      return (this);
+   }
 
-   public String getAddressLine1() { return (this.addressLine1); }
-   public void setAddressLine1(String addressLine1) { this.addressLine1 = addressLine1; }
-   public WmsWarehouse withAddressLine1(String addressLine1) { this.addressLine1 = addressLine1; return (this); }
+   /*******************************************************************************
+    ** Return the name.
+    ******************************************************************************/
+   public String getName()
+   {
+      return (this.name);
+   }
 
-   public String getAddressLine2() { return (this.addressLine2); }
-   public void setAddressLine2(String addressLine2) { this.addressLine2 = addressLine2; }
-   public WmsWarehouse withAddressLine2(String addressLine2) { this.addressLine2 = addressLine2; return (this); }
+   /*******************************************************************************
+    ** Set the name.
+    ******************************************************************************/
+   public void setName(String name)
+   {
+      this.name = name;
+   }
 
-   public String getCity() { return (this.city); }
-   public void setCity(String city) { this.city = city; }
-   public WmsWarehouse withCity(String city) { this.city = city; return (this); }
+   /*******************************************************************************
+    ** Set the name and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withName(String name)
+   {
+      this.name = name;
+      return (this);
+   }
 
-   public String getStateProvince() { return (this.stateProvince); }
-   public void setStateProvince(String stateProvince) { this.stateProvince = stateProvince; }
-   public WmsWarehouse withStateProvince(String stateProvince) { this.stateProvince = stateProvince; return (this); }
+   /*******************************************************************************
+    ** Return the code.
+    ******************************************************************************/
+   public String getCode()
+   {
+      return (this.code);
+   }
 
-   public String getPostalCode() { return (this.postalCode); }
-   public void setPostalCode(String postalCode) { this.postalCode = postalCode; }
-   public WmsWarehouse withPostalCode(String postalCode) { this.postalCode = postalCode; return (this); }
+   /*******************************************************************************
+    ** Set the code.
+    ******************************************************************************/
+   public void setCode(String code)
+   {
+      this.code = code;
+   }
 
-   public String getCountry() { return (this.country); }
-   public void setCountry(String country) { this.country = country; }
-   public WmsWarehouse withCountry(String country) { this.country = country; return (this); }
+   /*******************************************************************************
+    ** Set the code and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withCode(String code)
+   {
+      this.code = code;
+      return (this);
+   }
 
-   public String getTimezone() { return (this.timezone); }
-   public void setTimezone(String timezone) { this.timezone = timezone; }
-   public WmsWarehouse withTimezone(String timezone) { this.timezone = timezone; return (this); }
+   /*******************************************************************************
+    ** Return the address line1.
+    ******************************************************************************/
+   public String getAddressLine1()
+   {
+      return (this.addressLine1);
+   }
 
-   public Boolean getIsActive() { return (this.isActive); }
-   public void setIsActive(Boolean isActive) { this.isActive = isActive; }
-   public WmsWarehouse withIsActive(Boolean isActive) { this.isActive = isActive; return (this); }
+   /*******************************************************************************
+    ** Set the address line1.
+    ******************************************************************************/
+   public void setAddressLine1(String addressLine1)
+   {
+      this.addressLine1 = addressLine1;
+   }
 
-   public Instant getCreateDate() { return (this.createDate); }
-   public void setCreateDate(Instant createDate) { this.createDate = createDate; }
-   public WmsWarehouse withCreateDate(Instant createDate) { this.createDate = createDate; return (this); }
+   /*******************************************************************************
+    ** Set the address line1 and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withAddressLine1(String addressLine1)
+   {
+      this.addressLine1 = addressLine1;
+      return (this);
+   }
 
-   public Instant getModifyDate() { return (this.modifyDate); }
-   public void setModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; }
-   public WmsWarehouse withModifyDate(Instant modifyDate) { this.modifyDate = modifyDate; return (this); }
+   /*******************************************************************************
+    ** Return the address line2.
+    ******************************************************************************/
+   public String getAddressLine2()
+   {
+      return (this.addressLine2);
+   }
+
+   /*******************************************************************************
+    ** Set the address line2.
+    ******************************************************************************/
+   public void setAddressLine2(String addressLine2)
+   {
+      this.addressLine2 = addressLine2;
+   }
+
+   /*******************************************************************************
+    ** Set the address line2 and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withAddressLine2(String addressLine2)
+   {
+      this.addressLine2 = addressLine2;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the city.
+    ******************************************************************************/
+   public String getCity()
+   {
+      return (this.city);
+   }
+
+   /*******************************************************************************
+    ** Set the city.
+    ******************************************************************************/
+   public void setCity(String city)
+   {
+      this.city = city;
+   }
+
+   /*******************************************************************************
+    ** Set the city and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withCity(String city)
+   {
+      this.city = city;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the state province.
+    ******************************************************************************/
+   public String getStateProvince()
+   {
+      return (this.stateProvince);
+   }
+
+   /*******************************************************************************
+    ** Set the state province.
+    ******************************************************************************/
+   public void setStateProvince(String stateProvince)
+   {
+      this.stateProvince = stateProvince;
+   }
+
+   /*******************************************************************************
+    ** Set the state province and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withStateProvince(String stateProvince)
+   {
+      this.stateProvince = stateProvince;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the postal code.
+    ******************************************************************************/
+   public String getPostalCode()
+   {
+      return (this.postalCode);
+   }
+
+   /*******************************************************************************
+    ** Set the postal code.
+    ******************************************************************************/
+   public void setPostalCode(String postalCode)
+   {
+      this.postalCode = postalCode;
+   }
+
+   /*******************************************************************************
+    ** Set the postal code and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withPostalCode(String postalCode)
+   {
+      this.postalCode = postalCode;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the country.
+    ******************************************************************************/
+   public String getCountry()
+   {
+      return (this.country);
+   }
+
+   /*******************************************************************************
+    ** Set the country.
+    ******************************************************************************/
+   public void setCountry(String country)
+   {
+      this.country = country;
+   }
+
+   /*******************************************************************************
+    ** Set the country and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withCountry(String country)
+   {
+      this.country = country;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the timezone.
+    ******************************************************************************/
+   public String getTimezone()
+   {
+      return (this.timezone);
+   }
+
+   /*******************************************************************************
+    ** Set the timezone.
+    ******************************************************************************/
+   public void setTimezone(String timezone)
+   {
+      this.timezone = timezone;
+   }
+
+   /*******************************************************************************
+    ** Set the timezone and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withTimezone(String timezone)
+   {
+      this.timezone = timezone;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the is active.
+    ******************************************************************************/
+   public Boolean getIsActive()
+   {
+      return (this.isActive);
+   }
+
+   /*******************************************************************************
+    ** Set the is active.
+    ******************************************************************************/
+   public void setIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+   }
+
+   /*******************************************************************************
+    ** Set the is active and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withIsActive(Boolean isActive)
+   {
+      this.isActive = isActive;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the create date.
+    ******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (this.createDate);
+   }
+
+   /*******************************************************************************
+    ** Set the create date.
+    ******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+   /*******************************************************************************
+    ** Set the create date and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+   /*******************************************************************************
+    ** Return the modify date.
+    ******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (this.modifyDate);
+   }
+
+   /*******************************************************************************
+    ** Set the modify date.
+    ******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+   /*******************************************************************************
+    ** Set the modify date and return this record.
+    ******************************************************************************/
+   public WmsWarehouse withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+      return (this);
+   }
 }

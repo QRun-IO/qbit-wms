@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the ReplenishCheck process.  Scheduled process that
- ** queries active replenishment rules, compares pick location inventory to min
- ** threshold, and creates REPLENISH tasks for items below minimum.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.advanced.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ReplenishCheck process.  Scheduled process that
+ ** queries active replenishment rules, compares pick location inventory to min
+ ** threshold, and creates REPLENISH tasks for items below minimum.
+ *******************************************************************************/
 public class ReplenishCheckProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsReplenishCheck";

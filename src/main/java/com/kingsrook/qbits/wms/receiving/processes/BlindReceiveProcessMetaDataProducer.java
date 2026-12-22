@@ -1,11 +1,13 @@
-/*******************************************************************************
- ** MetaData producer for the BlindReceive process.  Allows warehouse staff
- ** to receive unexpected goods without an associated purchase order.  Creates
- ** a receipt, receipt lines, and PUTAWAY tasks with directed putaway.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.receiving.processes;
 
 
+import com.kingsrook.qbits.wms.core.enums.ConditionCode;
+import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
@@ -18,10 +20,13 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QComponentType;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendComponentMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
-import com.kingsrook.qbits.wms.core.enums.ConditionCode;
-import com.kingsrook.qbits.wms.core.model.WmsWarehouse;
 
 
+/*******************************************************************************
+ ** MetaData producer for the BlindReceive process.  Allows warehouse staff
+ ** to receive unexpected goods without an associated purchase order.  Creates
+ ** a receipt, receipt lines, and PUTAWAY tasks with directed putaway.
+ *******************************************************************************/
 public class BlindReceiveProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsBlindReceive";

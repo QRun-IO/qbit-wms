@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the ShipConfirm process.  Validates that cartons are
- ** labeled and ready, then pushes external confirmation.  Note: inventory
- ** transactions and status updates are handled by the LOAD completion handler.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.shipping.processes;
 
 
@@ -20,6 +20,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFrontendStepMeta
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the ShipConfirm process.  Validates that cartons are
+ ** labeled and ready, then pushes external confirmation.  Note: inventory
+ ** transactions and status updates are handled by the LOAD completion handler.
+ *******************************************************************************/
 public class ShipConfirmProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "wmsShipConfirm";

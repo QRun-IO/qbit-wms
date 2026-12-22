@@ -1,21 +1,29 @@
-/*******************************************************************************
- ** Unit tests for WmsInventory entity.
- *******************************************************************************/
+/*
+ * Copyright (c) 2021-2025 QRun-IO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.wms.core.model;
 
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qbits.wms.BaseTest;
+import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for WmsInventory entity.
+ *******************************************************************************/
 class WmsInventoryTest extends BaseTest
 {
 
+   /*******************************************************************************
+    ** Verify table name constant is correct.
+    ******************************************************************************/
    @Test
    void testTableName_constant_isCorrect()
    {
@@ -24,6 +32,9 @@ class WmsInventoryTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify default constructor new instance all fields null.
+    ******************************************************************************/
    @Test
    void testDefaultConstructor_newInstance_allFieldsNull()
    {
@@ -35,6 +46,9 @@ class WmsInventoryTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify fluent setters chaining returns same instance.
+    ******************************************************************************/
    @Test
    void testFluentSetters_chaining_returnsSameInstance()
    {
@@ -68,6 +82,9 @@ class WmsInventoryTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord round trip all fields values preserved.
+    ******************************************************************************/
    @Test
    void testQRecordRoundTrip_allFields_valuesPreserved()
    {
@@ -128,6 +145,9 @@ class WmsInventoryTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify QRecord constructor empty record all fields null.
+    ******************************************************************************/
    @Test
    void testQRecordConstructor_emptyRecord_allFieldsNull()
    {
@@ -158,6 +178,9 @@ class WmsInventoryTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify insert via helper returns non null ID.
+    ******************************************************************************/
    @Test
    void testInsertViaHelper_returnsNonNullId() throws Exception
    {
@@ -170,6 +193,9 @@ class WmsInventoryTest extends BaseTest
 
 
 
+   /*******************************************************************************
+    ** Verify table meta data has sections.
+    ******************************************************************************/
    @Test
    void testTableMetaData_hasSections()
    {
